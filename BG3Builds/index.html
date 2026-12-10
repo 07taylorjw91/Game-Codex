@@ -1,0 +1,2651 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <meta name="theme-color" content="#0f111a" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+  <meta name="apple-mobile-web-app-title" content="BG3 DIQ Ledger" />
+  <title>BG3 DIQ Party &amp; Build Strategy App — Unarmored Vexing Daredevil Edition</title>
+  <style>
+    :root {
+      --bg-base: #0f111a;
+      --bg-surface: #161926;
+      --bg-elevated: #1e2336;
+      --bg-input: #121521;
+      --border-subtle: #262b40;
+      --border-strong: #373f5e;
+      --gold: #d4af37;
+      --amber: #f59e0b;
+      --gold-dim: rgba(212, 175, 55, 0.14);
+      --cyan: #38bdf8;
+      --cyan-dim: rgba(56, 189, 248, 0.14);
+      --emerald: #10b981;
+      --emerald-dim: rgba(16, 185, 129, 0.14);
+      --crimson: #f43f5e;
+      --crimson-dim: rgba(244, 63, 94, 0.14);
+      --purple: #a78bfa;
+      --purple-dim: rgba(167, 139, 250, 0.14);
+      --text-main: #edf0f7;
+      --text-secondary: #b6bfd4;
+      --text-muted: #7f89a3;
+      --font-sans: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+      --font-serif: Georgia, "Times New Roman", Palatino, serif;
+      --font-mono: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+      --radius-sm: 8px;
+      --radius-md: 12px;
+      --radius-lg: 16px;
+    }
+
+    *, *::before, *::after {
+      box-sizing: border-box;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      margin: 0;
+      background-color: var(--bg-base);
+      color: var(--text-main);
+      font-family: var(--font-sans);
+      line-height: 1.5;
+      padding-top: env(safe-area-inset-top);
+      padding-bottom: calc(4.5rem + env(safe-area-inset-bottom));
+      overflow-x: hidden;
+    }
+
+    h1, h2, h3, h4, .font-display {
+      font-family: var(--font-serif);
+      letter-spacing: 0.02em;
+      margin: 0;
+    }
+
+    .font-mono {
+      font-family: var(--font-mono);
+    }
+
+    code {
+      font-family: var(--font-mono);
+      background: rgba(255, 255, 255, 0.06);
+      padding: 1px 5px;
+      border-radius: 4px;
+      font-size: 0.85em;
+      color: var(--gold);
+    }
+
+    /* Layout Helpers */
+    .container {
+      max-width: 1180px;
+      margin: 0 auto;
+      padding: 0 14px;
+    }
+
+    @media (min-width: 640px) {
+      .container {
+        padding: 0 24px;
+      }
+    }
+
+    /* Sticky Header */
+    .app-header {
+      position: sticky;
+      top: 0;
+      z-index: 40;
+      background: rgba(15, 17, 26, 0.95);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+      border-bottom: 1px solid var(--border-subtle);
+      box-shadow: 0 8px 24px rgba(0, 0, 0, 0.45);
+    }
+
+    .header-top {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      padding: 12px 0 10px;
+    }
+
+    .brand-group {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      min-width: 0;
+    }
+
+    .brand-crest {
+      width: 38px;
+      height: 38px;
+      border-radius: 10px;
+      background: var(--gold-dim);
+      border: 1px solid rgba(212, 175, 55, 0.45);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+      color: var(--gold);
+    }
+
+    .brand-title {
+      font-size: 1.06rem;
+      font-weight: 700;
+      color: var(--gold);
+      line-height: 1.2;
+    }
+
+    @media (min-width: 640px) {
+      .brand-title {
+        font-size: 1.3rem;
+      }
+    }
+
+    .brand-subtitle {
+      font-size: 0.74rem;
+      color: var(--text-muted);
+      margin-top: 2px;
+    }
+
+    .header-actions {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    /* Progress Bar Strip */
+    .progress-strip {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 8px;
+      padding: 8px 12px;
+      margin-bottom: 10px;
+      background: var(--bg-surface);
+      border: 1px solid var(--border-subtle);
+      border-radius: var(--radius-md);
+    }
+
+    @media (min-width: 640px) {
+      .progress-strip {
+        grid-template-columns: 1fr 1fr;
+        gap: 16px;
+      }
+    }
+
+    .progress-item-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-size: 0.74rem;
+      font-weight: 600;
+      margin-bottom: 5px;
+    }
+
+    .progress-track {
+      height: 7px;
+      background: var(--bg-base);
+      border-radius: 999px;
+      overflow: hidden;
+      border: 1px solid var(--border-subtle);
+    }
+
+    .progress-fill-gold {
+      height: 100%;
+      background: linear-gradient(90deg, #b89024, var(--gold));
+      transition: width 0.25s ease;
+    }
+
+    .progress-fill-cyan {
+      height: 100%;
+      background: linear-gradient(90deg, #0284c7, var(--cyan));
+      transition: width 0.25s ease;
+    }
+
+    /* Navigation Tabs */
+    .nav-tabs {
+      display: flex;
+      gap: 6px;
+      overflow-x: auto;
+      padding-bottom: 10px;
+      scrollbar-width: none;
+    }
+
+    .nav-tabs::-webkit-scrollbar {
+      display: none;
+    }
+
+    .tab-btn {
+      appearance: none;
+      background: var(--bg-surface);
+      border: 1px solid var(--border-subtle);
+      color: var(--text-secondary);
+      font-family: var(--font-sans);
+      font-size: 0.8rem;
+      font-weight: 600;
+      padding: 9px 14px;
+      border-radius: var(--radius-sm);
+      cursor: pointer;
+      white-space: nowrap;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      transition: all 0.16s ease;
+      min-height: 38px;
+    }
+
+    .tab-btn:hover {
+      border-color: var(--border-strong);
+      color: var(--text-main);
+    }
+
+    .tab-btn.active {
+      background: var(--gold-dim);
+      border-color: var(--gold);
+      color: var(--gold);
+      box-shadow: 0 0 14px rgba(212, 175, 55, 0.14);
+    }
+
+    /* Buttons */
+    .btn {
+      appearance: none;
+      border-radius: var(--radius-sm);
+      font-family: var(--font-sans);
+      font-size: 0.78rem;
+      font-weight: 600;
+      padding: 8px 13px;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      border: 1px solid var(--border-subtle);
+      background: var(--bg-elevated);
+      color: var(--text-main);
+      transition: all 0.15s ease;
+      min-height: 36px;
+    }
+
+    .btn:hover {
+      border-color: var(--gold);
+      color: var(--gold);
+    }
+
+    .btn-gold {
+      background: var(--gold);
+      border-color: var(--gold);
+      color: #0f111a;
+      font-weight: 700;
+    }
+
+    .btn-gold:hover {
+      filter: brightness(1.08);
+      color: #0f111a;
+    }
+
+    .btn-pinned {
+      background: var(--purple-dim);
+      border-color: var(--purple);
+      color: #e9d5ff;
+      font-weight: 700;
+    }
+
+    .btn-crimson {
+      background: var(--crimson-dim);
+      border-color: rgba(244, 63, 94, 0.45);
+      color: #fda4af;
+    }
+
+    .btn-crimson:hover {
+      background: rgba(244, 63, 94, 0.25);
+      border-color: var(--crimson);
+      color: #fff;
+    }
+
+    /* Cards & Panels */
+    .card {
+      background: var(--bg-surface);
+      border: 1px solid var(--border-subtle);
+      border-radius: var(--radius-lg);
+      padding: 16px;
+      margin-bottom: 18px;
+      box-shadow: 0 6px 20px rgba(0, 0, 0, 0.28);
+    }
+
+    @media (min-width: 640px) {
+      .card {
+        padding: 22px;
+      }
+    }
+
+    .card-accent-gold {
+      border-left: 4px solid var(--gold);
+    }
+
+    .card-accent-cyan {
+      border-left: 4px solid var(--cyan);
+    }
+
+    .card-accent-crimson {
+      border-left: 4px solid var(--crimson);
+    }
+
+    .card-accent-emerald {
+      border-left: 4px solid var(--emerald);
+    }
+
+    .section-title {
+      font-size: 1.12rem;
+      font-weight: 700;
+      color: var(--gold);
+      margin-bottom: 8px;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    @media (min-width: 640px) {
+      .section-title {
+        font-size: 1.26rem;
+      }
+    }
+
+    /* Badges */
+    .badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      padding: 2px 8px;
+      border-radius: 6px;
+      font-size: 0.7rem;
+      font-weight: 700;
+      letter-spacing: 0.03em;
+      border: 1px solid transparent;
+      white-space: nowrap;
+    }
+
+    .badge-gold {
+      background: var(--gold-dim);
+      color: var(--gold);
+      border-color: rgba(212, 175, 55, 0.35);
+    }
+
+    .badge-cyan {
+      background: var(--cyan-dim);
+      color: var(--cyan);
+      border-color: rgba(56, 189, 248, 0.35);
+    }
+
+    .badge-emerald {
+      background: var(--emerald-dim);
+      color: var(--emerald);
+      border-color: rgba(16, 185, 129, 0.35);
+    }
+
+    .badge-crimson {
+      background: var(--crimson-dim);
+      color: #fda4af;
+      border-color: rgba(244, 63, 94, 0.45);
+    }
+
+    .badge-purple {
+      background: var(--purple-dim);
+      color: var(--purple);
+      border-color: rgba(167, 139, 250, 0.35);
+    }
+
+    /* Crisp Horizontal Act Divider Bar */
+    .act-divider {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      margin: 18px 0 12px;
+      user-select: none;
+    }
+
+    .act-divider:first-child {
+      margin-top: 4px;
+    }
+
+    .act-divider-line {
+      height: 1px;
+      flex: 1;
+      background: linear-gradient(90deg, rgba(212, 175, 55, 0.18), rgba(212, 175, 55, 0.55), rgba(212, 175, 55, 0.18));
+    }
+
+    .act-divider-label {
+      padding: 4px 12px;
+      border-radius: 999px;
+      background: var(--bg-elevated);
+      border: 1px solid rgba(212, 175, 55, 0.5);
+      color: var(--gold);
+      font-size: 0.71rem;
+      font-weight: 800;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      white-space: nowrap;
+    }
+
+    /* Tables */
+    .table-wrap {
+      width: 100%;
+      overflow-x: auto;
+      border: 1px solid var(--border-subtle);
+      border-radius: var(--radius-md);
+      background: var(--bg-input);
+    }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      text-align: left;
+      font-size: 0.83rem;
+    }
+
+    th {
+      background: var(--bg-elevated);
+      color: var(--gold);
+      font-size: 0.72rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      padding: 11px 13px;
+      border-bottom: 1px solid var(--border-strong);
+      white-space: nowrap;
+    }
+
+    td {
+      padding: 11px 13px;
+      border-bottom: 1px solid var(--border-subtle);
+      vertical-align: top;
+      color: var(--text-secondary);
+    }
+
+    tbody tr:last-child td {
+      border-bottom: none;
+    }
+
+    tbody tr:hover {
+      background: rgba(255, 255, 255, 0.02);
+    }
+
+    /* AC Simulator Controls */
+    .sim-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 16px;
+    }
+
+    @media (min-width: 900px) {
+      .sim-grid {
+        grid-template-columns: 1.45fr 1fr;
+      }
+    }
+
+    .sim-controls-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 10px;
+    }
+
+    @media (min-width: 560px) {
+      .sim-controls-grid {
+        grid-template-columns: 1fr 1fr;
+      }
+    }
+
+    .control-box {
+      background: var(--bg-input);
+      border: 1px solid var(--border-subtle);
+      border-radius: var(--radius-md);
+      padding: 10px 12px;
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+
+    .control-label {
+      font-size: 0.73rem;
+      font-weight: 700;
+      color: var(--text-muted);
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+    }
+
+    select, input[type="text"] {
+      width: 100%;
+      background: var(--bg-elevated);
+      border: 1px solid var(--border-strong);
+      color: var(--text-main);
+      border-radius: var(--radius-sm);
+      padding: 8px 10px;
+      font-family: var(--font-sans);
+      font-size: 0.82rem;
+      outline: none;
+      min-height: 38px;
+    }
+
+    select:focus, input[type="text"]:focus {
+      border-color: var(--gold);
+    }
+
+    .toggle-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      background: var(--bg-input);
+      border: 1px solid var(--border-subtle);
+      border-radius: var(--radius-md);
+      padding: 10px 12px;
+      cursor: pointer;
+      min-height: 44px;
+      transition: border-color 0.15s ease;
+    }
+
+    .toggle-row:hover {
+      border-color: var(--border-strong);
+    }
+
+    .stat-readout-panel {
+      background: linear-gradient(165deg, #191e30 0%, #111420 100%);
+      border: 1px solid var(--border-strong);
+      border-radius: var(--radius-md);
+      padding: 16px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 14px;
+    }
+
+    .stat-tiles {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 10px;
+    }
+
+    .stat-tile {
+      background: var(--bg-base);
+      border: 1px solid var(--border-subtle);
+      border-radius: var(--radius-sm);
+      padding: 10px;
+      text-align: center;
+    }
+
+    .stat-tile-val {
+      font-family: var(--font-serif);
+      font-size: 1.5rem;
+      font-weight: 700;
+      line-height: 1.15;
+    }
+
+    .stat-tile-lbl {
+      font-size: 0.68rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: var(--text-muted);
+      margin-top: 3px;
+    }
+
+    /* Checkboxes */
+    .custom-check {
+      appearance: none;
+      -webkit-appearance: none;
+      width: 21px;
+      height: 21px;
+      min-width: 21px;
+      border-radius: 6px;
+      border: 2px solid var(--border-strong);
+      background: var(--bg-base);
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      transition: all 0.15s ease;
+      margin-top: 2px;
+    }
+
+    .custom-check:checked {
+      background: var(--gold);
+      border-color: var(--gold);
+    }
+
+    .custom-check:checked::after {
+      content: "✓";
+      color: #0f111a;
+      font-size: 13px;
+      font-weight: 900;
+    }
+
+    /* Checklist & Bonus Rows */
+    .ledger-row {
+      display: flex;
+      align-items: flex-start;
+      gap: 12px;
+      padding: 12px;
+      border-bottom: 1px solid var(--border-subtle);
+      border-radius: var(--radius-sm);
+      cursor: pointer;
+      transition: background 0.15s ease, opacity 0.15s ease;
+    }
+
+    .ledger-row:hover {
+      background: rgba(255, 255, 255, 0.025);
+    }
+
+    .ledger-row.is-checked {
+      opacity: 0.56;
+    }
+
+    .ledger-row.is-checked .item-title {
+      text-decoration: line-through;
+      color: var(--text-muted);
+    }
+
+    /* Squad Selector Buttons */
+    .squad-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 8px;
+    }
+
+    @media (min-width: 640px) {
+      .squad-grid {
+        grid-template-columns: repeat(4, 1fr);
+      }
+    }
+
+    @media (min-width: 960px) {
+      .squad-grid {
+        grid-template-columns: repeat(7, 1fr);
+      }
+    }
+
+    .squad-btn {
+      appearance: none;
+      background: var(--bg-input);
+      border: 1px solid var(--border-subtle);
+      color: var(--text-secondary);
+      border-radius: var(--radius-md);
+      padding: 10px 10px;
+      text-align: left;
+      cursor: pointer;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 4px;
+      transition: all 0.15s ease;
+      min-height: 64px;
+    }
+
+    .squad-btn:hover {
+      border-color: var(--border-strong);
+      color: var(--text-main);
+    }
+
+    .squad-btn.active {
+      background: var(--gold-dim);
+      border-color: var(--gold);
+      color: var(--text-main);
+      box-shadow: 0 0 14px rgba(212, 175, 55, 0.14);
+    }
+
+    .squad-btn-name {
+      font-family: var(--font-serif);
+      font-size: 0.92rem;
+      font-weight: 700;
+      color: var(--gold);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 4px;
+    }
+
+    .squad-btn-sub {
+      font-size: 0.69rem;
+      line-height: 1.25;
+      color: var(--text-muted);
+    }
+
+    .squad-btn.active .squad-btn-sub {
+      color: var(--text-secondary);
+    }
+
+    /* Alternative Build Switcher Pills */
+    .build-switcher-bar {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 8px;
+      padding: 10px 12px;
+      margin-bottom: 14px;
+      background: var(--bg-input);
+      border: 1px solid var(--border-strong);
+      border-radius: var(--radius-md);
+    }
+
+    .build-switch-pill {
+      appearance: none;
+      background: var(--bg-surface);
+      border: 1px solid var(--border-subtle);
+      color: var(--text-secondary);
+      border-radius: var(--radius-sm);
+      padding: 8px 13px;
+      font-size: 0.8rem;
+      font-weight: 600;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      min-height: 38px;
+      transition: all 0.15s ease;
+    }
+
+    .build-switch-pill:hover {
+      border-color: var(--gold);
+      color: var(--text-main);
+    }
+
+    .build-switch-pill.active {
+      background: var(--gold);
+      border-color: var(--gold);
+      color: #0f111a;
+      font-weight: 700;
+    }
+
+    .ability-bar {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 6px;
+      margin: 10px 0;
+    }
+
+    @media (min-width: 640px) {
+      .ability-bar {
+        grid-template-columns: repeat(6, 1fr);
+      }
+    }
+
+    .ability-box {
+      background: var(--bg-input);
+      border: 1px solid var(--border-subtle);
+      border-radius: var(--radius-sm);
+      padding: 7px 4px;
+      text-align: center;
+    }
+
+    .ability-name {
+      font-size: 0.65rem;
+      font-weight: 700;
+      color: var(--text-muted);
+    }
+
+    .ability-val {
+      font-size: 0.88rem;
+      font-weight: 700;
+      color: var(--text-main);
+    }
+
+    /* Filter Bars */
+    .filter-bar {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 10px;
+      margin-bottom: 14px;
+    }
+
+    @media (min-width: 768px) {
+      .filter-bar {
+        grid-template-columns: 1.5fr auto auto auto;
+        align-items: center;
+      }
+    }
+
+    .pill-group {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+    }
+
+    .filter-pill {
+      appearance: none;
+      background: var(--bg-input);
+      border: 1px solid var(--border-subtle);
+      color: var(--text-secondary);
+      border-radius: 999px;
+      padding: 6px 12px;
+      font-size: 0.75rem;
+      font-weight: 600;
+      cursor: pointer;
+      min-height: 34px;
+    }
+
+    .filter-pill.active {
+      background: var(--gold);
+      border-color: var(--gold);
+      color: #0f111a;
+      font-weight: 700;
+    }
+
+    /* Modal */
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      z-index: 60;
+      background: rgba(5, 7, 12, 0.82);
+      backdrop-filter: blur(6px);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 16px;
+    }
+
+    .modal-backdrop.open {
+      display: flex;
+    }
+
+    .modal-box {
+      background: var(--bg-surface);
+      border: 1px solid var(--border-strong);
+      border-radius: var(--radius-lg);
+      max-width: 560px;
+      width: 100%;
+      padding: 20px;
+      box-shadow: 0 20px 50px rgba(0, 0, 0, 0.65);
+    }
+
+    textarea {
+      width: 100%;
+      min-height: 120px;
+      background: var(--bg-base);
+      border: 1px solid var(--border-strong);
+      border-radius: var(--radius-sm);
+      color: var(--text-main);
+      font-family: var(--font-mono);
+      font-size: 0.75rem;
+      padding: 10px;
+      resize: vertical;
+      outline: none;
+    }
+
+    textarea:focus {
+      border-color: var(--gold);
+    }
+
+    /* Floating Back To Top */
+    .back-top-btn {
+      position: fixed;
+      right: 16px;
+      bottom: calc(16px + env(safe-area-inset-bottom));
+      z-index: 35;
+      background: var(--bg-elevated);
+      border: 1px solid var(--gold);
+      color: var(--gold);
+      border-radius: 999px;
+      padding: 9px 14px;
+      font-size: 0.76rem;
+      font-weight: 700;
+      cursor: pointer;
+      box-shadow: 0 8px 20px rgba(0, 0, 0, 0.5);
+      display: none;
+    }
+
+    .back-top-btn.visible {
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+    }
+
+    /* Multi-column utility */
+    .two-col-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 16px;
+    }
+
+    @media (min-width: 768px) {
+      .two-col-grid {
+        grid-template-columns: 1fr 1fr;
+      }
+    }
+
+    .three-col-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 16px;
+    }
+
+    @media (min-width: 900px) {
+      .three-col-grid {
+        grid-template-columns: repeat(3, 1fr);
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- ==================== STICKY HEADER ==================== -->
+  <header class="app-header">
+    <div class="container">
+      <div class="header-top">
+        <div class="brand-group">
+          <div class="brand-crest" aria-hidden="true">
+            <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <polygon points="12 2 21 7 21 17 12 22 3 17 3 7 12 2"></polygon>
+              <line x1="12" y1="2" x2="12" y2="22"></line>
+              <line x1="3" y1="7" x2="21" y2="17"></line>
+              <line x1="21" y1="7" x2="3" y2="17"></line>
+            </svg>
+          </div>
+          <div>
+            <h1 class="brand-title">BG3 DIQ Party &amp; Build Strategy App</h1>
+            <div class="brand-subtitle">Unarmored Vexing Daredevil Edition &bull; Level 20 DIQ Campaign Ledger</div>
+          </div>
+        </div>
+
+        <div class="header-actions">
+          <button id="openSyncBtn" class="btn" type="button">
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path>
+              <polyline points="7 10 12 15 17 10"></polyline>
+              <line x1="12" y1="15" x2="12" y2="3"></line>
+            </svg>
+            <span>Sync / Backup</span>
+          </button>
+        </div>
+      </div>
+
+      <!-- Global Progress Bars -->
+      <div class="progress-strip" aria-label="Campaign Progress">
+        <div>
+          <div class="progress-item-header">
+            <span style="color: var(--gold);">Gear Acquired</span>
+            <span id="gearProgressText" class="font-mono" style="color: var(--text-main);">0 / 0 (0%)</span>
+          </div>
+          <div class="progress-track">
+            <div id="gearProgressBar" class="progress-fill-gold" style="width: 0%;"></div>
+          </div>
+        </div>
+        <div>
+          <div class="progress-item-header">
+            <span style="color: var(--cyan);">Permanent Bonuses Acquired</span>
+            <span id="bonusProgressText" class="font-mono" style="color: var(--text-main);">0 / 0 (0%)</span>
+          </div>
+          <div class="progress-track">
+            <div id="bonusProgressBar" class="progress-fill-cyan" style="width: 0%;"></div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Primary Sticky Navigation Tabs -->
+      <nav class="nav-tabs" role="tablist" aria-label="Strategy Sections">
+        <button class="tab-btn active" data-tab="overview" role="tab" aria-selected="true">
+          <span>1. Overview &amp; Unarmored Synergy</span>
+        </button>
+        <button class="tab-btn" data-tab="builds" role="tab" aria-selected="false">
+          <span>2. Party Builds</span>
+        </button>
+        <button class="tab-btn" data-tab="gear" role="tab" aria-selected="false">
+          <span>3. Master Gear Checklist</span>
+        </button>
+        <button class="tab-btn" data-tab="bonuses" role="tab" aria-selected="false">
+          <span>4. Permanent Bonuses</span>
+        </button>
+      </nav>
+    </div>
+  </header>
+
+  <!-- ==================== MAIN VIEWPORT ==================== -->
+  <main id="appRoot" class="container" style="padding-top: 18px;"></main>
+
+  <!-- ==================== BACK TO TOP BUTTON ==================== -->
+  <button id="backTopBtn" class="back-top-btn" type="button" aria-label="Back to Top">&uarr; Top</button>
+
+  <!-- ==================== SYNC / BACKUP MODAL ==================== -->
+  <div id="syncModal" class="modal-backdrop" role="dialog" aria-modal="true" aria-labelledby="syncModalTitle">
+    <div class="modal-box">
+      <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:10px;">
+        <h3 id="syncModalTitle" style="color:var(--gold); font-size:1.15rem;">Cross-Device Sync &amp; Progress Backup</h3>
+        <button id="closeSyncBtn" class="btn" type="button" style="padding:4px 10px;">&times;</button>
+      </div>
+      <p style="font-size:0.8rem; color:var(--text-secondary); margin:0 0 12px;">
+        Transfer your checked gear, permanent bonuses, and pinned default character builds across Desktop, Laptop, and Mobile. Export a JSON file or copy/paste the Base64 Sync String below.
+      </p>
+
+      <div style="display:flex; flex-wrap:wrap; gap:8px; margin-bottom:8px;">
+        <button id="showJsonModeBtn" class="filter-pill active" type="button">JSON Format</button>
+        <button id="showBase64ModeBtn" class="filter-pill" type="button">Base64 Sync String</button>
+        <button id="downloadJsonBtn" class="btn" type="button" style="margin-left:auto;">Export JSON File</button>
+        <button id="triggerImportFileBtn" class="btn" type="button">Import JSON File</button>
+        <input type="file" id="importJsonFileInput" accept=".json,application/json" style="display:none;" />
+      </div>
+
+      <textarea id="syncCodeArea" spellcheck="false" aria-label="Backup Data"></textarea>
+      <div id="syncStatusMsg" style="font-size:0.78rem; min-height:20px; margin-top:6px; font-weight:600;"></div>
+
+      <div style="display:flex; flex-wrap:wrap; justify-content:space-between; gap:8px; margin-top:12px;">
+        <div style="display:flex; flex-wrap:wrap; gap:8px;">
+          <button id="copySyncBtn" class="btn btn-gold" type="button">Copy Sync Code</button>
+          <button id="importSyncBtn" class="btn" type="button">Apply / Paste Code</button>
+        </div>
+        <button id="resetProgressBtn" class="btn btn-crimson" type="button">Reset All Progress</button>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    (function () {
+      "use strict";
+
+      // =========================================================================
+      // 1. SANDBOX-SAFE STORAGE & PWA INITIALIZATION
+      // =========================================================================
+      const STORAGE_KEY = "bg3_diq_unarmored_daredevil_v2";
+      let inMemoryStorage = null;
+
+      function safeReadStorage() {
+        try {
+          const raw = window.localStorage.getItem(STORAGE_KEY);
+          if (!raw) return inMemoryStorage;
+          return JSON.parse(raw);
+        } catch (err) {
+          return inMemoryStorage;
+        }
+      }
+
+      function safeWriteStorage(stateObj) {
+        inMemoryStorage = JSON.parse(JSON.stringify(stateObj));
+        try {
+          window.localStorage.setItem(STORAGE_KEY, JSON.stringify(stateObj));
+        } catch (err) {
+          // Gracefully fall back to inMemoryStorage inside restricted sandboxed viewers
+        }
+      }
+
+      function initPwaSafely() {
+        try {
+          if (
+            typeof navigator !== "undefined" &&
+            "serviceWorker" in navigator &&
+            window.location &&
+            (window.location.protocol === "https:" || window.location.hostname === "localhost")
+          ) {
+            const swCode = "self.addEventListener('fetch', function() {});";
+            const blob = new Blob([swCode], { type: "application/javascript" });
+            const swUrl = URL.createObjectURL(blob);
+            navigator.serviceWorker.register(swUrl).catch(function () {});
+          }
+        } catch (err) {
+          // Suppress SecurityError in restricted environments
+        }
+      }
+
+      initPwaSafely();
+
+      // =========================================================================
+      // 2. COMPLETE DATASET: 7 CHARACTERS & 8 LEVEL 20 DIQ BUILDS
+      //    (Includes BOTH Astarion builds: Gloom Stalker/Fencer & Debonaire/Vampire)
+      // =========================================================================
+      const CHARACTER_ROSTER = [
+        {
+          id: "gale",
+          name: "Gale (Origin)",
+          shortTag: "Mesmerist 20",
+          builds: [
+            {
+              buildId: "gale_vexing_daredevil",
+              shortName: "Vexing Daredevil",
+              title: "Vexing Daredevil Mesmerist 20 — Unarmored Dodgetank, Face & Piercing Finisher",
+              multiclass: "Vexing Daredevil Mesmerist 20",
+              badgeColor: "badge-purple",
+              abilitiesStart: { STR: 8, DEX: 16, CON: 14, INT: 10, WIS: 10, CHA: 17 },
+              abilitiesEnd: { STR: "8 (19 Club)", DEX: 18, CON: 14, INT: 10, WIS: 10, CHA: 22 },
+              featsAndBoons: [
+                "Level 3: Daredevil's Boon — Superior Defense (+CHA to AC when unarmored & no shield)",
+                "Level 4: Experienced Defence (+1 Unarmored AC) & ASI (+2 CHA -> 20 CHA with Ethel's Hair)",
+                "Level 8: ASI (+2 DEX -> 18 DEX permanently after swapping off Graceful Cloth)",
+                "Level 12: Alert (+5 Initiative, cannot be Surprised)",
+                "Level 16: Savage Attacker (Reroll weapon damage dice on Piercing finishers)",
+                "Level 19: ASI (+2 CHA -> 24 CHA with Mirror of Loss)"
+              ],
+              coreMechanic:
+                "Monk-Style Unarmored Superior Defense: Keep BOTH Chest (Clothing/Robes only — NO Light Armor or Bhaalist Armor) and Off-Hand Shield slot completely empty to unlock your full +5 Charisma modifier to AC (10 Base + 3 DEX + 5 CHA + 1 Experienced Defence = 19 AC at Level 4). Equipping a Light weapon in the off-hand (Club of Hill Giant Strength, Sussur Dagger, or Bloodthirst) preserves unarmored AC without requiring Dual Wielder.",
+              rotation: [
+                "Turn 1 (Save Shred & Lockdown): Cast Mind Sliver (-1d4 Saves) + apply Hypnotic Stare (Disadvantage on enemy saves) inside Shadowheart's Phalar Aluve: Shriek (-1d4 Saves), then drop Hypnotic Pattern or Confusion.",
+                "Off-Turn Reaction: Use Daring Riposte to punish melee attackers who miss your 23–29+ Unarmored AC.",
+                "Execution Phase: Step into Astarion's (Debonaire) or Lae'zel's Bhaalist Aura of Murder and strike with Duellist's Prerogative / Crimson Mischief + Bloodthirst + Luck of the Far Realms."
+              ],
+              gearFilterChar: "Gale",
+              gearNotes: [
+                { act: "Act 1", slot: "Gloves", name: "Bracers of Defence (+2 AC)", note: "Apothecary's Cellar gilded chest behind illusory wall (Blighted Village). Flat +2 AC (19 -> 21 AC) while wearing clothing and no shield." },
+                { act: "Act 1", slot: "Chest (Clothing)", name: "The Graceful Cloth (+2 DEX)", note: "Lady Esther (Rosymorn Monastery Trail). Boosts 16 DEX to 18 (+1 AC -> 22 AC, +1 Initiative, +1 finesse attacks, permanent Advantage on DEX checks)." },
+                { act: "Act 1", slot: "Ring 1", name: "Ring of Protection (+1 AC & +1 Saves)", note: "Mol in Emerald Grove for stealing the Idol of Silvanus (pushes Act 1 AC to 23)." },
+                { act: "Act 1", slot: "Off-Hand (Light)", name: "Club of Hill Giant Strength / Sussur Dagger", note: "Top floor of Arcane Tower (19 STR for massive jumps & shove immunity) or Blighted Village forge (Silence on hit). Light property keeps Superior Defense active." },
+                { act: "Act 2", slot: "Chest (Clothing)", name: "Potent Robe (+1 AC & +5 Start-of-Turn Temp HP)", note: "Alfira at Last Light Inn for rescuing the Tieflings. Replaces Graceful Cloth; grants +1 AC, +5 Temp HP at the start of every turn, and +5 CHA damage to Mind Sliver." },
+                { act: "Act 2", slot: "Cloak & Boots", name: "Cloak of Protection & Evasive Shoes", note: "Quartermaster Talli & Mattis at Last Light Inn (+2 combined AC & +1 Saves while keeping gloves free for Bracers of Defence)." },
+                { act: "Act 3", slot: "Chest (Clothing)", name: "Vest of Soul Rejuvenation or Robe of the Weave", note: "Sorcerous Sundries / Ramazith's Tower. Both grant +2 AC; Vest heals on spell saves, Robe adds +1 Spell Save DC & Spell Attack Rolls." },
+                { act: "Act 3", slot: "Main / Off-Hand", name: "Crimson Mischief + Bloodthirst (or Duellist's Prerogative)", note: "Orin the Red / Lora. Off-hand Bloodthirst adds +1 AC & -1 crit threshold while keeping unarmored AC intact." }
+              ],
+              levels: [
+                { lvl: "1–2", feature: "Mesmerist Base, Hypnotic Stare (-Saves / Disadvantage), Mental Ambiguity, Mesmeric Mirror", feat: "—", spells: "Mind Sliver, Vicious Mockery, Dissonant Whispers, Tasha's Hideous Laughter" },
+                { lvl: "3", feature: "Vexing Daredevil Subclass — Daredevil's Boon: Superior Defense (+CHA to Unarmored AC with no armor & no shield)", feat: "—", spells: "Hold Person, Mirror Image, Phantasmal Force" },
+                { lvl: "4", feature: "Experienced Defence (+1 Unarmored AC -> 19 AC baseline)", feat: "ASI (+2 CHA -> 20 CHA)", spells: "Blindness, Suggestion" },
+                { lvl: "5–6", feature: "Extra Attack (Daring Assault), Daring Riposte (Reaction attack when missed), Bold Stare: Sapped", feat: "—", spells: "Hypnotic Pattern, Fear, Counterspell, Slow" },
+                { lvl: "7–8", feature: "4th-Level Mesmerist Spells & Improved Mesmerist Tricks", feat: "ASI (+2 DEX -> 18 DEX)", spells: "Confusion, Greater Invisibility, Dimension Door" },
+                { lvl: "9–10", feature: "Bold Stare: Psychic Inception & Greater Daredevil's Boon", feat: "—", spells: "Hold Monster, Dominate Person, Synaptic Static" },
+                { lvl: "11–12", feature: "6th-Level Mesmerist Spells & Uncanny Reflexes", feat: "Alert (+5 Initiative)", spells: "Otto's Irresistible Dance, Mass Suggestion" },
+                { lvl: "13–16", feature: "DIQ Epic Mesmerist Progression, Master Illusionist, Grand Hypnotic Stare", feat: "Savage Attacker (Lv 16)", spells: "7th/8th-Level Enchantments & Illusions" },
+                { lvl: "17–20", feature: "DIQ Capstone: Supreme Daredevil & 9th-Level Mesmerist Mastery", feat: "ASI (+2 CHA -> 24 CHA, Lv 19)", spells: "Foresight, Dominate Monster, Power Word Stun" }
+              ]
+            }
+          ]
+        },
+        {
+          id: "astarion",
+          name: "Astarion",
+          shortTag: "Ranger/Rogue OR Debonaire",
+          builds: [
+            {
+              buildId: "astarion_gloom_fencer",
+              shortName: "Gloom Stalker / Fencer",
+              title: "Astarion Build 1: Gloom Stalker Ranger 11 / Fencer Rogue 9 — Ranged Ambush & Crit Striker",
+              multiclass: "Gloom Stalker Ranger 11 / Fencer Rogue 9",
+              badgeColor: "badge-emerald",
+              abilitiesStart: { STR: 8, DEX: 17, CON: 14, INT: 10, WIS: 14, CHA: 10 },
+              abilitiesEnd: { STR: "8 (19 Club)", DEX: 22, CON: 14, INT: 10, WIS: 14, CHA: 10 },
+              featsAndBoons: [
+                "Level 4 (Ranger 4): Sharpshooter (+10 Ranged Damage, ignores high ground penalty)",
+                "Level 9 (Rogue 4): ASI (+2 DEX -> 20 DEX)",
+                "Level 13 (Rogue 8): Alert (+5 Initiative — guarantees #1 turn order)",
+                "Level 18 (Ranger 8): ASI (+2 DEX -> 22 DEX with Mirror of Loss)"
+              ],
+              coreMechanic:
+                "Opens every encounter from stealth with Dread Ambusher (+3 Initiative, +1 extra attack Round 1, +1d8 damage), Sharpshooter +10 damage, and Fencer Rogue Cunning Strikes / Riposte. Uses Titanstring Bow + Club of Hill Giant Strength in Acts 1–2 before upgrading to Gontr Mael / The Dead Shot in Act 3.",
+              rotation: [
+                "Turn 1 Ambush: Fire Dread Ambusher + 2x Extra Attacks with Arrow of Many Targets + Risky Ring Advantage (guaranteed Sneak Attack).",
+                "Utility: Handles every lock, trap, and pickpocket check in the campaign with Rogue Expertise + Smuggler's Ring."
+              ],
+              gearFilterChar: "Astarion",
+              gearNotes: [
+                { act: "Act 1", slot: "Longbow", name: "Titanstring Bow", note: "Brem at Zhentarim Hideout. Adds Strength modifier (from Club of Hill Giant Strength) on top of Dexterity to every shot." },
+                { act: "Act 1", slot: "Gloves & Ring", name: "Gloves of Archery & Smuggler's Ring", note: "Grat the Trader (+2 ranged damage) & Risen Road skeleton (+2 Sleight of Hand & Stealth)." },
+                { act: "Act 2", slot: "Rings", name: "Risky Ring & Killer's Sweetheart", note: "Araj Oblodra (permanent Advantage on all attacks -> 100% Sneak Attack uptime) & Self-Same Trial (Auto-Crit)." },
+                { act: "Act 3", slot: "Bow & Helm", name: "Gontr Mael / The Dead Shot & Sarevok's Horned Helmet", note: "Steel Watch Foundry / Stormshore Armoury & Murder Tribunal (-1 crit threshold & Celestial Haste)." },
+                { act: "Act 3", slot: "Melee Stat-Sticks", name: "Knife of the Undermountain King + Rhapsody", note: "Crèche Y'llek + Cazador's Palace (-1 crit threshold & +3 Scarlet Remorse attack/damage)." }
+              ],
+              levels: [
+                { lvl: "1–3", feature: "Gloom Stalker Ranger 1–3: Archery (+2 Attack), Dread Ambusher (+3 Init & Round 1 extra attack), Umbral Sight", feat: "—", spells: "Hunter's Mark, Longstrider, Disguise Self" },
+                { lvl: "4–5", feature: "Ranger 4–5: Extra Attack & 2nd-Level Ranger Spells", feat: "Sharpshooter (Lv 4)", spells: "Pass Without Trace, Misty Step, Spike Growth" },
+                { lvl: "6–9", feature: "Fencer Rogue 1–4: Sneak Attack (2d6), Cunning Action, Fencer Riposte & Cunning Strikes", feat: "ASI (+2 DEX -> 20 DEX, Lv 9)", spells: "—" },
+                { lvl: "10–14", feature: "Fencer Rogue 5–9: Uncanny Dodge, Evasion, Expertise, 5d6 Sneak Attack, Fencer Panache", feat: "Alert (+5 Initiative, Lv 13)", spells: "—" },
+                { lvl: "15–17", feature: "Gloom Stalker Ranger 6–8: Iron Mind (WIS & INT Save Proficiency), Land's Stride", feat: "—", spells: "Protection from Energy" },
+                { lvl: "18–20", feature: "Gloom Stalker Ranger 9–11: Stalker's Flurry (reroll missed weapon attack once/turn) & 3rd-Level Spells", feat: "ASI (+2 DEX -> 22 DEX, Lv 18)", spells: "Conjure Barrage, Lightning Arrow" }
+              ]
+            },
+            {
+              buildId: "astarion_debonaire_vampire",
+              shortName: "Debonaire Rogue / Vampire",
+              title: "Astarion Build 2: Debonaire Rogue 17 / First Vampire Warlock 3 — Melee Bhaalist Aura & Charm Assassin",
+              multiclass: "Debonaire Rogue 17 / First Vampire Warlock 3",
+              badgeColor: "badge-crimson",
+              abilitiesStart: { STR: 8, DEX: 17, CON: 14, INT: 10, WIS: 10, CHA: 16 },
+              abilitiesEnd: { STR: 8, DEX: 22, CON: 14, INT: 10, WIS: 10, CHA: 18 },
+              featsAndBoons: [
+                "Level 4 (Debonaire Rogue 4): ASI (+2 DEX -> 19/20 DEX with Ethel/Mirror)",
+                "Level 7–9 (First Vampire Warlock 1–3): Vampiric Bite, Pact of the Blade, Devil's Sight & Dark One's Blessing",
+                "Level 11 (Debonaire Rogue 8): Savage Attacker (Reroll massive Sneak Attack + Piercing dice)",
+                "Level 15 (Debonaire Rogue 12): Alert (+5 Initiative) & Reliable Talent"
+              ],
+              coreMechanic:
+                "Primary Melee Bhaalist Armor Carrier & Unarmored Gale Partner! Wears Bhaalist Armor (Aura of Murder) and stands in melee beside priority bosses—inflicting Piercing Vulnerability (2x damage) on everything within 2m so BOTH Astarion's dual daggers and unarmored Gale's Piercing attacks hit for doubled damage while Gale keeps his chest/shield free! Exploits Debonaire Rogue's Rogueish Charm to deal massive bonus Sneak Attack damage against targets Charmed/Hypnotized by Gale.",
+              rotation: [
+                "Synergy Loop: Gale casts Hypnotic Pattern / Confusion / Charm -> Astarion steps into melee to project Bhaalist Aura of Murder and triggers Debonaire bonus damage + 9d6 Sneak Attack.",
+                "Sustain: Uses First Vampire Warlock life-drain & Temp HP on kill alongside Vampiric Bite to tank frontline melee."
+              ],
+              gearFilterChar: "Astarion",
+              gearNotes: [
+                { act: "Act 1", slot: "Daggers", name: "Knife of the Undermountain King + Sussur Dagger", note: "Crèche Y'llek & Blighted Village forge (-1 crit threshold & Silence-on-hit against casters)." },
+                { act: "Act 1", slot: "Armor & Ring", name: "The Graceful Cloth / Studded Leather +1 & Smuggler's Ring", note: "Early AC & Sleight of Hand until Act 2/3 Light Armor upgrades." },
+                { act: "Act 2", slot: "Rings & Cloak", name: "Risky Ring & Killer's Sweetheart", note: "Araj Oblodra & Self-Same Trial (guaranteed Sneak Attack + on-demand Crit)." },
+                { act: "Act 3", slot: "Armor (Aura Carrier)", name: "Bhaalist Armor (Aura of Murder)", note: "Murder Tribunal (Echo of Abazigal). Inflicts Piercing Vulnerability within 2m—unlocks 2x damage for Astarion AND unarmored Gale!" },
+                { act: "Act 3", slot: "Dual Blades", name: "Crimson Mischief + Bloodthirst (or Rhapsody)", note: "Orin / Cazador. Dual Piercing finesse blades that shred Bhaalist-vulnerable targets." }
+              ],
+              levels: [
+                { lvl: "1–3", feature: "Debonaire Rogue 1–3: Sneak Attack (2d6), Cunning Action, Rogueish Charm (bonus damage vs Charmed/Incapacitated)", feat: "—", spells: "Charm Person (Debonaire)" },
+                { lvl: "4–6", feature: "Debonaire Rogue 4–6: Uncanny Dodge, Expertise, Swashbuckling Panache & 3d6 Sneak Attack", feat: "ASI (+2 DEX -> 20 DEX, Lv 4)", spells: "—" },
+                { lvl: "7–9", feature: "First Vampire Warlock 1–3: Vampiric Drain, Pact of the Blade, Devil's Sight, Darkness & Misty Step", feat: "—", spells: "Hex, Armour of Agathys, Darkness, Misty Step" },
+                { lvl: "10–13", feature: "Debonaire Rogue 7–10: Evasion, Master of Charm, 5d6 Sneak Attack", feat: "Savage Attacker (Lv 11)", spells: "—" },
+                { lvl: "14–17", feature: "Debonaire Rogue 11–14: Reliable Talent (minimum 10 on proficient rolls), Blindsense, 7d6 Sneak Attack", feat: "Alert (+5 Initiative, Lv 15)", spells: "—" },
+                { lvl: "18–20", feature: "Debonaire Rogue 15–17: Slippery Mind (WIS Save Prof.), Elusive, 9d6 Sneak Attack Capstone", feat: "ASI (+2 DEX -> 22 DEX, Lv 19)", spells: "—" }
+              ]
+            }
+          ]
+        },
+        {
+          id: "laezel",
+          name: "Lae'zel",
+          shortTag: "Conquest 12 / Echo 8",
+          builds: [
+            {
+              buildId: "laezel_conquest_echo",
+              shortName: "Conquest Paladin / Echo Knight",
+              title: "Lae'zel: Oath of Conquest Paladin 12 / Echo Knight Fighter 8 — Frontline Tank & Alt Bhaalist Carrier",
+              multiclass: "Oath of Conquest Paladin 12 / Echo Knight Fighter 8",
+              badgeColor: "badge-crimson",
+              abilitiesStart: { STR: 17, DEX: 12, CON: 15, INT: 10, WIS: 10, CHA: 14 },
+              abilitiesEnd: { STR: "22 (24 Pot.)", DEX: 12, CON: 16, INT: 10, WIS: 10, CHA: 16 },
+              featsAndBoons: [
+                "Level 4 (Paladin 4): Great Weapon Master (+10 Melee Damage & Bonus Action attack)",
+                "Level 8 (Paladin 8): ASI (+2 STR -> 20 STR with Everlasting Vigour)",
+                "Level 12 (Paladin 12): Savage Attacker (Reroll Divine Smite & weapon dice)",
+                "Level 16 & 18 (Fighter 4 & 6): Alert (+5 Initiative) & ASI (+2 CHA -> 16)"
+              ],
+              coreMechanic:
+                "Unbreakable frontline anchor combining Conquest Paladin's Aura of Protection + Aura of Conquest (freezes Frightened foes at 0 movement) with Echo Knight's Manifest Echo, Unleash Incarnation, and Action Surge. Also serves as the Heavy/Light Armor swap carrier for Bhaalist Armor whenever Astarion runs ranged Gloom Stalker.",
+              rotation: [
+                "Turn 1: Manifest Echo beside priority boss -> Conquering Presence (AoE Frighten) -> Action Surge + Unleash Incarnation + Divine Smites.",
+                "Bhaalist Flex: If Astarion is using Gloom Stalker, Lae'zel wears Bhaalist Armor + Nyrulna / Shar's Spear to project Aura of Murder for Gale."
+              ],
+              gearFilterChar: "Lae'zel",
+              gearNotes: [
+                { act: "Act 1", slot: "Weapon", name: "Everburn Blade -> Soulbreaker Greatsword", note: "Nautiloid & Crèche Y'llek (+2 Initiative & Soulbreaker stun)." },
+                { act: "Act 1", slot: "Armor & Ring", name: "Adamantine Splint Armour & Caustic Band", note: "Grymforge (crit immunity & Reeling) & Derryth Bonecloak (+2 Acid per hit)." },
+                { act: "Act 2", slot: "Gloves", name: "Flawed Helldusk Gloves", note: "Dammon at Last Light Inn (+1d4 Fire on all melee attacks)." },
+                { act: "Act 3", slot: "Armor (Alt Aura)", name: "Bhaalist Armor (or Armour of Persistence)", note: "Wear Bhaalist Armor + Nyrulna when Astarion is ranged so Gale still gets Piercing Vulnerability!" },
+                { act: "Act 3", slot: "Gloves & Sword", name: "Gauntlets of Hill Giant Strength & Balduran's Giantslayer", note: "House of Hope (23 STR) & Wyrmway (Ansur)." }
+              ],
+              levels: [
+                { lvl: "1–3", feature: "Conquest Paladin 1–3: Divine Smite, Conquering Presence (AoE Frighten), Guided Strike (+10 Attack)", feat: "—", spells: "Command, Bless, Armour of Agathys" },
+                { lvl: "4–6", feature: "Paladin 4–6: Extra Attack & Aura of Protection (+CHA to all nearby Saving Throws)", feat: "Great Weapon Master (Lv 4)", spells: "Misty Step, Hold Person, Aid" },
+                { lvl: "7–9", feature: "Paladin 7–9: Aura of Conquest (Frightened enemies have 0 speed & take psychic damage)", feat: "ASI (+2 STR, Lv 8)", spells: "Fear, Haste, Blinding Smite" },
+                { lvl: "10–12", feature: "Paladin 10–12: Aura of Courage & Improved Divine Smite (+1d8 Radiant every hit)", feat: "Savage Attacker (Lv 12)", spells: "Death Ward" },
+                { lvl: "13–15", feature: "Echo Knight Fighter 1–3: Action Surge, Manifest Echo, Unleash Incarnation", feat: "—", spells: "—" },
+                { lvl: "16–20", feature: "Echo Knight Fighter 4–8: Extra Attack (2), Echo Avatar, Shadow Martyr", feat: "Alert (Lv 16), ASI (+2 CHA, Lv 18)", spells: "—" }
+              ]
+            }
+          ]
+        },
+        {
+          id: "shadowheart",
+          name: "Shadowheart",
+          shortTag: "Twilight Cleric 20",
+          builds: [
+            {
+              buildId: "shadowheart_twilight",
+              shortName: "Twilight Cleric 20",
+              title: "Shadowheart: Twilight Domain Cleric 20 — Twilight Sanctuary, Radiant Orbs & Save Shred",
+              multiclass: "Twilight Domain Cleric 20",
+              badgeColor: "badge-cyan",
+              abilitiesStart: { STR: 10, DEX: 14, CON: 15, INT: 8, WIS: 17, CHA: 10 },
+              abilitiesEnd: { STR: 10, DEX: 14, CON: 16, INT: 8, WIS: 22, CHA: 10 },
+              featsAndBoons: [
+                "Level 4: Resilient (Constitution) (+1 CON -> 16 & CON Save Proficiency for Spirit Guardians)",
+                "Level 8: ASI (+2 WIS -> 19/20 WIS)",
+                "Level 12: Alert (+5 Initiative — gets Twilight Sanctuary & Phalar Aluve: Shriek up first)",
+                "Level 16 & 19: War Caster & ASI (+2 WIS -> 22 WIS)"
+              ],
+              coreMechanic:
+                "Anchors party defense with Twilight Sanctuary (1d6 + Cleric Level Temp HP at the end of every ally's turn), Phalar Aluve: Shriek (-1d4 Enemy Saving Throws, stacking with Gale's Mind Sliver), and Spirit Guardians + Luminous Armour to stack -10 Attack Roll Radiant Orbs across entire rooms.",
+              rotation: [
+                "Turn 1: Activate Twilight Sanctuary + Phalar Aluve: Shriek (or Spirit Guardians) and walk into melee range.",
+                "Bonus Action: Mass Healing Word triggers Whispering Promise (Bless) + Hellrider's Pride (Blade Ward) party-wide."
+              ],
+              gearFilterChar: "Shadowheart",
+              gearNotes: [
+                { act: "Act 1", slot: "Weapon", name: "Phalar Aluve (Shriek Aura)", note: "Underdark sword in the stone. Shriek (-1d4 Enemy Saves) stacks directly with Gale's Mind Sliver!" },
+                { act: "Act 1", slot: "Chest & Gloves", name: "Luminous Armour & Hellrider's Pride", note: "Selûnite Outpost (Radiant Orb shockwave) & Zevlor (Blade Ward on heal)." },
+                { act: "Act 1", slot: "Ring & Boots", name: "The Whispering Promise & Boots of Stormy Clamour", note: "Volo/Grat (Bless on heal) & Omeluum (Reverberation on condition)." },
+                { act: "Act 2", slot: "Gloves & Ring", name: "Luminous Gloves & Coruscation Ring", note: "Potter's Chest & Last Light Inn cellar (maximum Radiant Orb stacking)." },
+                { act: "Act 3", slot: "Shield & Amulet", name: "Viconia's Walking Fortress & Amulet of the Devout", note: "House of Grief (+3 Shield & Reflective Shell) & Stormshore Tabernacle (+2 Spell DC & +1 Channel Divinity)." }
+              ],
+              levels: [
+                { lvl: "1–2", feature: "Twilight Domain: 300ft Darkvision, Vigilant Blessing (Adv. Initiative), Twilight Sanctuary", feat: "—", spells: "Bless, Healing Word, Faerie Fire, Command" },
+                { lvl: "3–5", feature: "2nd & 3rd-Level Cleric Spells, Destroy Undead", feat: "Resilient: CON (Lv 4)", spells: "Spirit Guardians, Aid, Mass Healing Word, Leomund's Tiny Hut" },
+                { lvl: "6–8", feature: "Steps of Night (Bonus Action Flight in dim light), 2x Channel Divinity, Divine Strike", feat: "ASI (+2 WIS, Lv 8)", spells: "Greater Invisibility, Freedom of Movement, Death Ward" },
+                { lvl: "9–12", feature: "Divine Intervention & 6th-Level Cleric Spells", feat: "Alert (Lv 12)", spells: "Circle of Power, Heroes' Feast, Heal" },
+                { lvl: "13–16", feature: "DIQ Epic Cleric Progression & 3x Channel Divinity", feat: "War Caster (Lv 16)", spells: "7th & 8th-Level Cleric Spells" },
+                { lvl: "17–20", feature: "Twilight Shroud (+2 AC & Saves inside Twilight Sanctuary) & 9th-Level Mastery", feat: "ASI (+2 WIS, Lv 19)", spells: "Mass Heal, True Resurrection" }
+              ]
+            }
+          ]
+        },
+        {
+          id: "karlach",
+          name: "Karlach",
+          shortTag: "Zealot 12 / Champion 8",
+          builds: [
+            {
+              buildId: "karlach_zealot_champion",
+              shortName: "Zealot Barbarian / Champion",
+              title: "Karlach: Path of the Zealot Barbarian 12 / Champion Fighter 8 — Relentless Crit Bruiser",
+              multiclass: "Path of the Zealot Barbarian 12 / Champion Fighter 8",
+              badgeColor: "badge-crimson",
+              abilitiesStart: { STR: 17, DEX: 14, CON: 16, INT: 8, WIS: 10, CHA: 8 },
+              abilitiesEnd: { STR: "22 (27 Elixir)", DEX: 14, CON: 16, INT: 8, WIS: 10, CHA: 8 },
+              featsAndBoons: [
+                "Level 4 (Barbarian 4): Great Weapon Master (+10 Damage & Bonus Action attack on crit/kill)",
+                "Level 8 (Barbarian 8): ASI (+2 STR -> 20 STR with Everlasting Vigour)",
+                "Level 12 (Barbarian 12): Savage Attacker (Reroll weapon + Divine Fury damage dice)",
+                "Level 16 & 18 (Fighter 4 & 6): Alert (+5 Initiative) & ASI (+2 CON)"
+              ],
+              coreMechanic:
+                "Combines Reckless Attack (permanent Advantage on all melee attacks) with Champion Fighter's Improved Critical (19–20 crit range, stacking with Dead Shot / Sarevok's Helm to 16–20), Zealot Divine Fury radiant/necrotic burst, and Action Surge.",
+              rotation: [
+                "Turn 1: Rage (Zealot) -> Reckless Attack + Great Weapon Master + Action Surge to fish for 16–20 Critical Hits and trigger GWM Bonus Action cleaves."
+              ],
+              gearFilterChar: "Karlach",
+              gearNotes: [
+                { act: "Act 1", slot: "Weapon & Gloves", name: "Returning Pike / Everburn Blade & Gloves of Growling Underdog", note: "Goblin Camp & Shattered Sanctum (early Advantage & thrown backup)." },
+                { act: "Act 2", slot: "Halberd & Ring", name: "Halberd of Vigilance & Killer's Sweetheart", note: "Moonrise Towers (+1 Initiative & Force damage) & Self-Same Trial." },
+                { act: "Act 3", slot: "Greatsword & Armor", name: "Balduran's Giantslayer & Bonespike Garb", note: "Wyrmway (Ansur) & Rivington (Exxvikyap — Temp HP on Rage & physical damage reduction)." },
+                { act: "Act 3", slot: "Helm & Bow", name: "Sarevok's Horned Helmet & The Dead Shot", note: "Murder Tribunal & Stormshore Armoury (-2 combined crit threshold for Reckless Crit fishing)." }
+              ],
+              levels: [
+                { lvl: "1–3", feature: "Zealot Barbarian 1–3: Rage, Reckless Attack, Divine Fury (+1d6 + half Barb level Radiant/Necrotic)", feat: "—", spells: "—" },
+                { lvl: "4–6", feature: "Barbarian 4–6: Extra Attack, Fast Movement, Fanatical Focus (reroll failed Save while raging)", feat: "Great Weapon Master (Lv 4)", spells: "—" },
+                { lvl: "7–9", feature: "Barbarian 7–9: Feral Instinct (+3 Initiative, cannot be Surprised), Brutal Critical", feat: "ASI (+2 STR, Lv 8)", spells: "—" },
+                { lvl: "10–12", feature: "Barbarian 10–12: Zealous Presence (Bonus Action AoE Advantage for allies)", feat: "Savage Attacker (Lv 12)", spells: "—" },
+                { lvl: "13–15", feature: "Champion Fighter 1–3: Great Weapon Fighting, Action Surge, Improved Critical (19–20)", feat: "—", spells: "—" },
+                { lvl: "16–20", feature: "Champion Fighter 4–8: Extra Attack (2), Remarkable Athlete", feat: "Alert (Lv 16), ASI (+2 CON, Lv 18)", spells: "—" }
+              ]
+            }
+          ]
+        },
+        {
+          id: "wyll",
+          name: "Wyll",
+          shortTag: "Chronurgy Wizard 20",
+          builds: [
+            {
+              buildId: "wyll_chronurgy",
+              shortName: "Chronurgy Wizard 20",
+              title: "Wyll: Chronurgy Wizard 20 — Timeline Control, Reroll Manipulation & AoE Artillery",
+              multiclass: "Chronurgy Wizard 20",
+              badgeColor: "badge-gold",
+              abilitiesStart: { STR: 8, DEX: 14, CON: 16, INT: 17, WIS: 10, CHA: 10 },
+              abilitiesEnd: { STR: 8, DEX: 14, CON: 16, INT: 22, WIS: 10, CHA: 10 },
+              featsAndBoons: [
+                "Level 4: ASI (+2 INT -> 19/20 INT)",
+                "Level 8: Alert (+5 Initiative + Temporal Awareness = +10 Initiative to act before bosses)",
+                "Level 12: War Caster (Advantage on Concentration saves for Wall of Force / Haste)",
+                "Level 16 & 19: Dual Wielder (Markoheshkir + Rhapsody/Staff of Spellpower) & ASI (+2 INT -> 22 INT)"
+              ],
+              coreMechanic:
+                "Controls the battlefield timeline with Temporal Awareness (+INT to Initiative), Chronal Shift (forces bosses to reroll critical hits or successful saves against Gale's/Wyll's control spells), Arcane Abeyance (stores a 4th-level spell in a bead for double-concentration combos), and Markoheshkir Chain Lightning.",
+              rotation: [
+                "Turn 1: Act first with +10 Initiative -> Drop Wall of Force, Slow, or Black Hole + Chain Lightning (Markoheshkir).",
+                "Reaction: Use Chronal Shift to force an enemy to reroll their save against Gale's Hold Monster / Hypnotic Pattern."
+              ],
+              gearFilterChar: "Wyll",
+              gearNotes: [
+                { act: "Act 1", slot: "Staff & Amulet", name: "The Spellsparkler & Psychic Spark", note: "Waukeen's Rest & Blurg (Lightning Charges + extra Magic Missile dart)." },
+                { act: "Act 2", slot: "Ring & Hat", name: "Callous Glow Ring & Hat of Fire Acuity", note: "Gauntlet of Shar (+2 Radiant per hit) & Last Light Inn Strange Ox (Scorching Ray -> +10 Spell Save DC)." },
+                { act: "Act 3", slot: "Staff & Hood", name: "Markoheshkir & Hood of the Weave", note: "Ramazith's Tower & Mystic Carrion (+2 Spell Save DC, Arcane Battery & Kereska's Favour)." },
+                { act: "Act 3", slot: "Robes", name: "Robe of the Weave (if Gale wears Vest of Soul Rejuvenation)", note: "Ramazith's Tower (+2 AC, +1 Spell Save DC & Spell Attack Rolls)." }
+              ],
+              levels: [
+                { lvl: "1–3", feature: "Chronurgy Wizard 1–3: Chronal Shift (2x/day reroll reaction), Temporal Awareness (+INT to Initiative)", feat: "—", spells: "Shield, Magic Missile, Misty Step, Web, Hold Person" },
+                { lvl: "4–6", feature: "Wizard 4–6: 3rd-Level Spells & Momentary Stasis (CON save incapacitate)", feat: "ASI (+2 INT, Lv 4)", spells: "Counterspell, Haste, Fireball, Slow" },
+                { lvl: "7–10", feature: "Wizard 7–10: Arcane Abeyance (condense 4th-level spell into a bead for any ally to cast)", feat: "Alert (Lv 8)", spells: "Wall of Fire, Ice Storm, Wall of Force, Hold Monster" },
+                { lvl: "11–14", feature: "Wizard 11–14: Convergent Future (force automatic pass/fail on any roll)", feat: "War Caster (Lv 12)", spells: "Chain Lightning, Globe of Invulnerability, Otto's Dance" },
+                { lvl: "15–20", feature: "DIQ Epic Chronurgist: Signature Spells & 9th-Level Mastery", feat: "Dual Wielder (Lv 16), ASI (+2 INT, Lv 19)", spells: "Time Stop, Foresight, Meteor Swarm, Wish" }
+              ]
+            }
+          ]
+        },
+        {
+          id: "minthara",
+          name: "Minthara",
+          shortTag: "Conquest 12 / Sorc 8",
+          builds: [
+            {
+              buildId: "minthara_conquest_divine",
+              shortName: "Conquest Paladin / Divine Sorcerer",
+              title: "Minthara: Conquest Paladin 12 / Divine Right Sorcerer 8 — Smite Burst & Aura Anchor",
+              multiclass: "Oath of Conquest Paladin 12 / Divine Right Sorcerer 8",
+              badgeColor: "badge-purple",
+              abilitiesStart: { STR: 16, DEX: 10, CON: 14, INT: 8, WIS: 10, CHA: 17 },
+              abilitiesEnd: { STR: "20 (27 Elixir)", DEX: 10, CON: 14, INT: 8, WIS: 10, CHA: 22 },
+              featsAndBoons: [
+                "Level 4 (Paladin 4): Great Weapon Master (+10 Damage & Bonus Action attack)",
+                "Level 8 (Paladin 8): ASI (+2 CHA -> 20 CHA for +5 Aura of Protection)",
+                "Level 12 (Paladin 12): Savage Attacker (Reroll Divine Smite dice)",
+                "Level 16 & 20 (Sorcerer 4 & 8): Alert (+5 Initiative) & ASI (+2 CHA -> 22 CHA)"
+              ],
+              coreMechanic:
+                "Pairs Conquest Paladin's +5/+6 Aura of Protection and Improved Divine Smite with Divine Right Sorcerer's full spell slot progression, Twinned Haste, Quickened Hold Person / Command, and Soul Branding.",
+              rotation: [
+                "Turn 1: Twinned Haste (or Quickened Command: Halt) + Soul Branding -> double high-level Divine Smite burst."
+              ],
+              gearFilterChar: "Minthara",
+              gearNotes: [
+                { act: "Act 2", slot: "Weapon & Armor", name: "Halberd of Vigilance & Dwarven Splintmail", note: "Lann Tarv at Moonrise Towers (+1 Initiative, 19 AC & +2 CON)." },
+                { act: "Act 3", slot: "Armor & Boots", name: "Armour of Persistence & Boots of Persistence", note: "Dammon at Forge of the Nine (permanent Blade Ward, Resistance & Freedom of Movement)." },
+                { act: "Act 3", slot: "Hat & Sword", name: "Birthright (+2 CHA) & Balduran's Giantslayer", note: "Sorcerous Sundries (+6 Aura of Protection) & Wyrmway." }
+              ],
+              levels: [
+                { lvl: "1–6", feature: "Conquest Paladin 1–6: Divine Smite, Conquering Presence, Extra Attack, Aura of Protection", feat: "Great Weapon Master (Lv 4)", spells: "Command, Bless, Armour of Agathys, Aid" },
+                { lvl: "7–12", feature: "Paladin 7–12: Aura of Conquest, Aura of Courage, Improved Divine Smite (+1d8 Radiant)", feat: "ASI (+2 CHA, Lv 8), Savage Attacker (Lv 12)", spells: "Fear, Blinding Smite, Death Ward" },
+                { lvl: "13–16", feature: "Divine Right Sorcerer 1–4: Favoured by the Gods, Metamagic (Twinned, Quickened, Subtle)", feat: "Alert (Lv 16)", spells: "Shield, Misty Step, Haste, Counterspell" },
+                { lvl: "17–20", feature: "Divine Right Sorcerer 5–8: High-Level Smite Slots & Empowered Healing", feat: "ASI (+2 CHA -> 22 CHA, Lv 20)", spells: "Hold Monster, Greater Invisibility, Spirit Guardians" }
+              ]
+            }
+          ]
+        }
+      ];
+
+      // =========================================================================
+      // 3. COMPLETE DATASET: MASTER GEAR & MISSABLES CHECKLIST (CHRONOLOGICAL)
+      // =========================================================================
+      const GEAR_ITEMS = [
+        // ACT 1
+        { id: "g_a1_everburn", act: "Act 1", char: "Lae'zel / Karlach", slot: "Greatsword", name: "Everburn Blade", missable: true, location: "Nautiloid Helm — loot from Commander Zhalk before transponding", note: "2d6 Slashing + 1d4 Fire; dominates early Act 1 melee encounters." },
+        { id: "g_a1_whispering", act: "Act 1", char: "Shadowheart", slot: "Ring", name: "The Whispering Promise", missable: true, location: "Emerald Grove (Volo trade) or Goblin Camp (Grat the Trader)", note: "Applies 2 turns of Bless (+1d4 Attack & Saves) whenever Shadowheart heals an ally." },
+        { id: "g_a1_hellrider", act: "Act 1", char: "Shadowheart", slot: "Gloves", name: "Hellrider's Pride", missable: true, location: "Emerald Grove — Zevlor reward or pickpocket before Tiefling party", note: "Applies 2 turns of Blade Ward (Physical Resistance) on every heal." },
+        { id: "g_a1_ring_prot", act: "Act 1", char: "Gale", slot: "Ring", name: "Ring of Protection (+1 AC & +1 Saves)", missable: true, location: "Emerald Grove — Mol reward for stealing Idol of Silvanus (complete BEFORE resolving Goblin leaders)", note: "Pushes unarmored Gale from 22 AC to 23 AC in Act 1 while boosting all Saving Throws." },
+        { id: "g_a1_spellsparkler", act: "Act 1", char: "Wyll", slot: "Quarterstaff", name: "The Spellsparkler", missable: true, location: "Waukeen's Rest — Counsellor Florrick quest reward", note: "Generates Lightning Charges on every spell hit." },
+        { id: "g_a1_bracers_def", act: "Act 1", char: "Gale", slot: "Gloves", name: "Bracers of Defence (+2 AC)", missable: false, location: "Blighted Village — Apothecary's Cellar gilded chest behind the illusory wall", note: "Core unarmored Gale item: flat +2 AC (19 -> 21 AC) while Gale wears clothing and no shield." },
+        { id: "g_a1_sussur_dagger", act: "Act 1", char: "Gale / Astarion (Debonaire)", slot: "Off-Hand Dagger", name: "Sussur Dagger", missable: false, location: "Blighted Village — Blacksmith forge using Sussur Tree Bark", note: "Light off-hand stat-stick that silences enemy casters on hit without disabling Gale's Superior Defense." },
+        { id: "g_a1_returning_pike", act: "Act 1", char: "Karlach", slot: "Pike", name: "Returning Pike", missable: true, location: "Goblin Camp — sold by Grat the Trader before aggroing the camp", note: "Reliable ranged backup weapon for Karlach in Act 1." },
+        { id: "g_a1_gloves_archery", act: "Act 1", char: "Astarion (Gloom Stalker)", slot: "Gloves", name: "Gloves of Archery", missable: true, location: "Goblin Camp — sold by Grat the Trader", note: "+2 flat bonus damage to all ranged bow attacks." },
+        { id: "g_a1_smuggler_ring", act: "Act 1", char: "Astarion", slot: "Ring", name: "Smuggler's Ring", missable: false, location: "Risen Road — skeleton hidden in bushes near broken bridge", note: "+2 Sleight of Hand & +2 Stealth (-1 CHA); effortless lockpicking for both Astarion builds." },
+        { id: "g_a1_titanstring", act: "Act 1", char: "Astarion (Gloom Stalker)", slot: "Longbow", name: "Titanstring Bow", missable: true, location: "Zhentarim Hideout — sold by Brem (complete Shipment quest peacefully)", note: "Adds Strength modifier (from Club of Hill Giant Strength) on top of Dexterity to every bow hit." },
+        { id: "g_a1_phalar_aluve", act: "Act 1", char: "Shadowheart", slot: "Longsword", name: "Phalar Aluve", missable: false, location: "Underdark — sword in the stone southwest of Selûnite Outpost", note: "Shriek aura inflicts -1d4 to enemy Saving Throws within 6m, stacking with Gale's Mind Sliver." },
+        { id: "g_a1_luminous_armour", act: "Act 1", char: "Shadowheart", slot: "Medium Armor", name: "Luminous Armour", missable: false, location: "Underdark — Selûnite Outpost behind illusory wall", note: "Emits a 3m Radiant Orb shockwave whenever Shadowheart deals Radiant damage." },
+        { id: "g_a1_stormy_clamour", act: "Act 1", char: "Shadowheart", slot: "Boots", name: "Boots of Stormy Clamour", missable: false, location: "Underdark — Myconid Colony, sold by Omeluum", note: "Inflicts 2 turns of Reverberation whenever Shadowheart applies a condition." },
+        { id: "g_a1_caustic_band", act: "Act 1", char: "Lae'zel", slot: "Ring", name: "Caustic Band", missable: false, location: "Underdark — Myconid Colony, sold by Derryth Bonecloak", note: "+2 flat Acid damage on every weapon attack." },
+        { id: "g_a1_club_hill_giant", act: "Act 1", char: "Gale / Astarion (Gloom Stalker)", slot: "Off-Hand Club", name: "Club of Hill Giant Strength", missable: false, location: "Underdark — Arcane Tower top floor, break the Stool of Hill Giant Strength", note: "Sets STR to 19. Gives Gale massive jumps & shove immunity without disabling Superior Defense (or boosts Astarion's Titanstring Bow)." },
+        { id: "g_a1_adamantine_splint", act: "Act 1", char: "Lae'zel", slot: "Heavy Armor", name: "Adamantine Splint Armour", missable: false, location: "Grymforge — forged in the Adamantine Forge (Splint Mould + Mithral Ore)", note: "18 AC, immune to Critical Hits, reduces incoming physical damage by 2, inflicts Reeling." },
+        { id: "g_a1_graceful_cloth", act: "Act 1", char: "Gale", slot: "Clothing", name: "The Graceful Cloth (+2 DEX)", missable: false, location: "Rosymorn Monastery Trail — sold by Lady Esther", note: "Raises Gale's 16 DEX to 18 (+1 AC -> 22 AC, +1 Initiative, +1 finesse attacks, Adv. on DEX checks) until Potent Robe." },
+        { id: "g_a1_undermountain", act: "Act 1", char: "Astarion", slot: "Shortsword", name: "Knife of the Undermountain King", missable: true, location: "Crèche Y'llek — sold by A'jak'nir Jeera", note: "Reduces critical hit threshold by 1 and rerolls damage dice of 2 or less (BiS for both Astarion builds)." },
+        { id: "g_a1_soulbreaker", act: "Act 1", char: "Lae'zel", slot: "Greatsword", name: "Soulbreaker Greatsword", missable: true, location: "Crèche Y'llek — looted from Kith'rak Therezzyn", note: "+2 Initiative and Soulbreaker weapon action that stuns targets." },
+
+        // ACT 2
+        { id: "g_a2_cloak_prot", act: "Act 2", char: "Gale", slot: "Cloak", name: "Cloak of Protection (+1 AC & +1 Saves)", missable: true, location: "Last Light Inn — sold by Quartermaster Talli", note: "Adds +1 AC and +1 to all Saving Throws without interfering with unarmored Superior Defense." },
+        { id: "g_a2_evasive_shoes", act: "Act 2", char: "Gale", slot: "Boots", name: "Evasive Shoes (+1 AC & +1 Acrobatics)", missable: true, location: "Last Light Inn — sold by Mattis", note: "Adds +1 AC while leaving Gale's glove slot free for Bracers of Defence." },
+        { id: "g_a2_flawed_helldusk", act: "Act 2", char: "Lae'zel", slot: "Gloves", name: "Flawed Helldusk Gloves", missable: true, location: "Last Light Inn — forged by Dammon from Infernal Iron", note: "Adds +1d4 Fire damage to all melee weapon attacks." },
+        { id: "g_a2_potent_robe", act: "Act 2", char: "Gale", slot: "Clothing", name: "Potent Robe (+1 AC & +5 Start-of-Turn Temp HP)", missable: true, location: "Last Light Inn — Alfira reward for rescuing the Tieflings from Moonrise Prison", note: "Replaces Graceful Cloth: +1 AC, +5 Temp HP at the start of every turn, and +5 CHA damage to Mind Sliver." },
+        { id: "g_a2_luminous_gloves", act: "Act 2", char: "Shadowheart", slot: "Gloves", name: "Luminous Gloves", missable: false, location: "Ruined Battlefield — Potter's Chest near ambush site", note: "Applies Radiant Orb on any Radiant damage dealt, stacking with Luminous Armour." },
+        { id: "g_a2_coruscation_ring", act: "Act 2", char: "Shadowheart", slot: "Ring", name: "Coruscation Ring", missable: false, location: "Last Light Inn — locked chest in the underground cellar", note: "Applies 2 turns of Radiant Orb whenever Shadowheart deals spell damage while illuminated." },
+        { id: "g_a2_risky_ring", act: "Act 2", char: "Astarion", slot: "Ring", name: "Risky Ring", missable: true, location: "Moonrise Towers — sold by Araj Oblodra before Shadowfell", note: "Permanent Advantage on all attack rolls—enables 100% Sneak Attack uptime for both Astarion builds." },
+        { id: "g_a2_halberd_vigilance", act: "Act 2", char: "Karlach / Minthara", slot: "Halberd", name: "Halberd of Vigilance", missable: true, location: "Moonrise Towers — sold by Lann Tarv", note: "+2 Force-infused halberd with +1 Initiative and Advantage on Perception/reactions." },
+        { id: "g_a2_killers_sweetheart", act: "Act 2", char: "Astarion / Karlach", slot: "Ring", name: "Killer's Sweetheart", missable: false, location: "Gauntlet of Shar — Self-Same Trial floor loot", note: "After killing a creature, guarantees your next attack is an automatic Critical Hit." },
+
+        // ACT 3
+        { id: "g_a3_nyrulna", act: "Act 3", char: "Lae'zel", slot: "Trident", name: "Nyrulna", missable: true, location: "Rivington Circus — pickpocket Akabi's Djinn Ring and win the jackpot", note: "+3 Piercing two-handed trident; abuses Bhaalist Aura of Murder when Lae'zel carries Bhaalist Armor." },
+        { id: "g_a3_bonespike_garb", act: "Act 3", char: "Karlach", slot: "Clothing", name: "Bonespike Garb", missable: false, location: "Rivington — sold by Exxvikyap at The Rivington General", note: "Grants +15 Temp HP on Rage and reduces incoming physical damage by 2." },
+        { id: "g_a3_vest_soul", act: "Act 3", char: "Gale", slot: "Clothing", name: "Vest of Soul Rejuvenation (+2 AC)", missable: false, location: "Lower City — Sorcerous Sundries (Rolan / Lorroakan's Projection)", note: "+2 AC unarmored clothing; heals 1d4+mod whenever Gale succeeds on a spell Saving Throw." },
+        { id: "g_a3_robe_weave", act: "Act 3", char: "Gale / Wyll", slot: "Clothing", name: "Robe of the Weave (+2 AC & +1 Spell DC)", missable: false, location: "Ramazith's Tower — globe of invulnerability puzzle below Lorroakan", note: "+2 AC unarmored robe granting +1 Spell Save DC and +1 Spell Attack Rolls." },
+        { id: "g_a3_markoheshkir", act: "Act 3", char: "Wyll", slot: "Quarterstaff", name: "Markoheshkir", missable: false, location: "Ramazith's Tower — second globe of invulnerability puzzle", note: "+2 Legendary staff with Arcane Battery (free Chain Lightning) and Kereska's Favour." },
+        { id: "g_a3_hood_weave", act: "Act 3", char: "Wyll", slot: "Hat", name: "Hood of the Weave (+2 Spell DC & Attack)", missable: false, location: "Lower City — Philgrave's Mansion, sold by Mystic Carrion", note: "Grants +2 to Spell Save DC and Spell Attack Rolls." },
+        { id: "g_a3_birthright", act: "Act 3", char: "Minthara", slot: "Hat", name: "Birthright (+2 CHA up to 22)", missable: false, location: "Lower City — Sorcerous Sundries vendor", note: "Increases Charisma by +2 up to 22, pushing Minthara's Aura of Protection to +6." },
+        { id: "g_a3_dead_shot", act: "Act 3", char: "Astarion (Gloom Stalker) / Karlach", slot: "Longbow", name: "The Dead Shot", missable: false, location: "Lower City — Stormshore Armoury (Fytz the Firecracker)", note: "Doubles Proficiency Bonus on ranged attacks and lowers critical hit threshold by 1." },
+        { id: "g_a3_gontr_mael", act: "Act 3", char: "Astarion (Gloom Stalker)", slot: "Longbow", name: "Gontr Mael", missable: true, location: "Lower City — Steel Watch Foundry, looted from Steel Watcher Titan", note: "+3 Legendary Longbow with Guiding Bolt on hit and Celestial Haste." },
+        { id: "g_a3_armour_persistence", act: "Act 3", char: "Minthara", slot: "Heavy Armor", name: "Armour of Persistence", missable: false, location: "Lower City — Forge of the Nine (Dammon)", note: "20 AC Heavy Armor granting permanent Blade Ward and Resistance." },
+        { id: "g_a3_amulet_devout", act: "Act 3", char: "Shadowheart", slot: "Amulet", name: "Amulet of the Devout", missable: false, location: "Lower City — Stormshore Tabernacle basement chest", note: "+2 Spell Save DC and +1 Channel Divinity charge (extra Twilight Sanctuary!)." },
+        { id: "g_a3_bhaalist_armor", act: "Act 3", char: "Astarion (Debonaire) / Lae'zel", slot: "Light Armor", name: "Bhaalist Armor (Aura of Murder)", missable: true, location: "Murder Tribunal — sold by Echo of Abazigal (become Unholy Assassin)", note: "Worn by melee Astarion (Debonaire Rogue) or Lae'zel to inflict Piercing Vulnerability within 2m—doubling Gale's Piercing damage while keeping Gale unarmored!" },
+        { id: "g_a3_sarevok_helm", act: "Act 3", char: "Karlach / Astarion", slot: "Helmet", name: "Sarevok's Horned Helmet", missable: false, location: "Murder Tribunal — looted from Sarevok Anchev", note: "Reduces critical hit threshold by 1 and grants Darkvision + Frightened immunity." },
+        { id: "g_a3_rhapsody", act: "Act 3", char: "Astarion", slot: "Dagger", name: "Rhapsody", missable: false, location: "Szarr Palace — looted from Cazador Szarr", note: "Scarlet Remorse adds up to +3 Attack, +3 Damage, and +3 Spell Save DC." },
+        { id: "g_a3_viconia_shield", act: "Act 3", char: "Shadowheart", slot: "Shield", name: "Viconia's Walking Fortress", missable: false, location: "House of Grief — looted from Viconia DeVir", note: "+3 Shield granting Advantage on spell saves and Reflective Shell." },
+        { id: "g_a3_gauntlets_hill_giant", act: "Act 3", char: "Lae'zel", slot: "Gloves", name: "Gauntlets of Hill Giant Strength", missable: false, location: "House of Hope — Archive pedestal", note: "Sets Strength to 23 permanently, maximizing Lae'zel's Great Weapon Master accuracy." },
+        { id: "g_a3_balduran_giantslayer", act: "Act 3", char: "Karlach / Lae'zel", slot: "Greatsword", name: "Balduran's Giantslayer", missable: false, location: "The Wyrmway — looted from Ansur", note: "Doubles Strength modifier damage on hit and grants Giant Form." },
+        { id: "g_a3_crimson_mischief", act: "Act 3", char: "Gale / Astarion (Debonaire)", slot: "Main-Hand Shortsword", name: "Crimson Mischief", missable: false, location: "Temple of Bhaal — looted from Orin the Red", note: "+2 Finesse shortsword dealing +7 Piercing damage with Advantage—doubled into Bhaalist Aura of Murder." },
+        { id: "g_a3_bloodthirst", act: "Act 3", char: "Gale / Astarion (Debonaire)", slot: "Off-Hand Dagger", name: "Bloodthirst (+1 AC & Crit Reduction)", missable: false, location: "Temple of Bhaal — looted from Orin the Red", note: "Light off-hand dagger granting +1 AC, -1 crit threshold, and Exploit Weakness without disabling Gale's unarmored AC." }
+      ];
+
+      // =========================================================================
+      // 4. COMPLETE DATASET: PERMANENT BONUSES TRACKER (CHRONOLOGICAL ACTS)
+      // =========================================================================
+      const PERMANENT_BONUSES = [
+        // ACT 1
+        { id: "b_a1_volo_eye", act: "Act 1", recipient: "Gale", name: "Volo's Ersatz Eye (Permanent See Invisibility)", missable: true, location: "Camp — allow Volo to perform ocular surgery after rescuing him from Goblin Camp", note: "Grants permanent See Invisibility within 9m with zero combat drawbacks." },
+        { id: "b_a1_hag_hair", act: "Act 1", recipient: "Gale (+1 CHA)", name: "Auntie Ethel's Hair (+1 Charisma)", missable: true, location: "Sunlit Wetlands — Overgrown Tunnel, spare Auntie Ethel below 20 HP", note: "Boosts Gale's starting 17 CHA to 18 CHA -> 20 CHA at Level 4 (+5 AC from Superior Defense!)." },
+        { id: "b_a1_loviatar", act: "Act 1", recipient: "Lae'zel / Karlach", name: "Loviatar's Love (+2 Attack & WIS Saves below 30% HP)", missable: true, location: "Goblin Camp — Shattered Sanctum, endure Abdirak's penance", note: "Permanent passive condition triggering whenever HP drops to 30% or below." },
+        { id: "b_a1_boooal", act: "Act 1", recipient: "Party-Wide", name: "BOOOAL's Benediction (Advantage vs Bleeding)", missable: true, location: "Underdark — Festering Cove, pickpocket Sickle of BOOOAL or sacrifice a hireling", note: "Grants all party members permanent Advantage on attacks against Bleeding enemies." },
+        { id: "b_a1_brand", act: "Act 1", recipient: "Shadowheart / Lae'zel", name: "Brand of the Absolute", missable: true, location: "Goblin Camp — Priestess Gut", note: "Unlocks bonus effects on Absolute-branded Act 1 & Act 2 gear." },
+        { id: "b_a1_necro_thay", act: "Act 1", recipient: "Gale", name: "Necromancy of Thay — Forbidden Knowledge (+1 WIS Saves)", missable: true, location: "Blighted Village Apothecary Cellar + Dark Amethyst (Whispering Depths)", note: "Pass 3 Wisdom checks to gain permanent +1 Wisdom Saving Throws and Speak with Dead." },
+        { id: "b_a1_awakened", act: "Act 1", recipient: "Gale", name: "Awakened (Bonus Action Illithid Powers)", missable: true, location: "Crèche Y'llek — Zaith'isk machine, succeed on all 3 Saving Throws", note: "Converts all Illithid powers (Black Hole, Psionic Overload, Stage Fright) into Bonus Actions!" },
+
+        // ACT 2
+        { id: "b_a2_everlasting_vigour", act: "Act 2", recipient: "Lae'zel / Karlach", name: "Potion of Everlasting Vigour (+2 Permanent STR)", missable: true, location: "Moonrise Towers — have Astarion bite Araj Oblodra before Shadowfell", note: "Raises Strength permanently by +2 (ignoring the 20 cap -> 22 STR)." },
+        { id: "b_a2_arabella_entangle", act: "Act 2", recipient: "Shadowheart / Gale", name: "Arabella's Shadow Entangle", missable: true, location: "Camp — complete Arabella's parents quest in House of Healing", note: "Grants a free once-per-Short-Rest Shadow Entangle spell against Undead and Shadows." },
+        { id: "b_a2_sharran_sanctuary", act: "Act 2", recipient: "Gale (+5 CHA)", name: "Sharran Sanctuary Stat Buffs (+5 INT / WIS / CHA)", missable: true, location: "Reithwin Town — hidden underground Sharran Sanctuary plaques", note: "Grants +5 CHA (+2 additional unarmored AC!) until Long Rest—claim right before Ketheric/Myrkul!" },
+
+        // ACT 3
+        { id: "b_a3_mirror_loss", act: "Act 3", recipient: "Gale (+3 CHA)", name: "Mirror of Loss (+2 CHA + Patriar's Memory +1 CHA)", missable: true, location: "House of Grief — Viconia's inner sanctum", note: "Pushes Gale to 22–24 CHA (+6/+7 modifier), directly raising his unarmored Superior Defense AC." },
+        { id: "b_a3_astral_tadpole", act: "Act 3", recipient: "Gale & Astarion", name: "Astral-Touched Tadpole (Partial-Illithid Flight & Black Hole)", missable: false, location: "Act 2 -> Act 3 transition camp event (Emperor)", note: "Unlocks at-will Fly movement (zero spell slots) and Bonus Action Black Hole grouping." },
+        { id: "b_a3_danse_macabre", act: "Act 3", recipient: "Gale", name: "Danse Macabre & Tharchiate Vigour (+20 Temp HP)", missable: false, location: "Sorcerous Sundries Vault — read Tharchiate Codex + Remove Curse", note: "Grants +20 Temp HP after Long Rest (Tharchiate Vigour) and summons 4 Ghouls as meat shields." },
+        { id: "b_a3_statue_bless", act: "Act 3", recipient: "Gale", name: "Sweet Stone Features — Statue of Self (Permanent Bless)", missable: true, location: "Rivington Circus — purchase 5,000g statue from Boney & Stoney", note: "Grants permanent, unbreakable Bless (+1d4 Attack Rolls & +1d4 Saving Throws) all day." },
+        { id: "b_a3_anointed", act: "Act 3", recipient: "Party-Wide", name: "Anointed in Splendour (+2 All Saving Throws)", missable: false, location: "Lower City — Stormshore Tabernacle, donate gold to your deity altar", note: "Grants +2 to all Saving Throws until Long Rest; re-apply before major Act 3 bosses." }
+      ];
+
+      // =========================================================================
+      // 5. APPLICATION STATE
+      //    pinnedDefaultBuilds: map of { [charId]: buildId }
+      //    activeBuildByChar: map of { [charId]: currently viewed buildId }
+      // =========================================================================
+      const saved = safeReadStorage() || {};
+      const state = {
+        activeTab: saved.activeTab || "overview",
+        selectedChar: saved.selectedChar || "gale",
+        pinnedDefaultBuilds: (saved.pinnedDefaultBuilds && typeof saved.pinnedDefaultBuilds === "object")
+          ? saved.pinnedDefaultBuilds
+          : {},
+        activeBuildByChar: {},
+        checkedGear: saved.checkedGear || {},
+        checkedBonuses: saved.checkedBonuses || {},
+        gearFilter: { search: "", act: "All", char: "All", status: "All" },
+        bonusFilter: { act: "All", status: "All" },
+        syncFormat: "json",
+        sim: {
+          dex: 18,
+          cha: 20,
+          chest: "potent",
+          bracers: true,
+          ringProt: true,
+          cloakProt: true,
+          evasiveShoes: true,
+          offhandMode: "light_stat"
+        }
+      };
+
+      // Initialize activeBuildByChar using pinned default (if set) or primary build
+      CHARACTER_ROSTER.forEach(function (charObj) {
+        const pinnedId = state.pinnedDefaultBuilds[charObj.id];
+        const validPinned = charObj.builds.find(function (b) { return b.buildId === pinnedId; });
+        state.activeBuildByChar[charObj.id] = validPinned ? validPinned.buildId : charObj.builds[0].buildId;
+      });
+
+      function persistState() {
+        safeWriteStorage({
+          activeTab: state.activeTab,
+          selectedChar: state.selectedChar,
+          pinnedDefaultBuilds: state.pinnedDefaultBuilds,
+          checkedGear: state.checkedGear,
+          checkedBonuses: state.checkedBonuses
+        });
+      }
+
+      // =========================================================================
+      // 6. HELPERS: ACT SORTING, HORIZONTAL ACT DIVIDERS & DEFAULT BUILD LOOKUP
+      // =========================================================================
+      const ACT_RANK = { "Act 1": 1, "Act 2": 2, "Act 3": 3 };
+      const ACT_FULL_LABELS = {
+        "Act 1": "ACT 1 — WILDERNESS, UNDERDARK & MOUNTAIN PASS",
+        "Act 2": "ACT 2 — SHADOW-CURSED LANDS & MOONRISE TOWERS",
+        "Act 3": "ACT 3 — RIVINGTON, LOWER CITY & BALDUR'S GATE"
+      };
+
+      function sortChronologicalByAct(list) {
+        return list.slice().sort(function (a, b) {
+          return (ACT_RANK[a.act] || 99) - (ACT_RANK[b.act] || 99);
+        });
+      }
+
+      function renderActDivider(actKey, useFullBanner) {
+        const text = useFullBanner ? (ACT_FULL_LABELS[actKey] || actKey.toUpperCase()) : actKey.toUpperCase();
+        return (
+          '<div class="act-divider" role="separator" aria-label="' + text + '">' +
+            '<span class="act-divider-line"></span>' +
+            '<span class="act-divider-label">' + text + '</span>' +
+            '<span class="act-divider-line"></span>' +
+          '</div>'
+        );
+      }
+
+      function getDefaultBuildForChar(charObj) {
+        const pinnedId = state.pinnedDefaultBuilds[charObj.id];
+        if (pinnedId) {
+          const found = charObj.builds.find(function (b) { return b.buildId === pinnedId; });
+          if (found) return found;
+        }
+        return charObj.builds[0];
+      }
+
+      function getActiveBuildForChar(charObj) {
+        const activeId = state.activeBuildByChar[charObj.id];
+        if (activeId) {
+          const found = charObj.builds.find(function (b) { return b.buildId === activeId; });
+          if (found) return found;
+        }
+        return getDefaultBuildForChar(charObj);
+      }
+
+      function escapeHtml(str) {
+        return String(str)
+          .replace(/&/g, "&amp;")
+          .replace(/</g, "&lt;")
+          .replace(/>/g, "&gt;")
+          .replace(/"/g, "&quot;");
+      }
+
+      // =========================================================================
+      // 7. GALE UNARMORED AC & STATS SIMULATOR CALCULATION
+      // =========================================================================
+      function calculateGaleSim() {
+        const s = state.sim;
+        const chaMod = Math.floor((Number(s.cha) - 10) / 2);
+        const profBonus = 4;
+
+        let chestAc = 0;
+        let chestTempHp = 0;
+        let chestDcBonus = 0;
+        let effectiveDex = Number(s.dex);
+
+        if (s.chest === "graceful") {
+          effectiveDex = Math.min(20, effectiveDex + 2);
+        } else if (s.chest === "potent") {
+          chestAc = 1;
+          chestTempHp = Math.max(0, chaMod);
+        } else if (s.chest === "soul") {
+          chestAc = 2;
+        } else if (s.chest === "weave") {
+          chestAc = 2;
+          chestDcBonus = 1;
+        }
+
+        const isShield = s.offhandMode === "shield";
+        const finalDexMod = Math.floor((effectiveDex - 10) / 2);
+        const superiorDefenseAc = isShield ? 0 : chaMod;
+        const experiencedDefenceAc = isShield ? 0 : 1;
+        const bracersAc = (!isShield && s.bracers) ? 2 : 0;
+        const ringAc = s.ringProt ? 1 : 0;
+        const cloakAc = s.cloakProt ? 1 : 0;
+        const bootsAc = s.evasiveShoes ? 1 : 0;
+        const offhandAc = (s.offhandMode === "bloodthirst") ? 1 : 0;
+        const shieldAc = isShield ? 2 : 0;
+
+        const totalAc = 10 + finalDexMod + superiorDefenseAc + experiencedDefenceAc + chestAc + bracersAc + ringAc + cloakAc + bootsAc + offhandAc + shieldAc;
+        const savesBonus = (s.ringProt ? 1 : 0) + (s.cloakProt ? 1 : 0);
+        const initiative = finalDexMod;
+        const spellSaveDc = 8 + profBonus + chaMod + chestDcBonus;
+
+        return {
+          isShield: isShield,
+          totalAc: totalAc,
+          finalDexMod: finalDexMod,
+          chaMod: chaMod,
+          superiorDefenseAc: superiorDefenseAc,
+          experiencedDefenceAc: experiencedDefenceAc,
+          chestAc: chestAc,
+          bracersAc: bracersAc,
+          ringAc: ringAc,
+          cloakAc: cloakAc,
+          bootsAc: bootsAc,
+          offhandAc: offhandAc,
+          shieldAc: shieldAc,
+          savesBonus: savesBonus,
+          initiative: initiative,
+          spellSaveDc: spellSaveDc,
+          chestTempHp: chestTempHp
+        };
+      }
+
+      // =========================================================================
+      // 8. VIEW RENDERERS
+      // =========================================================================
+      function renderOverviewView() {
+        const simRes = calculateGaleSim();
+        const s = state.sim;
+
+        const conflictAlert = simRes.isShield
+          ? '<div style="background:var(--crimson-dim); border:1px solid var(--crimson); border-radius:10px; padding:10px 12px; color:#fecdd3; font-size:0.8rem; margin-top:10px;">' +
+              '<strong>SHIELD CONFLICT DETECTED:</strong> Equipping a shield (+2 AC) disables <em>Daredevil\'s Boon: Superior Defense</em> (-' + simRes.chaMod + ' CHA AC), <em>Experienced Defence</em> (-1 AC), and <em>Bracers of Defence</em> (-2 AC)—resulting in a net drop of <strong>' + (simRes.chaMod + 1 + (s.bracers ? 2 : 0) - 2) + ' AC</strong>! Switch Off-Hand back to Empty or a Light Weapon to restore unarmored AC.' +
+            '</div>'
+          : '<div style="background:var(--emerald-dim); border:1px solid rgba(16,185,129,0.45); border-radius:10px; padding:10px 12px; color:#a7f3d0; font-size:0.8rem; margin-top:10px;">' +
+              '<strong>UNARMORED &amp; SHIELDLESS SYNERGY ACTIVE:</strong> Clothing chest + no shield unlocks <strong>+' + simRes.chaMod + ' CHA</strong> (Superior Defense), <strong>+1</strong> Experienced Defence, and <strong>+' + simRes.bracersAc + '</strong> Bracers of Defence.' +
+            '</div>';
+
+        const astarionChar = CHARACTER_ROSTER.find(function (c) { return c.id === "astarion"; });
+        const astarionActiveDefault = getDefaultBuildForChar(astarionChar);
+        const isAstarionDebonaire = astarionActiveDefault.buildId === "astarion_debonaire_vampire";
+
+        const synergyRows = [
+          {
+            char: "Gale (Origin)",
+            cls: "Vexing Daredevil Mesmerist 20",
+            role: "Unarmored Dodgetank (21–29+ AC), Face & Piercing Finisher. Wears Clothing only with no shield; holds Light off-hand stat-sticks (Club of Hill Giant Strength, Sussur Dagger, Bloodthirst)."
+          },
+          {
+            char: "Astarion",
+            cls: astarionActiveDefault.shortName + (state.pinnedDefaultBuilds.astarion ? " (📌 Pinned)" : ""),
+            role: isAstarionDebonaire
+              ? "Primary Melee Bhaalist Armor Carrier & Charm Assassin. Projects Aura of Murder (Piercing Vulnerability within 2m) so unarmored Gale deals doubled Piercing damage, while exploiting Gale's Charm/Hypnotic Pattern."
+              : "Ranged Round 1 Ambush Executioner (Titanstring Bow -> Gontr Mael) & Lockpick Specialist. (Tip: Pin Astarion's Debonaire Rogue build on Tab 2 if you want him to carry Bhaalist Armor in melee!)"
+          },
+          {
+            char: "Lae'zel",
+            cls: "Conquest Paladin 12 / Echo Knight 8",
+            role: "Frontline Tank, Aura of Protection/Conquest Controller & Alternate Bhaalist Armor Carrier (wears Bhaalist Armor + Nyrulna whenever Astarion runs Gloom Stalker)."
+          },
+          {
+            char: "Shadowheart",
+            cls: "Twilight Cleric 20",
+            role: "Twilight Sanctuary End-of-Turn Temp HP Anchor, Phalar Aluve: Shriek Carrier (-1d4 Enemy Saves), and Radiant Orb / Reverberation Debuffer."
+          },
+          {
+            char: "Karlach",
+            cls: "Zealot Barbarian 12 / Champion 8",
+            role: "Relentless Reckless Attack Crit-Fishing Bruiser (Balduran's Giantslayer + Bonespike Garb)."
+          },
+          {
+            char: "Wyll",
+            cls: "Chronurgy Wizard 20",
+            role: "Timeline Controller (+10 Initiative, Chronal Shift save rerolls) & Markoheshkir AoE Artillery."
+          },
+          {
+            char: "Minthara",
+            cls: "Conquest Paladin 12 / Divine Right Sorcerer 8",
+            role: "Subtle/Quickened Enchantment Support, +6 Aura of Protection & High-Slot Divine Smite Executioner."
+          }
+        ];
+
+        return (
+          '<div>' +
+            // Core Unarmored Rule Callout
+            '<section class="card card-accent-gold">' +
+              '<div class="section-title">' +
+                '<span>Core Tactical Rule: Gale\'s Unarmored &amp; Shieldless Superior Defense</span>' +
+                '<span class="badge badge-gold">Monk-Style Unarmored AC</span>' +
+              '</div>' +
+              '<p style="font-size:0.86rem; color:var(--text-secondary); margin:6px 0 10px;">' +
+                'In DIQ, <strong>Daredevil\'s Boon: Superior Defense</strong> follows the Monk-style unarmored rule: keeping <strong>both</strong> your chest slot (Clothing/Robes only—NO Light Armor or Bhaalist Armor) and your off-hand shield slot empty unlocks your full <strong>+5 Charisma modifier</strong> to AC (<code>10 Base + 3 DEX + 5 CHA + 1 Experienced Defence = 19 AC</code> at Level 4). Dropping shields lets Gale stack unarmored-only AC gear (<em>Bracers of Defence</em>, <em>The Graceful Cloth</em>, <em>Potent Robe</em>, <em>Vest of Soul Rejuvenation</em>) while equipping a <strong>Light weapon stat-stick</strong> in his off-hand (<em>Club of Hill Giant Strength</em>, <em>Sussur Dagger</em>, or <em>Bloodthirst</em>) with no feat required.' +
+              '</p>' +
+              '<div style="display:flex; flex-wrap:wrap; gap:8px;">' +
+                '<span class="badge badge-emerald">Chest: Clothing / Robes Only</span>' +
+                '<span class="badge badge-emerald">Off-Hand: No Shield (Light Stat-Stick OK)</span>' +
+                '<span class="badge badge-cyan">Bhaalist Armor: Carried by Astarion (Debonaire) or Lae\'zel</span>' +
+              '</div>' +
+            '</section>' +
+
+            // Interactive AC & Stats Simulator
+            '<section class="card card-accent-cyan">' +
+              '<div class="section-title">' +
+                '<span>Interactive Gale Unarmored AC &amp; Stats Simulator</span>' +
+                '<span class="badge badge-cyan">Live Calculator</span>' +
+              '</div>' +
+              '<div class="sim-grid" style="margin-top:12px;">' +
+                '<div class="sim-controls-grid">' +
+                  '<div class="control-box">' +
+                    '<label class="control-label" for="simDexSelect">Base Dexterity</label>' +
+                    '<select id="simDexSelect">' +
+                      '<option value="16"' + (s.dex === 16 ? ' selected' : '') + '>16 DEX (+3 Mod — Act 1 Base)</option>' +
+                      '<option value="18"' + (s.dex === 18 ? ' selected' : '') + '>18 DEX (+4 Mod — Lv 8 ASI)</option>' +
+                      '<option value="20"' + (s.dex === 20 ? ' selected' : '') + '>20 DEX (+5 Mod — Max DEX)</option>' +
+                    '</select>' +
+                  '</div>' +
+
+                  '<div class="control-box">' +
+                    '<label class="control-label" for="simChaSelect">Charisma Score</label>' +
+                    '<select id="simChaSelect">' +
+                      '<option value="18"' + (s.cha === 18 ? ' selected' : '') + '>18 CHA (+4 Mod — Ethel Hair)</option>' +
+                      '<option value="20"' + (s.cha === 20 ? ' selected' : '') + '>20 CHA (+5 Mod — Lv 4 ASI)</option>' +
+                      '<option value="22"' + (s.cha === 22 ? ' selected' : '') + '>22 CHA (+6 Mod — Mirror of Loss)</option>' +
+                    '</select>' +
+                  '</div>' +
+
+                  '<div class="control-box" style="grid-column: 1 / -1;">' +
+                    '<label class="control-label" for="simChestSelect">Body Slot (Unarmored Clothing)</label>' +
+                    '<select id="simChestSelect">' +
+                      '<option value="starter"' + (s.chest === "starter" ? ' selected' : '') + '>Starter Clothing (+0 AC)</option>' +
+                      '<option value="graceful"' + (s.chest === "graceful" ? ' selected' : '') + '>Act 1: The Graceful Cloth (+2 DEX -> +1 AC, +1 Init, Adv. DEX Checks)</option>' +
+                      '<option value="potent"' + (s.chest === "potent" ? ' selected' : '') + '>Act 2: Potent Robe (+1 AC, +5 Temp HP Start of Turn &amp; +CHA Cantrips)</option>' +
+                      '<option value="soul"' + (s.chest === "soul" ? ' selected' : '') + '>Act 3: Vest of Soul Rejuvenation (+2 AC &amp; Heal on Spell Save)</option>' +
+                      '<option value="weave"' + (s.chest === "weave" ? ' selected' : '') + '>Act 3: Robe of the Weave (+2 AC &amp; +1 Spell Save DC/Attack)</option>' +
+                    '</select>' +
+                  '</div>' +
+
+                  '<div class="control-box" style="grid-column: 1 / -1;">' +
+                    '<label class="control-label" for="simOffhandSelect">Off-Hand Slot (Shield vs. Light Stat-Stick)</label>' +
+                    '<select id="simOffhandSelect">' +
+                      '<option value="empty"' + (s.offhandMode === "empty" ? ' selected' : '') + '>Empty Off-Hand (Keeps Superior Defense)</option>' +
+                      '<option value="light_stat"' + (s.offhandMode === "light_stat" ? ' selected' : '') + '>Light Stat-Stick: Club of Hill Giant Strength / Sussur Dagger (Keeps Superior Defense)</option>' +
+                      '<option value="bloodthirst"' + (s.offhandMode === "bloodthirst" ? ' selected' : '') + '>Act 3 Light Dagger: Bloodthirst (+1 AC &amp; Keeps Superior Defense)</option>' +
+                      '<option value="shield"' + (s.offhandMode === "shield" ? ' selected' : '') + '>Equip Shield (+2 Shield AC — DISABLES +5 CHA Superior Defense &amp; Bracers!)</option>' +
+                    '</select>' +
+                  '</div>' +
+
+                  '<label class="toggle-row">' +
+                    '<span style="font-size:0.8rem; font-weight:600;">Bracers of Defence (+2 AC)</span>' +
+                    '<input type="checkbox" class="custom-check" id="simBracers"' + (s.bracers ? ' checked' : '') + ' />' +
+                  '</label>' +
+
+                  '<label class="toggle-row">' +
+                    '<span style="font-size:0.8rem; font-weight:600;">Ring of Protection (+1 AC &amp; Saves)</span>' +
+                    '<input type="checkbox" class="custom-check" id="simRingProt"' + (s.ringProt ? ' checked' : '') + ' />' +
+                  '</label>' +
+
+                  '<label class="toggle-row">' +
+                    '<span style="font-size:0.8rem; font-weight:600;">Cloak of Protection (+1 AC &amp; Saves)</span>' +
+                    '<input type="checkbox" class="custom-check" id="simCloakProt"' + (s.cloakProt ? ' checked' : '') + ' />' +
+                  '</label>' +
+
+                  '<label class="toggle-row">' +
+                    '<span style="font-size:0.8rem; font-weight:600;">Evasive Shoes (+1 AC)</span>' +
+                    '<input type="checkbox" class="custom-check" id="simEvasiveShoes"' + (s.evasiveShoes ? ' checked' : '') + ' />' +
+                  '</label>' +
+                '</div>' +
+
+                // Live Readout Panel
+                '<div class="stat-readout-panel">' +
+                  '<div class="stat-tiles">' +
+                    '<div class="stat-tile">' +
+                      '<div class="stat-tile-val" style="color:' + (simRes.isShield ? 'var(--crimson)' : 'var(--gold)') + ';">' + simRes.totalAc + '</div>' +
+                      '<div class="stat-tile-lbl">Total Armor Class</div>' +
+                    '</div>' +
+                    '<div class="stat-tile">' +
+                      '<div class="stat-tile-val" style="color:var(--emerald);">+' + simRes.savesBonus + '</div>' +
+                      '<div class="stat-tile-lbl">Gear Saves Bonus</div>' +
+                    '</div>' +
+                    '<div class="stat-tile">' +
+                      '<div class="stat-tile-val" style="color:var(--cyan);">+' + simRes.initiative + '</div>' +
+                      '<div class="stat-tile-lbl">Initiative Bonus</div>' +
+                    '</div>' +
+                    '<div class="stat-tile">' +
+                      '<div class="stat-tile-val" style="color:var(--purple);">+' + simRes.chestTempHp + ' HP / DC ' + simRes.spellSaveDc + '</div>' +
+                      '<div class="stat-tile-lbl">Turn Temp HP &amp; DC</div>' +
+                    '</div>' +
+                  '</div>' +
+                  '<div style="font-size:0.76rem; color:var(--text-secondary); background:var(--bg-base); border:1px solid var(--border-subtle); border-radius:8px; padding:10px;">' +
+                    '<strong style="color:var(--gold);">AC Formula Breakdown:</strong><br/>' +
+                    '<code>10 Base + ' + simRes.finalDexMod + ' DEX + ' + simRes.superiorDefenseAc + ' Superior Def (CHA) + ' + simRes.experiencedDefenceAc + ' Exp. Def + ' + simRes.chestAc + ' Chest + ' + simRes.bracersAc + ' Bracers + ' + (simRes.ringAc + simRes.cloakAc + simRes.bootsAc) + ' Acc. + ' + simRes.offhandAc + ' Off-Hand' + (simRes.shieldAc ? ' + ' + simRes.shieldAc + ' Shield' : '') + ' = ' + simRes.totalAc + ' AC</code>' +
+                  '</div>' +
+                  conflictAlert +
+                '</div>' +
+              '</div>' +
+            '</section>' +
+
+            // Core Party & Unarmored Gale Synergy Table
+            '<section class="card">' +
+              '<div class="section-title">' +
+                '<span>Core Party &amp; Unarmored Gale Synergy Table</span>' +
+              '</div>' +
+              '<div class="table-wrap" style="margin-top:10px;">' +
+                '<table>' +
+                  '<thead>' +
+                    '<tr>' +
+                      '<th>Companion</th>' +
+                      '<th>Active Default Build</th>' +
+                      '<th>Party Role &amp; Unarmored Gale Synergy</th>' +
+                    '</tr>' +
+                  '</thead>' +
+                  '<tbody>' +
+                    synergyRows.map(function (r) {
+                      return (
+                        '<tr>' +
+                          '<td style="font-weight:700; color:var(--gold); white-space:nowrap;">' + escapeHtml(r.char) + '</td>' +
+                          '<td style="font-weight:600; color:var(--text-main); white-space:nowrap;">' + escapeHtml(r.cls) + '</td>' +
+                          '<td>' + escapeHtml(r.role) + '</td>' +
+                        '</tr>'
+                      );
+                    }).join("") +
+                  '</tbody>' +
+                '</table>' +
+              '</div>' +
+            '</section>' +
+
+            // Three Critical Party Mechanics Cards
+            '<div class="three-col-grid">' +
+              '<section class="card card-accent-crimson">' +
+                '<div class="section-title" style="font-size:1.05rem;"><span>1. Bhaalist Armor Delegation</span></div>' +
+                '<p style="font-size:0.81rem; color:var(--text-secondary); margin:6px 0 0;">' +
+                  'Because Gale must remain strictly unarmored to preserve <em>Superior Defense</em>, delegate <strong>Bhaalist Armor</strong> (Aura of Murder) to melee <strong>Astarion (Debonaire Rogue)</strong> or frontline <strong>Lae\'zel</strong>. Standing within 2m of bosses inflicts Piercing Vulnerability, doubling Gale\'s Piercing damage.' +
+                '</p>' +
+              '</section>' +
+
+              '<section class="card card-accent-emerald">' +
+                '<div class="section-title" style="font-size:1.05rem;"><span>2. Temporary HP Timing</span></div>' +
+                '<p style="font-size:0.81rem; color:var(--text-secondary); margin:6px 0 0;">' +
+                  'Temp HP does not stack—the highest pool wins. Shadowheart\'s <strong>Twilight Sanctuary</strong> grants <code>1d6 + Cleric Level</code> Temp HP at the <strong>end</strong> of Gale\'s turn. If enemies strip it, Gale\'s <strong>Potent Robe</strong> refreshes <strong>+5 Temp HP</strong> at the <strong>start</strong> of his next turn.' +
+                '</p>' +
+              '</section>' +
+
+              '<section class="card card-accent-gold">' +
+                '<div class="section-title" style="font-size:1.05rem;"><span>3. Off-Hand Weapon Contention</span></div>' +
+                '<p style="font-size:0.81rem; color:var(--text-secondary); margin:6px 0 0;">' +
+                  'If Astarion runs <strong>Gloom Stalker</strong>, he wants <em>Club of Hill Giant Strength</em> to boost <em>Titanstring Bow</em>—give Gale <em>Sussur Dagger</em> (Silence on hit). If Astarion runs <strong>Debonaire Rogue</strong>, Gale gets the Club for 19 STR jumps &amp; shove immunity.' +
+                '</p>' +
+              '</section>' +
+            '</div>' +
+          '</div>'
+        );
+      }
+
+      function renderBuildsView() {
+        // 1. Squad Selector Bar (7 Character Buttons)
+        const squadHtml = CHARACTER_ROSTER.map(function (charObj) {
+          const isSelected = state.selectedChar === charObj.id;
+          const defaultBuild = getDefaultBuildForChar(charObj);
+          const hasPinnedDefault = !!state.pinnedDefaultBuilds[charObj.id];
+          return (
+            '<button type="button" class="squad-btn' + (isSelected ? ' active' : '') + '" data-select-squad="' + charObj.id + '">' +
+              '<div class="squad-btn-name">' +
+                '<span>' + escapeHtml(charObj.name.replace(" (Origin)", "")) + '</span>' +
+                (hasPinnedDefault ? '<span title="Default build pinned">📌</span>' : '') +
+              '</div>' +
+              '<div class="squad-btn-sub">' + escapeHtml(defaultBuild.shortName) + '</div>' +
+            '</button>'
+          );
+        }).join("");
+
+        // 2. Currently Selected Character & Build
+        const currentChar = CHARACTER_ROSTER.find(function (c) { return c.id === state.selectedChar; }) || CHARACTER_ROSTER[0];
+        const activeBuild = getActiveBuildForChar(currentChar);
+        const defaultBuild = getDefaultBuildForChar(currentChar);
+        const isCurrentBuildPinnedDefault = state.pinnedDefaultBuilds[currentChar.id] === activeBuild.buildId;
+
+        // 3. Alternative Build Switcher (rendered when character has 2+ builds, e.g. Astarion)
+        const altSwitcherHtml = currentChar.builds.length > 1
+          ? '<div class="build-switcher-bar">' +
+              '<span style="font-size:0.74rem; font-weight:700; text-transform:uppercase; color:var(--text-muted); margin-right:4px;">Available Builds for ' + escapeHtml(currentChar.name) + ':</span>' +
+              currentChar.builds.map(function (b) {
+                const isViewingThis = b.buildId === activeBuild.buildId;
+                const isPinnedThis = state.pinnedDefaultBuilds[currentChar.id] === b.buildId;
+                return (
+                  '<button type="button" class="build-switch-pill' + (isViewingThis ? ' active' : '') + '" data-switch-build="' + b.buildId + '">' +
+                    (isPinnedThis ? '<span>📌</span>' : '') +
+                    '<span>' + escapeHtml(b.shortName) + '</span>' +
+                  '</button>'
+                );
+              }).join("") +
+            '</div>'
+          : "";
+
+        // 4. Character Gear Checklist (Chronological by Act with Horizontal Act Dividers)
+        const charFirstName = currentChar.name.split(" ")[0].toLowerCase();
+        const charGear = sortChronologicalByAct(
+          GEAR_ITEMS.filter(function (g) {
+            return g.char.toLowerCase().indexOf(charFirstName) !== -1;
+          })
+        );
+
+        let lastGearAct = null;
+        const charGearHtml = charGear.map(function (item) {
+          const needDivider = item.act !== lastGearAct;
+          lastGearAct = item.act;
+          const isChecked = !!state.checkedGear[item.id];
+          return (
+            (needDivider ? renderActDivider(item.act, false) : "") +
+            '<label class="ledger-row' + (isChecked ? ' is-checked' : '') + '">' +
+              '<input type="checkbox" class="custom-check" data-gear-check="' + item.id + '"' + (isChecked ? ' checked' : '') + ' />' +
+              '<div style="flex:1; min-width:0;">' +
+                '<div style="display:flex; flex-wrap:wrap; align-items:center; gap:6px; margin-bottom:3px;">' +
+                  '<span class="item-title" style="font-weight:700; font-size:0.85rem; color:var(--text-main);">' + escapeHtml(item.name) + '</span>' +
+                  '<span class="badge badge-gold">' + escapeHtml(item.act) + '</span>' +
+                  '<span class="badge badge-cyan">' + escapeHtml(item.slot) + '</span>' +
+                  (item.missable ? '<span class="badge badge-crimson">MISSABLE</span>' : '') +
+                '</div>' +
+                '<div style="font-size:0.76rem; color:var(--gold); margin-bottom:2px;">Location: ' + escapeHtml(item.location) + '</div>' +
+                '<div style="font-size:0.78rem; color:var(--text-secondary);">' + escapeHtml(item.note) + '</div>' +
+              '</div>' +
+            '</label>'
+          );
+        }).join("");
+
+        // 5. Build-Specific BiS Gear Priorities (Chronological by Act with Horizontal Act Dividers)
+        let lastPriorityAct = null;
+        const gearPriorityHtml = activeBuild.gearNotes.map(function (gn) {
+          const needDivider = gn.act !== lastPriorityAct;
+          lastPriorityAct = gn.act;
+          return (
+            (needDivider ? renderActDivider(gn.act, false) : "") +
+            '<div style="padding:8px 4px; border-bottom:1px solid var(--border-subtle); font-size:0.81rem;">' +
+              '<div style="display:flex; flex-wrap:wrap; align-items:center; gap:6px; margin-bottom:2px;">' +
+                '<strong style="color:var(--text-main);">' + escapeHtml(gn.name) + '</strong>' +
+                '<span class="badge badge-gold">' + escapeHtml(gn.act) + '</span>' +
+                '<span class="badge badge-purple">' + escapeHtml(gn.slot) + '</span>' +
+              '</div>' +
+              '<div style="color:var(--text-secondary);">' + escapeHtml(gn.note) + '</div>' +
+            '</div>'
+          );
+        }).join("");
+
+        return (
+          '<div>' +
+            // Squad Selector Card
+            '<section class="card" style="padding-bottom:14px;">' +
+              '<div style="display:flex; flex-wrap:wrap; justify-content:space-between; align-items:center; gap:8px; margin-bottom:10px;">' +
+                '<div class="section-title" style="margin:0;"><span>Squad Roster</span></div>' +
+                '<span style="font-size:0.76rem; color:var(--text-muted);">Clicking a character opens their pinned default build</span>' +
+              '</div>' +
+              '<div class="squad-grid">' + squadHtml + '</div>' +
+            '</section>' +
+
+            // Single Active Build Sheet Card
+            '<article class="card card-accent-gold">' +
+              altSwitcherHtml +
+
+              // Header + Pin Default Button
+              '<div style="display:flex; flex-wrap:wrap; justify-content:space-between; align-items:flex-start; gap:12px; border-bottom:1px solid var(--border-subtle); padding-bottom:12px;">' +
+                '<div style="flex:1; min-width:240px;">' +
+                  '<div style="display:flex; flex-wrap:wrap; align-items:center; gap:8px;">' +
+                    '<h3 style="font-size:1.22rem; color:var(--gold);">' + escapeHtml(activeBuild.title) + '</h3>' +
+                    '<span class="badge ' + activeBuild.badgeColor + '">' + escapeHtml(activeBuild.multiclass) + '</span>' +
+                  '</div>' +
+                  '<div style="font-size:0.78rem; color:var(--text-muted); margin-top:4px;">' +
+                    'Squad Default for ' + escapeHtml(currentChar.name) + ': <strong style="color:var(--text-secondary);">' + escapeHtml(defaultBuild.shortName) + '</strong>' +
+                  '</div>' +
+                '</div>' +
+
+                '<button type="button" class="btn ' + (isCurrentBuildPinnedDefault ? 'btn-pinned' : 'btn-gold') + '" data-toggle-default-pin="' + activeBuild.buildId + '">' +
+                  (isCurrentBuildPinnedDefault ? '📌 Pinned Default Build (Click to Unpin)' : '📌 Pin as Default Build') +
+                '</button>' +
+              '</div>' +
+
+              // Core Mechanic Box
+              '<div style="margin-top:12px; font-size:0.83rem; color:var(--text-secondary); background:var(--bg-input); border:1px solid var(--border-subtle); border-radius:10px; padding:11px 13px;">' +
+                '<strong style="color:var(--gold);">Core Build Mechanic &amp; Synergy:</strong> ' + escapeHtml(activeBuild.coreMechanic) +
+              '</div>' +
+
+              // Ability Scores
+              '<div style="margin-top:12px;">' +
+                '<div style="font-size:0.72rem; font-weight:700; text-transform:uppercase; color:var(--text-muted);">Starting &rarr; Endgame Ability Scores</div>' +
+                '<div class="ability-bar">' +
+                  ["STR", "DEX", "CON", "INT", "WIS", "CHA"].map(function (stat) {
+                    return (
+                      '<div class="ability-box">' +
+                        '<div class="ability-name">' + stat + '</div>' +
+                        '<div class="ability-val">' + activeBuild.abilitiesStart[stat] + ' &rarr; ' + activeBuild.abilitiesEnd[stat] + '</div>' +
+                      '</div>'
+                    );
+                  }).join("") +
+                '</div>' +
+              '</div>' +
+
+              // Key Feats & Combat Rotation
+              '<div class="two-col-grid" style="margin-top:12px;">' +
+                '<div style="background:var(--bg-input); border:1px solid var(--border-subtle); border-radius:10px; padding:11px 13px;">' +
+                  '<div style="font-size:0.76rem; font-weight:700; text-transform:uppercase; color:var(--cyan); margin-bottom:6px;">Key Feats &amp; Boons</div>' +
+                  '<ul style="margin:0; padding-left:18px; font-size:0.8rem; color:var(--text-secondary);">' +
+                    activeBuild.featsAndBoons.map(function (fb) {
+                      return '<li style="margin-bottom:5px;">' + escapeHtml(fb) + '</li>';
+                    }).join("") +
+                  '</ul>' +
+                '</div>' +
+
+                '<div style="background:var(--bg-input); border:1px solid var(--border-subtle); border-radius:10px; padding:11px 13px;">' +
+                  '<div style="font-size:0.76rem; font-weight:700; text-transform:uppercase; color:var(--gold); margin-bottom:6px;">Combat Rotation &amp; Synergy</div>' +
+                  '<ul style="margin:0; padding-left:18px; font-size:0.8rem; color:var(--text-secondary);">' +
+                    activeBuild.rotation.map(function (step) {
+                      return '<li style="margin-bottom:5px;">' + escapeHtml(step) + '</li>';
+                    }).join("") +
+                  '</ul>' +
+                '</div>' +
+              '</div>' +
+
+              // Level 1-20 DIQ Progression Table
+              '<div style="margin-top:16px;">' +
+                '<h4 style="color:var(--gold); font-size:0.96rem; margin-bottom:8px;">Level 1–20 DIQ Progression Table</h4>' +
+                '<div class="table-wrap">' +
+                  '<table>' +
+                    '<thead>' +
+                      '<tr>' +
+                        '<th>Levels</th>' +
+                        '<th>Class, Subclass &amp; Key Features</th>' +
+                        '<th>Feat / ASI</th>' +
+                        '<th>Key Spells / Maneuvers</th>' +
+                      '</tr>' +
+                    '</thead>' +
+                    '<tbody>' +
+                      activeBuild.levels.map(function (row) {
+                        return (
+                          '<tr>' +
+                            '<td style="font-weight:700; color:var(--gold); white-space:nowrap;">Lv ' + escapeHtml(row.lvl) + '</td>' +
+                            '<td style="color:var(--text-main);">' + escapeHtml(row.feature) + '</td>' +
+                            '<td style="color:var(--cyan); font-weight:600; white-space:nowrap;">' + escapeHtml(row.feat) + '</td>' +
+                            '<td>' + escapeHtml(row.spells) + '</td>' +
+                          '</tr>'
+                        );
+                      }).join("") +
+                    '</tbody>' +
+                  '</table>' +
+                '</div>' +
+              '</div>' +
+
+              // Best-in-Slot Gear Priorities (Separated by Act Dividers)
+              '<div style="margin-top:16px;">' +
+                '<h4 style="color:var(--gold); font-size:0.96rem; margin-bottom:6px;">Build Best-in-Slot Gear Priorities (By Act)</h4>' +
+                '<div style="background:var(--bg-input); border:1px solid var(--border-subtle); border-radius:10px; padding:10px 12px;">' +
+                  gearPriorityHtml +
+                '</div>' +
+              '</div>' +
+
+              // Interactive Synced Gear Checklist for Character (Separated by Act Dividers)
+              (charGear.length > 0
+                ? '<div style="margin-top:16px;">' +
+                    '<h4 style="color:var(--emerald); font-size:0.96rem; margin-bottom:6px;">Interactive Gear Checklist (' + escapeHtml(currentChar.name) + ')</h4>' +
+                    '<div style="background:var(--bg-input); border:1px solid var(--border-subtle); border-radius:10px; padding:8px 10px;">' +
+                      charGearHtml +
+                    '</div>' +
+                  '</div>'
+                : "") +
+            '</article>' +
+          '</div>'
+        );
+      }
+
+      function renderGearChecklistView() {
+        const gf = state.gearFilter;
+        const q = gf.search.trim().toLowerCase();
+
+        const filtered = sortChronologicalByAct(
+          GEAR_ITEMS.filter(function (item) {
+            if (gf.act !== "All" && item.act !== gf.act) return false;
+            if (gf.char !== "All" && item.char.indexOf(gf.char) === -1) return false;
+            const checked = !!state.checkedGear[item.id];
+            if (gf.status === "Acquired" && !checked) return false;
+            if (gf.status === "Remaining" && checked) return false;
+            if (q) {
+              const hay = (item.name + " " + item.char + " " + item.slot + " " + item.location + " " + item.note).toLowerCase();
+              if (hay.indexOf(q) === -1) return false;
+            }
+            return true;
+          })
+        );
+
+        let lastAct = null;
+        const listHtml = filtered.length === 0
+          ? '<div style="padding:20px; text-align:center; color:var(--text-muted); font-size:0.85rem;">No gear items match your current filters.</div>'
+          : filtered.map(function (item) {
+              const showDivider = item.act !== lastAct;
+              lastAct = item.act;
+              const isChecked = !!state.checkedGear[item.id];
+              return (
+                (showDivider ? renderActDivider(item.act, true) : "") +
+                '<label class="ledger-row' + (isChecked ? ' is-checked' : '') + '">' +
+                  '<input type="checkbox" class="custom-check" data-gear-check="' + item.id + '"' + (isChecked ? ' checked' : '') + ' />' +
+                  '<div style="flex:1; min-width:0;">' +
+                    '<div style="display:flex; flex-wrap:wrap; align-items:center; gap:6px; margin-bottom:4px;">' +
+                      '<span class="item-title" style="font-weight:700; font-size:0.9rem; color:var(--text-main);">' + escapeHtml(item.name) + '</span>' +
+                      '<span class="badge badge-gold">' + escapeHtml(item.act) + '</span>' +
+                      '<span class="badge badge-purple">' + escapeHtml(item.char) + '</span>' +
+                      '<span class="badge badge-cyan">' + escapeHtml(item.slot) + '</span>' +
+                      (item.missable ? '<span class="badge badge-crimson">MISSABLE</span>' : '') +
+                    '</div>' +
+                    '<div style="font-size:0.78rem; color:var(--gold); font-weight:600; margin-bottom:2px;">Location: ' + escapeHtml(item.location) + '</div>' +
+                    '<div style="font-size:0.8rem; color:var(--text-secondary);">' + escapeHtml(item.note) + '</div>' +
+                  '</div>' +
+                '</label>'
+              );
+            }).join("");
+
+        return (
+          '<div>' +
+            '<section class="card card-accent-gold">' +
+              '<div class="section-title">' +
+                '<span>Master Gear &amp; Missables Checklist (Acts 1–3)</span>' +
+                '<span class="badge badge-gold">' + filtered.length + ' Shown</span>' +
+              '</div>' +
+              '<div class="filter-bar" style="margin-top:12px;">' +
+                '<input type="text" id="gearSearchInput" placeholder="Search item, Bhaalist, Potent Robe, Debonaire..." value="' + escapeHtml(gf.search) + '" />' +
+                '<div class="pill-group">' +
+                  ["All", "Act 1", "Act 2", "Act 3"].map(function (a) {
+                    return '<button type="button" class="filter-pill' + (gf.act === a ? ' active' : '') + '" data-gear-act="' + a + '">' + (a === "All" ? "All Acts" : a) + '</button>';
+                  }).join("") +
+                '</div>' +
+                '<select id="gearCharSelect" aria-label="Filter by Character">' +
+                  ["All", "Gale", "Astarion", "Lae'zel", "Shadowheart", "Karlach", "Wyll", "Minthara"].map(function (c) {
+                    return '<option value="' + c + '"' + (gf.char === c ? ' selected' : '') + '>' + (c === "All" ? "All Characters" : c) + '</option>';
+                  }).join("") +
+                '</select>' +
+                '<select id="gearStatusSelect" aria-label="Filter by Status">' +
+                  ["All", "Remaining", "Acquired"].map(function (st) {
+                    return '<option value="' + st + '"' + (gf.status === st ? ' selected' : '') + '>' + st + '</option>';
+                  }).join("") +
+                '</select>' +
+              '</div>' +
+            '</section>' +
+
+            '<section class="card">' +
+              listHtml +
+            '</section>' +
+          '</div>'
+        );
+      }
+
+      function renderBonusesView() {
+        const bf = state.bonusFilter;
+        const filtered = sortChronologicalByAct(
+          PERMANENT_BONUSES.filter(function (b) {
+            if (bf.act !== "All" && b.act !== bf.act) return false;
+            const checked = !!state.checkedBonuses[b.id];
+            if (bf.status === "Acquired" && !checked) return false;
+            if (bf.status === "Remaining" && checked) return false;
+            return true;
+          })
+        );
+
+        let lastAct = null;
+        const listHtml = filtered.length === 0
+          ? '<div style="padding:20px; text-align:center; color:var(--text-muted); font-size:0.85rem;">No permanent bonuses match your current filters.</div>'
+          : filtered.map(function (b) {
+              const showDivider = b.act !== lastAct;
+              lastAct = b.act;
+              const isChecked = !!state.checkedBonuses[b.id];
+              return (
+                (showDivider ? renderActDivider(b.act, true) : "") +
+                '<label class="ledger-row' + (isChecked ? ' is-checked' : '') + '">' +
+                  '<input type="checkbox" class="custom-check" data-bonus-check="' + b.id + '"' + (isChecked ? ' checked' : '') + ' />' +
+                  '<div style="flex:1; min-width:0;">' +
+                    '<div style="display:flex; flex-wrap:wrap; align-items:center; gap:6px; margin-bottom:4px;">' +
+                      '<span class="item-title" style="font-weight:700; font-size:0.9rem; color:var(--text-main);">' + escapeHtml(b.name) + '</span>' +
+                      '<span class="badge badge-cyan">' + escapeHtml(b.act) + '</span>' +
+                      '<span class="badge badge-gold">Recipient: ' + escapeHtml(b.recipient) + '</span>' +
+                      (b.missable ? '<span class="badge badge-crimson">MISSABLE</span>' : '') +
+                    '</div>' +
+                    '<div style="font-size:0.78rem; color:var(--cyan); font-weight:600; margin-bottom:2px;">How to Acquire: ' + escapeHtml(b.location) + '</div>' +
+                    '<div style="font-size:0.8rem; color:var(--text-secondary);">' + escapeHtml(b.note) + '</div>' +
+                  '</div>' +
+                '</label>'
+              );
+            }).join("");
+
+        return (
+          '<div>' +
+            '<section class="card card-accent-cyan">' +
+              '<div class="section-title">' +
+                '<span>Permanent Character &amp; Party Bonuses Tracker</span>' +
+                '<span class="badge badge-cyan">' + filtered.length + ' Shown</span>' +
+              '</div>' +
+              '<div style="display:flex; flex-wrap:wrap; justify-content:space-between; gap:10px; margin-top:12px;">' +
+                '<div class="pill-group">' +
+                  ["All", "Act 1", "Act 2", "Act 3"].map(function (a) {
+                    return '<button type="button" class="filter-pill' + (bf.act === a ? ' active' : '') + '" data-bonus-act="' + a + '">' + (a === "All" ? "All Acts" : a) + '</button>';
+                  }).join("") +
+                '</div>' +
+                '<select id="bonusStatusSelect" style="max-width:180px;" aria-label="Filter Bonus Status">' +
+                  ["All", "Remaining", "Acquired"].map(function (st) {
+                    return '<option value="' + st + '"' + (bf.status === st ? ' selected' : '') + '>' + st + '</option>';
+                  }).join("") +
+                '</select>' +
+              '</div>' +
+            '</section>' +
+
+            '<section class="card">' +
+              listHtml +
+            '</section>' +
+          '</div>'
+        );
+      }
+
+      // =========================================================================
+      // 9. PROGRESS UPDATER & MAIN RENDER LOOP
+      // =========================================================================
+      function updateGlobalProgress() {
+        const gearDone = GEAR_ITEMS.filter(function (i) { return !!state.checkedGear[i.id]; }).length;
+        const gearTotal = GEAR_ITEMS.length;
+        const gearPct = gearTotal ? Math.round((gearDone / gearTotal) * 100) : 0;
+
+        const bonusDone = PERMANENT_BONUSES.filter(function (b) { return !!state.checkedBonuses[b.id]; }).length;
+        const bonusTotal = PERMANENT_BONUSES.length;
+        const bonusPct = bonusTotal ? Math.round((bonusDone / bonusTotal) * 100) : 0;
+
+        document.getElementById("gearProgressText").textContent = gearDone + " / " + gearTotal + " (" + gearPct + "%)";
+        document.getElementById("gearProgressBar").style.width = gearPct + "%";
+
+        document.getElementById("bonusProgressText").textContent = bonusDone + " / " + bonusTotal + " (" + bonusPct + "%)";
+        document.getElementById("bonusProgressBar").style.width = bonusPct + "%";
+      }
+
+      function renderApp() {
+        const root = document.getElementById("appRoot");
+        if (!root) return;
+
+        document.querySelectorAll(".tab-btn").forEach(function (btn) {
+          const active = btn.getAttribute("data-tab") === state.activeTab;
+          btn.classList.toggle("active", active);
+          btn.setAttribute("aria-selected", active ? "true" : "false");
+        });
+
+        if (state.activeTab === "overview") {
+          root.innerHTML = renderOverviewView();
+          bindOverviewEvents();
+        } else if (state.activeTab === "builds") {
+          root.innerHTML = renderBuildsView();
+          bindBuildsEvents();
+        } else if (state.activeTab === "gear") {
+          root.innerHTML = renderGearChecklistView();
+          bindGearEvents();
+        } else if (state.activeTab === "bonuses") {
+          root.innerHTML = renderBonusesView();
+          bindBonusEvents();
+        }
+
+        bindCheckboxEvents();
+        updateGlobalProgress();
+      }
+
+      // =========================================================================
+      // 10. EVENT BINDINGS
+      // =========================================================================
+      function bindOverviewEvents() {
+        const dexSel = document.getElementById("simDexSelect");
+        const chaSel = document.getElementById("simChaSelect");
+        const chestSel = document.getElementById("simChestSelect");
+        const offhandSel = document.getElementById("simOffhandSelect");
+        const bracersCb = document.getElementById("simBracers");
+        const ringCb = document.getElementById("simRingProt");
+        const cloakCb = document.getElementById("simCloakProt");
+        const shoesCb = document.getElementById("simEvasiveShoes");
+
+        if (dexSel) dexSel.addEventListener("change", function () { state.sim.dex = Number(this.value); renderApp(); });
+        if (chaSel) chaSel.addEventListener("change", function () { state.sim.cha = Number(this.value); renderApp(); });
+        if (chestSel) chestSel.addEventListener("change", function () { state.sim.chest = this.value; renderApp(); });
+        if (offhandSel) offhandSel.addEventListener("change", function () { state.sim.offhandMode = this.value; renderApp(); });
+        if (bracersCb) bracersCb.addEventListener("change", function () { state.sim.bracers = this.checked; renderApp(); });
+        if (ringCb) ringCb.addEventListener("change", function () { state.sim.ringProt = this.checked; renderApp(); });
+        if (cloakCb) cloakCb.addEventListener("change", function () { state.sim.cloakProt = this.checked; renderApp(); });
+        if (shoesCb) shoesCb.addEventListener("change", function () { state.sim.evasiveShoes = this.checked; renderApp(); });
+      }
+
+      function bindBuildsEvents() {
+        // Clicking a character in the Squad List immediately selects them AND loads their Pinned Default Build
+        document.querySelectorAll("[data-select-squad]").forEach(function (btn) {
+          btn.addEventListener("click", function () {
+            const charId = this.getAttribute("data-select-squad");
+            const charObj = CHARACTER_ROSTER.find(function (c) { return c.id === charId; });
+            state.selectedChar = charId;
+            if (charObj) {
+              state.activeBuildByChar[charId] = getDefaultBuildForChar(charObj).buildId;
+            }
+            persistState();
+            renderApp();
+          });
+        });
+
+        // Clicking an alternative build pill switches the currently displayed build for that character
+        document.querySelectorAll("[data-switch-build]").forEach(function (btn) {
+          btn.addEventListener("click", function () {
+            const bId = this.getAttribute("data-switch-build");
+            state.activeBuildByChar[state.selectedChar] = bId;
+            renderApp();
+          });
+        });
+
+        // Clicking "Pin as Default Build" sets or unsets this build as that character's default build
+        document.querySelectorAll("[data-toggle-default-pin]").forEach(function (btn) {
+          btn.addEventListener("click", function () {
+            const bId = this.getAttribute("data-toggle-default-pin");
+            const charId = state.selectedChar;
+            if (state.pinnedDefaultBuilds[charId] === bId) {
+              delete state.pinnedDefaultBuilds[charId];
+            } else {
+              state.pinnedDefaultBuilds[charId] = bId;
+            }
+            persistState();
+            renderApp();
+          });
+        });
+      }
+
+      function bindGearEvents() {
+        const searchInput = document.getElementById("gearSearchInput");
+        if (searchInput) {
+          searchInput.addEventListener("input", function () {
+            const pos = this.selectionStart;
+            state.gearFilter.search = this.value;
+            renderApp();
+            const refreshed = document.getElementById("gearSearchInput");
+            if (refreshed) {
+              refreshed.focus();
+              try { refreshed.setSelectionRange(pos, pos); } catch (e) {}
+            }
+          });
+        }
+
+        document.querySelectorAll("[data-gear-act]").forEach(function (btn) {
+          btn.addEventListener("click", function () {
+            state.gearFilter.act = this.getAttribute("data-gear-act");
+            renderApp();
+          });
+        });
+
+        const charSel = document.getElementById("gearCharSelect");
+        if (charSel) {
+          charSel.addEventListener("change", function () {
+            state.gearFilter.char = this.value;
+            renderApp();
+          });
+        }
+
+        const statusSel = document.getElementById("gearStatusSelect");
+        if (statusSel) {
+          statusSel.addEventListener("change", function () {
+            state.gearFilter.status = this.value;
+            renderApp();
+          });
+        }
+      }
+
+      function bindBonusEvents() {
+        document.querySelectorAll("[data-bonus-act]").forEach(function (btn) {
+          btn.addEventListener("click", function () {
+            state.bonusFilter.act = this.getAttribute("data-bonus-act");
+            renderApp();
+          });
+        });
+
+        const statusSel = document.getElementById("bonusStatusSelect");
+        if (statusSel) {
+          statusSel.addEventListener("change", function () {
+            state.bonusFilter.status = this.value;
+            renderApp();
+          });
+        }
+      }
+
+      function bindCheckboxEvents() {
+        document.querySelectorAll("[data-gear-check]").forEach(function (cb) {
+          cb.addEventListener("change", function () {
+            const id = this.getAttribute("data-gear-check");
+            state.checkedGear[id] = this.checked;
+            persistState();
+            renderApp();
+          });
+        });
+
+        document.querySelectorAll("[data-bonus-check]").forEach(function (cb) {
+          cb.addEventListener("change", function () {
+            const id = this.getAttribute("data-bonus-check");
+            state.checkedBonuses[id] = this.checked;
+            persistState();
+            renderApp();
+          });
+        });
+      }
+
+      // Primary Navigation Tab Clicks
+      document.querySelectorAll(".tab-btn").forEach(function (btn) {
+        btn.addEventListener("click", function () {
+          state.activeTab = this.getAttribute("data-tab");
+          persistState();
+          renderApp();
+          window.scrollTo({ top: 0, behavior: "smooth" });
+        });
+      });
+
+      // =========================================================================
+      // 11. SYNC / BACKUP MODAL & BACK TO TOP CONTROLS
+      // =========================================================================
+      const syncModal = document.getElementById("syncModal");
+      const syncCodeArea = document.getElementById("syncCodeArea");
+      const syncStatusMsg = document.getElementById("syncStatusMsg");
+      const showJsonModeBtn = document.getElementById("showJsonModeBtn");
+      const showBase64ModeBtn = document.getElementById("showBase64ModeBtn");
+      const importJsonFileInput = document.getElementById("importJsonFileInput");
+
+      function getExportObject() {
+        return {
+          gear: state.checkedGear,
+          bonuses: state.checkedBonuses,
+          pinnedDefaultBuilds: state.pinnedDefaultBuilds
+        };
+      }
+
+      function populateSyncArea() {
+        const rawJson = JSON.stringify(getExportObject());
+        if (state.syncFormat === "base64") {
+          try {
+            syncCodeArea.value = btoa(unescape(encodeURIComponent(rawJson)));
+          } catch (e) {
+            syncCodeArea.value = rawJson;
+          }
+        } else {
+          syncCodeArea.value = JSON.stringify(getExportObject(), null, 2);
+        }
+      }
+
+      function applyImportedObject(parsed) {
+        if (!parsed || typeof parsed !== "object") throw new Error("Invalid format");
+        state.checkedGear = parsed.gear || {};
+        state.checkedBonuses = parsed.bonuses || {};
+        if (parsed.pinnedDefaultBuilds && typeof parsed.pinnedDefaultBuilds === "object") {
+          state.pinnedDefaultBuilds = parsed.pinnedDefaultBuilds;
+        }
+        CHARACTER_ROSTER.forEach(function (charObj) {
+          state.activeBuildByChar[charObj.id] = getDefaultBuildForChar(charObj).buildId;
+        });
+        persistState();
+        renderApp();
+      }
+
+      document.getElementById("openSyncBtn").addEventListener("click", function () {
+        syncStatusMsg.textContent = "";
+        populateSyncArea();
+        syncModal.classList.add("open");
+      });
+
+      document.getElementById("closeSyncBtn").addEventListener("click", function () {
+        syncModal.classList.remove("open");
+      });
+
+      syncModal.addEventListener("click", function (e) {
+        if (e.target === syncModal) syncModal.classList.remove("open");
+      });
+
+      showJsonModeBtn.addEventListener("click", function () {
+        state.syncFormat = "json";
+        showJsonModeBtn.classList.add("active");
+        showBase64ModeBtn.classList.remove("active");
+        populateSyncArea();
+      });
+
+      showBase64ModeBtn.addEventListener("click", function () {
+        state.syncFormat = "base64";
+        showBase64ModeBtn.classList.add("active");
+        showJsonModeBtn.classList.remove("active");
+        populateSyncArea();
+      });
+
+      document.getElementById("downloadJsonBtn").addEventListener("click", function () {
+        try {
+          const blob = new Blob([JSON.stringify(getExportObject(), null, 2)], { type: "application/json" });
+          const url = URL.createObjectURL(blob);
+          const a = document.createElement("a");
+          a.href = url;
+          a.download = "bg3-diq-unarmored-daredevil-backup.json";
+          document.body.appendChild(a);
+          a.click();
+          document.body.removeChild(a);
+          URL.revokeObjectURL(url);
+          syncStatusMsg.style.color = "var(--emerald)";
+          syncStatusMsg.textContent = "Exported JSON backup file!";
+        } catch (err) {
+          syncStatusMsg.style.color = "var(--amber)";
+          syncStatusMsg.textContent = "Use Copy Sync Code below to back up your progress.";
+        }
+      });
+
+      document.getElementById("triggerImportFileBtn").addEventListener("click", function () {
+        importJsonFileInput.click();
+      });
+
+      importJsonFileInput.addEventListener("change", function () {
+        const file = this.files && this.files[0];
+        if (!file) return;
+        const reader = new FileReader();
+        reader.onload = function (ev) {
+          try {
+            const parsed = JSON.parse(String(ev.target.result || ""));
+            applyImportedObject(parsed);
+            populateSyncArea();
+            syncStatusMsg.style.color = "var(--emerald)";
+            syncStatusMsg.textContent = "Imported JSON backup successfully!";
+          } catch (err) {
+            syncStatusMsg.style.color = "var(--crimson)";
+            syncStatusMsg.textContent = "Invalid JSON backup file.";
+          }
+        };
+        reader.readAsText(file);
+        this.value = "";
+      });
+
+      document.getElementById("copySyncBtn").addEventListener("click", function () {
+        syncCodeArea.select();
+        try {
+          document.execCommand("copy");
+          syncStatusMsg.style.color = "var(--emerald)";
+          syncStatusMsg.textContent = "Sync code copied to clipboard!";
+        } catch (err) {
+          syncStatusMsg.style.color = "var(--amber)";
+          syncStatusMsg.textContent = "Select all text in the box above and copy manually.";
+        }
+      });
+
+      document.getElementById("importSyncBtn").addEventListener("click", function () {
+        const raw = syncCodeArea.value.trim();
+        if (!raw) return;
+        try {
+          let decodedStr = raw;
+          if (raw.charAt(0) !== "{") {
+            decodedStr = decodeURIComponent(escape(atob(raw)));
+          }
+          const parsed = JSON.parse(decodedStr);
+          applyImportedObject(parsed);
+          syncStatusMsg.style.color = "var(--emerald)";
+          syncStatusMsg.textContent = "Progress & pinned default builds restored!";
+        } catch (err) {
+          syncStatusMsg.style.color = "var(--crimson)";
+          syncStatusMsg.textContent = "Invalid JSON or Base64 sync code.";
+        }
+      });
+
+      document.getElementById("resetProgressBtn").addEventListener("click", function () {
+        state.checkedGear = {};
+        state.checkedBonuses = {};
+        state.pinnedDefaultBuilds = {};
+        CHARACTER_ROSTER.forEach(function (charObj) {
+          state.activeBuildByChar[charObj.id] = charObj.builds[0].buildId;
+        });
+        persistState();
+        populateSyncArea();
+        renderApp();
+        syncStatusMsg.style.color = "var(--amber)";
+        syncStatusMsg.textContent = "All progress and pinned default builds cleared.";
+      });
+
+      // Back to Top Button
+      const backTopBtn = document.getElementById("backTopBtn");
+      window.addEventListener("scroll", function () {
+        if (window.scrollY > 300) {
+          backTopBtn.classList.add("visible");
+        } else {
+          backTopBtn.classList.remove("visible");
+        }
+      }, { passive: true });
+
+      backTopBtn.addEventListener("click", function () {
+        window.scrollTo({ top: 0, behavior: "smooth" });
+      });
+
+      // Initial Render
+      renderApp();
+    })();
+  </script>
+</body>
+</html>
