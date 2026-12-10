@@ -1,0 +1,1 @@
+A single-file HTML Progressive Web App (PWA) designed as a customizable landing page and embedded iframe launcher for your standalone GitHub Pages projects—allowing you to add, edit, reorder, pin, and sync your hosted apps directly in the browser without ever touching the HTML source.
