@@ -1,0 +1,1835 @@
+<!DOCTYPE html>
+<html lang="en" class="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>ROGUE TRADER // SANCTIC SOVEREIGN BUILD CODEX</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <script>
+    tailwind.config = {
+      darkMode: 'class',
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['Inter', 'system-ui', 'sans-serif'],
+            mono: ['JetBrains Mono', 'monospace'],
+          },
+          colors: {
+            canvas: '#0b0f17',
+            surface: '#131926',
+            elevated: '#1b2333',
+            borderline: '#263044',
+          },
+        },
+      },
+    };
+  </script>
+  <style>
+    /* Base Dot Grid Background */
+    body {
+      background-color: #0b0f17;
+      background-image: radial-gradient(rgba(99, 102, 241, 0.08) 1px, transparent 1px);
+      background-size: 24px 24px;
+      color: #f1f5f9;
+      font-family: 'Inter', system-ui, sans-serif;
+    }
+
+    /* 6px Custom Dark Scrollbars */
+    ::-webkit-scrollbar {
+      width: 6px;
+      height: 6px;
+    }
+    ::-webkit-scrollbar-track {
+      background: #0b0f17;
+    }
+    ::-webkit-scrollbar-thumb {
+      background: #263044;
+      border-radius: 9999px;
+    }
+    ::-webkit-scrollbar-thumb:hover {
+      background: #6366f1;
+    }
+
+    /* Custom Range Sliders */
+    input[type="range"] {
+      -webkit-appearance: none;
+      appearance: none;
+      background: transparent;
+      cursor: pointer;
+    }
+    input[type="range"]::-webkit-slider-runnable-track {
+      height: 6px;
+      border-radius: 9999px;
+      background: #1b2333;
+      border: 1px solid #263044;
+    }
+    input[type="range"]::-webkit-slider-thumb {
+      -webkit-appearance: none;
+      appearance: none;
+      width: 16px;
+      height: 16px;
+      border-radius: 50%;
+      background: #6366f1;
+      border: 2px solid #f1f5f9;
+      margin-top: -6px;
+      box-shadow: 0 0 10px rgba(99, 102, 241, 0.5);
+      transition: transform 0.15s ease, background-color 0.15s ease;
+    }
+    input[type="range"]::-webkit-slider-thumb:hover {
+      background: #22d3ee;
+      transform: scale(1.12);
+    }
+    input[type="range"]::-moz-range-track {
+      height: 6px;
+      border-radius: 9999px;
+      background: #1b2333;
+      border: 1px solid #263044;
+    }
+    input[type="range"]::-moz-range-thumb {
+      width: 16px;
+      height: 16px;
+      border-radius: 50%;
+      background: #6366f1;
+      border: 2px solid #f1f5f9;
+      box-shadow: 0 0 10px rgba(99, 102, 241, 0.5);
+    }
+
+    /* Subtle Card Checkbox Animation */
+    .build-checkbox:checked {
+      background-color: #6366f1;
+      border-color: #6366f1;
+    }
+  </style>
+</head>
+<body class="min-h-screen antialiased selection:bg-indigo-500/30 selection:text-cyan-200">
+
+  <!-- Sticky 56px Frosted Glass Header -->
+  <header class="sticky top-0 z-40 h-14 border-b border-[#263044]" style="background: rgba(11, 15, 23, 0.88); backdrop-filter: blur(12px);">
+    <div class="max-w-[1920px] mx-auto h-full px-4 sm:px-6 flex items-center justify-between gap-3">
+      <!-- Brand & Version -->
+      <div class="flex items-center gap-3 min-w-0">
+        <div class="w-8 h-8 rounded-xl bg-indigo-500/15 border border-indigo-500/40 flex items-center justify-center shrink-0 text-cyan-400">
+          <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <path d="M12 2L14.5 9.5L22 12L14.5 14.5L12 22L9.5 14.5L2 12L9.5 9.5L12 2Z" />
+          </svg>
+        </div>
+        <div class="flex items-center gap-2.5 min-w-0">
+          <h1 class="font-mono text-xs sm:text-sm font-bold tracking-wider text-[#f1f5f9] truncate">
+            ROGUE TRADER // SANCTIC SOVEREIGN
+          </h1>
+          <span class="hidden md:inline-flex items-center px-2 py-0.5 rounded-md font-mono text-[11px] font-medium bg-cyan-500/15 text-cyan-300 border border-cyan-500/30 shrink-0">
+            PATCH 1.7 • DLC4
+          </span>
+        </div>
+      </div>
+
+      <!-- Search Bar -->
+      <div class="flex-1 max-w-md hidden sm:block">
+        <div class="relative flex items-center">
+          <svg class="w-4 h-4 text-[#94a3b8] absolute left-3 pointer-events-none" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <circle cx="11" cy="11" r="8"></circle>
+            <path d="m21 21-4.3-4.3"></path>
+          </svg>
+          <input
+            id="searchInput"
+            type="text"
+            placeholder="Search talents, levels, powers, augments..."
+            class="w-full h-9 pl-9 pr-14 rounded-xl bg-[#0b0f17] border border-[#263044] text-xs text-[#f1f5f9] placeholder-[#94a3b8] focus:outline-none focus:border-indigo-500 transition-colors"
+          />
+          <kbd id="searchShortcutBadge" class="absolute right-2.5 px-1.5 py-0.5 rounded bg-[#131926] border border-[#263044] font-mono text-[10px] text-[#94a3b8]">
+            /
+          </kbd>
+        </div>
+      </div>
+
+      <!-- Progress & Actions -->
+      <div class="flex items-center gap-2 shrink-0">
+        <div class="hidden lg:flex items-center gap-2 px-2.5 py-1 rounded-xl bg-[#131926] border border-[#263044]">
+          <span class="w-2 h-2 rounded-full bg-cyan-400 animate-pulse"></span>
+          <span id="progressText" class="font-mono text-xs text-[#f1f5f9]">0/0</span>
+        </div>
+
+        <button
+          id="exportHtmlBtn"
+          type="button"
+          title="Download standalone HTML for GitHub Pages"
+          class="h-9 px-3 rounded-xl bg-indigo-500/15 hover:bg-indigo-500/25 text-indigo-300 border border-indigo-500/30 font-mono text-xs font-medium flex items-center gap-1.5 transition-colors cursor-pointer"
+        >
+          <svg class="w-3.5 h-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path>
+            <polyline points="7 10 12 15 17 10"></polyline>
+            <line x1="12" y1="15" x2="12" y2="3"></line>
+          </svg>
+          <span class="hidden sm:inline">Download HTML</span>
+        </button>
+
+        <button
+          id="resetTriggerBtn"
+          type="button"
+          title="Reset tracked progress"
+          class="h-9 px-3 rounded-xl bg-[#131926] hover:bg-rose-500/15 text-[#94a3b8] hover:text-rose-300 border border-[#263044] hover:border-rose-500/30 font-mono text-xs font-medium transition-colors cursor-pointer"
+        >
+          Reset
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- Inline Reset Confirmation Banner (No window.confirm) -->
+  <div id="resetBanner" class="hidden border-b border-rose-500/30 bg-rose-950/40 backdrop-blur-md">
+    <div class="max-w-[1920px] mx-auto px-4 sm:px-6 py-3 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-3">
+      <div class="flex items-center gap-2.5 text-xs sm:text-sm text-rose-200">
+        <svg class="w-4 h-4 text-rose-400 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+          <path d="M10.29 3.86L1.82 18a2 2 0 0 0 1.71 3h16.94a2 2 0 0 0 1.71-3L13.71 3.86a2 2 0 0 0-3.42 0z"></path>
+          <line x1="12" y1="9" x2="12" y2="13"></line>
+          <line x1="12" y1="17" x2="12.01" y2="17"></line>
+        </svg>
+        <span>Reset all checked build milestones and restore default calculator values?</span>
+      </div>
+      <div class="flex items-center gap-2 self-end sm:self-auto">
+        <button id="cancelResetBtn" type="button" class="px-3 py-1.5 rounded-xl bg-[#131926] hover:bg-[#1b2333] border border-[#263044] font-mono text-xs text-[#f1f5f9] cursor-pointer">
+          Cancel
+        </button>
+        <button id="confirmResetBtn" type="button" class="px-3 py-1.5 rounded-xl bg-rose-500/20 hover:bg-rose-500/30 border border-rose-500/40 font-mono text-xs text-rose-200 font-semibold cursor-pointer">
+          Confirm Reset
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Main Content Container -->
+  <main class="max-w-[1920px] mx-auto px-4 sm:px-6 py-6 space-y-6">
+
+    <!-- Mobile Search Input -->
+    <div class="sm:hidden">
+      <div class="relative flex items-center">
+        <svg class="w-4 h-4 text-[#94a3b8] absolute left-3 pointer-events-none" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+          <circle cx="11" cy="11" r="8"></circle>
+          <path d="m21 21-4.3-4.3"></path>
+        </svg>
+        <input
+          id="mobileSearchInput"
+          type="text"
+          placeholder="Search talents, levels, powers, augments..."
+          class="w-full h-10 pl-9 pr-4 rounded-xl bg-[#131926] border border-[#263044] text-xs text-[#f1f5f9] placeholder-[#94a3b8] focus:outline-none focus:border-indigo-500"
+        />
+      </div>
+    </div>
+
+    <!-- Portal Header Banner -->
+    <section class="rounded-2xl bg-[#131926] border border-[#263044] overflow-hidden relative">
+      <div class="absolute inset-x-0 top-0 h-24 bg-gradient-to-b from-indigo-500/12 via-cyan-500/5 to-transparent pointer-events-none"></div>
+
+      <div class="p-5 sm:p-6 space-y-6 relative">
+        <!-- Top Archetype Summary & Progress Bar -->
+        <div class="flex flex-col xl:flex-row xl:items-center justify-between gap-4">
+          <div class="space-y-2">
+            <div class="flex flex-wrap items-center gap-2">
+              <span class="px-2.5 py-0.5 rounded-md font-mono text-[11px] font-semibold bg-cyan-500/15 text-cyan-300 border border-cyan-500/30">
+                ICONOCLAST
+              </span>
+              <span class="px-2.5 py-0.5 rounded-md font-mono text-[11px] font-semibold bg-indigo-500/15 text-indigo-300 border border-indigo-500/30">
+                PLEASURE WORLD
+              </span>
+              <span class="px-2.5 py-0.5 rounded-md font-mono text-[11px] font-semibold bg-amber-500/15 text-amber-300 border border-amber-500/30">
+                SANCTIONED PSYKER (SANCTIC + PYRO/ELECTRO)
+              </span>
+              <span class="px-2.5 py-0.5 rounded-md font-mono text-[11px] font-semibold bg-emerald-500/15 text-emerald-300 border border-emerald-500/30">
+                BLADEDANCER → EXECUTIONER → EXEMPLAR
+              </span>
+            </div>
+            <h2 class="text-xl sm:text-2xl font-bold tracking-tight text-[#f1f5f9]">
+              Resolve-Scaling Melee Battle-Psyker Face Codex
+            </h2>
+            <p class="text-xs sm:text-sm text-[#94a3b8] max-w-4xl leading-relaxed">
+              Dual-engine frontline carry for <span class="text-[#f1f5f9] font-medium">Processional of the Damned (DLC4)</span>. Stacks <span class="text-cyan-300 font-mono text-xs">Fellowship</span> via Profit Factor to dominate Persuasion, Logic, and Lore checks while supercharging <span class="text-amber-300 font-mono text-xs">Sanctic Resolve</span> powers—and converts <span class="text-indigo-300 font-mono text-xs">Weapon Skill</span> into Medicae, Wounds, and Force-sword Crit Damage.
+            </p>
+          </div>
+
+          <!-- Campaign Checklist Meter -->
+          <div class="w-full xl:w-72 p-3.5 rounded-xl bg-[#0b0f17] border border-[#263044] shrink-0 space-y-2">
+            <div class="flex items-center justify-between font-mono text-xs">
+              <span class="text-[#94a3b8]">BUILD COMPLETION</span>
+              <span id="bannerProgressPct" class="text-cyan-300 font-semibold">0%</span>
+            </div>
+            <div class="w-full h-2 rounded-full bg-[#131926] overflow-hidden border border-[#263044]">
+              <div id="bannerProgressBar" class="h-full bg-gradient-to-r from-indigo-500 to-cyan-400 transition-all duration-300" style="width: 0%"></div>
+            </div>
+            <div class="flex items-center justify-between font-mono text-[11px] text-[#94a3b8]">
+              <span id="bannerProgressCount">0 of 0 milestones</span>
+              <span>AUTO-SAVED</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- Live Stat & Profit Factor Synergy Calculator -->
+        <div class="rounded-2xl bg-[#0b0f17]/80 border border-[#263044] p-4 sm:p-5 space-y-4">
+          <div class="flex flex-wrap items-center justify-between gap-2">
+            <div class="flex items-center gap-2">
+              <span class="w-2 h-2 rounded-full bg-indigo-500"></span>
+              <h3 class="font-mono text-xs font-semibold uppercase tracking-wider text-[#f1f5f9]">
+                Live Stat & Profit Factor Synergy Calculator
+              </h3>
+            </div>
+            <span class="font-mono text-[11px] text-[#94a3b8]">
+              Formulas: Opulence • Dynastic Coffers • Death Warden • Ferrum Sanctum
+            </span>
+          </div>
+
+          <!-- 5 Recessed Input Wells -->
+          <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-3">
+            <!-- Profit Factor -->
+            <div class="p-3 rounded-xl bg-[#0b0f17] border border-[#263044] space-y-2">
+              <div class="flex items-center justify-between font-mono text-xs">
+                <label for="calcPF" class="text-[#94a3b8]">Profit Factor</label>
+                <span id="valPF" class="text-cyan-300 font-bold">55</span>
+              </div>
+              <input id="calcPF" type="range" min="10" max="150" value="55" class="w-full" />
+              <div class="flex justify-between font-mono text-[10px] text-[#94a3b8]">
+                <span>10</span>
+                <span>Act 2–4: 45–100+</span>
+                <span>150</span>
+              </div>
+            </div>
+
+            <!-- Base Weapon Skill -->
+            <div class="p-3 rounded-xl bg-[#0b0f17] border border-[#263044] space-y-2">
+              <div class="flex items-center justify-between font-mono text-xs">
+                <label for="calcWS" class="text-[#94a3b8]">Weapon Skill</label>
+                <span id="valWS" class="text-indigo-300 font-bold">75</span>
+              </div>
+              <input id="calcWS" type="range" min="30" max="120" value="75" class="w-full" />
+              <div class="flex justify-between font-mono text-[10px] text-[#94a3b8]">
+                <span>30</span>
+                <span>WS Bonus: <span id="wsBonusTag" class="text-[#f1f5f9]">+7</span></span>
+                <span>120</span>
+              </div>
+            </div>
+
+            <!-- Base Fellowship -->
+            <div class="p-3 rounded-xl bg-[#0b0f17] border border-[#263044] space-y-2">
+              <div class="flex items-center justify-between font-mono text-xs">
+                <label for="calcFEL" class="text-[#94a3b8]">Base Fellowship</label>
+                <span id="valFEL" class="text-indigo-300 font-bold">70</span>
+              </div>
+              <input id="calcFEL" type="range" min="30" max="120" value="70" class="w-full" />
+              <div class="flex justify-between font-mono text-[10px] text-[#94a3b8]">
+                <span>30</span>
+                <span>Before Opulence</span>
+                <span>120</span>
+              </div>
+            </div>
+
+            <!-- Imperial Navy Rank -->
+            <div class="p-3 rounded-xl bg-[#0b0f17] border border-[#263044] space-y-2">
+              <div class="flex items-center justify-between font-mono text-xs">
+                <label for="calcNavy" class="text-[#94a3b8]">Navy Rep Rank</label>
+                <span id="valNavy" class="text-amber-300 font-bold">Rank 3</span>
+              </div>
+              <input id="calcNavy" type="range" min="0" max="5" value="3" class="w-full" />
+              <div class="flex justify-between font-mono text-[10px] text-[#94a3b8]">
+                <span>0</span>
+                <span>Friends in High Places</span>
+                <span>5</span>
+              </div>
+            </div>
+
+            <!-- Equipped Augments -->
+            <div class="p-3 rounded-xl bg-[#0b0f17] border border-[#263044] space-y-2">
+              <div class="flex items-center justify-between font-mono text-xs">
+                <label for="calcAug" class="text-[#94a3b8]">Equipped Augments</label>
+                <span id="valAug" class="text-emerald-300 font-bold">5 / 10</span>
+              </div>
+              <input id="calcAug" type="range" min="0" max="10" value="5" class="w-full" />
+              <div class="flex justify-between font-mono text-[10px] text-[#94a3b8]">
+                <span>0</span>
+                <span>Sweet Spot: 4–6</span>
+                <span>10</span>
+              </div>
+            </div>
+          </div>
+
+          <!-- Dynamic Output Pills -->
+          <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-2.5 pt-1">
+            <div class="px-3 py-2.5 rounded-xl bg-[#131926] border border-[#263044] flex flex-col justify-between gap-1">
+              <span class="font-mono text-[10px] uppercase text-[#94a3b8]">Opulence (Pleasure World)</span>
+              <div class="flex items-baseline justify-between gap-2 font-mono">
+                <span id="outOpulence" class="text-sm font-bold text-cyan-300">+5 FEL</span>
+                <span id="outEffFel" class="text-xs text-[#f1f5f9]">Eff. FEL: 75 (+7)</span>
+              </div>
+            </div>
+
+            <div class="px-3 py-2.5 rounded-xl bg-[#131926] border border-[#263044] flex flex-col justify-between gap-1">
+              <span class="font-mono text-[10px] uppercase text-[#94a3b8]">Dynastic Coffers (Lv 25+)</span>
+              <div class="flex items-baseline justify-between gap-2 font-mono">
+                <span id="outCoffersRank" class="text-sm font-bold text-indigo-300">Rank 2/5</span>
+                <span id="outCoffersBonus" class="text-xs text-[#f1f5f9]">+4 Pers • +0 Res</span>
+              </div>
+            </div>
+
+            <div class="px-3 py-2.5 rounded-xl bg-[#131926] border border-[#263044] flex flex-col justify-between gap-1">
+              <span class="font-mono text-[10px] uppercase text-[#94a3b8]">Total Mod Persuasion Boost</span>
+              <div class="flex items-baseline justify-between gap-2 font-mono">
+                <span id="outTotalPers" class="text-sm font-bold text-emerald-300">+10 Persuasion</span>
+                <span id="outNavyBonus" class="text-xs text-[#94a3b8]">Navy: +6</span>
+              </div>
+            </div>
+
+            <div class="px-3 py-2.5 rounded-xl bg-[#131926] border border-[#263044] flex flex-col justify-between gap-1">
+              <span class="font-mono text-[10px] uppercase text-[#94a3b8]">Death Warden Engine</span>
+              <div class="flex items-baseline justify-between gap-2 font-mono">
+                <span id="outDeathWarden" class="text-sm font-bold text-amber-300">WS-Scaled Medicae</span>
+                <span id="outCritBonus" class="text-xs text-[#f1f5f9]">+14% Crit Dmg</span>
+              </div>
+            </div>
+
+            <div id="ferrumCard" class="px-3 py-2.5 rounded-xl bg-[#131926] border border-[#263044] flex flex-col justify-between gap-1">
+              <span class="font-mono text-[10px] uppercase text-[#94a3b8]">Ferrum Sanctum Risk</span>
+              <div class="flex items-baseline justify-between gap-2 font-mono">
+                <span id="outFerrumPct" class="text-sm font-bold text-cyan-300">+75% Shock Vuln</span>
+                <span id="outFerrumStatus" class="text-[11px] px-1.5 py-0.2 rounded bg-cyan-500/15 text-cyan-300 border border-cyan-500/30">OPTIMAL</span>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Category Filter Pills -->
+        <div id="filterBar" class="flex items-center gap-2 overflow-x-auto pb-1">
+          <!-- Populated dynamically by JS -->
+        </div>
+      </div>
+    </section>
+
+    <!-- Active Filter & Search Status Bar -->
+    <div id="resultsBar" class="flex items-center justify-between text-xs text-[#94a3b8] px-1">
+      <span id="resultsCountLabel" class="font-mono">Showing all build cards</span>
+      <button id="clearFiltersBtn" type="button" class="hidden font-mono text-cyan-300 hover:text-cyan-200 underline cursor-pointer">
+        Clear search & filters
+      </button>
+    </div>
+
+    <!-- Responsive 1-to-4 Column Card Grid -->
+    <section id="cardsGrid" class="grid grid-cols-1 md:grid-cols-2 xl:grid-cols-3 2xl:grid-cols-4 gap-4 sm:gap-5">
+      <!-- Cards injected dynamically -->
+    </section>
+
+    <!-- Empty Search Fallback -->
+    <div id="emptyState" class="hidden rounded-2xl bg-[#131926] border border-[#263044] p-10 text-center space-y-3">
+      <p class="font-mono text-sm text-[#f1f5f9]">No build nodes match your current filter or search query.</p>
+      <p class="text-xs text-[#94a3b8]">Press <kbd class="px-1.5 py-0.5 rounded bg-[#0b0f17] border border-[#263044] font-mono text-cyan-300">Esc</kbd> to clear your search or switch categories.</p>
+    </div>
+
+  </main>
+
+  <!-- Card Detail Modal (Closes on Esc or backdrop click) -->
+  <div id="detailModal" class="hidden fixed inset-0 z-50 flex items-center justify-center p-4 bg-[#0b0f17]/80 backdrop-blur-sm">
+    <div class="w-full max-w-2xl rounded-2xl bg-[#131926] border border-[#263044] overflow-hidden shadow-2xl relative">
+      <div id="modalAccent" class="h-1.5 w-full bg-gradient-to-r from-indigo-500 to-cyan-400"></div>
+      <div class="p-5 sm:p-6 space-y-4 max-h-[85vh] overflow-y-auto">
+        <div class="flex items-start justify-between gap-4">
+          <div class="space-y-1.5">
+            <div id="modalBadges" class="flex flex-wrap items-center gap-1.5"></div>
+            <h3 id="modalTitle" class="text-lg sm:text-xl font-bold text-[#f1f5f9]"></h3>
+          </div>
+          <button id="closeModalBtn" type="button" class="p-2 rounded-xl bg-[#0b0f17] hover:bg-[#1b2333] border border-[#263044] text-[#94a3b8] hover:text-[#f1f5f9] cursor-pointer" title="Close (Esc)">
+            <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <line x1="18" y1="6" x2="6" y2="18"></line>
+              <line x1="6" y1="6" x2="18" y2="18"></line>
+            </svg>
+          </button>
+        </div>
+        <p id="modalSummary" class="text-sm text-[#f1f5f9] leading-relaxed"></p>
+        <div id="modalDetails" class="p-4 rounded-xl bg-[#0b0f17] border border-[#263044] space-y-2 text-xs text-[#94a3b8] leading-relaxed"></div>
+        <div class="flex items-center justify-between pt-2 border-t border-[#263044]">
+          <span class="font-mono text-[11px] text-[#94a3b8]">Press Esc to close</span>
+          <button id="modalToggleCheckBtn" type="button" class="px-4 py-2 rounded-xl bg-indigo-500/20 hover:bg-indigo-500/30 border border-indigo-500/40 font-mono text-xs font-semibold text-indigo-200 cursor-pointer">
+            Toggle Milestone Complete
+          </button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Bottom-Right Toast Container -->
+  <div id="toastContainer" class="fixed bottom-4 right-4 z-50 flex flex-col gap-2 pointer-events-none max-w-sm w-full px-4 sm:px-0"></div>
+
+  <script>
+    // =========================================================================
+    // BUILD CODEX DATASET (PATCH 1.7 / PROCESSIONAL OF THE DAMNED DLC4)
+    // =========================================================================
+    const CATEGORIES = [
+      { id: 'all', label: 'All' },
+      { id: 'engines', label: 'Stat Engines' },
+      { id: 'tier1', label: 'Lv 1–15: Bladedancer' },
+      { id: 'tier2', label: 'Lv 16–35: Executioner' },
+      { id: 'tier3', label: 'Lv 36–55: Exemplar' },
+      { id: 'augments', label: 'Augments (10-Slot)' },
+      { id: 'gear', label: 'Gear & Rotation' },
+      { id: 'mods', label: 'Mods & Patch 1.7' },
+    ];
+
+    const BUILD_CARDS = [
+      // -----------------------------------------------------------------------
+      // 1. STAT ENGINES & CHARACTER CREATION (4 CARDS)
+      // -----------------------------------------------------------------------
+      {
+        id: 'eng-creation',
+        category: 'engines',
+        accent: 'indigo',
+        levelTag: 'LV 01',
+        sourceTag: 'CREATION',
+        typeTag: 'BLUEPRINT',
+        title: 'Character Creation Blueprint',
+        summary: 'Pleasure World Sanctioned Psyker (Sanctic) into Bladedancer. Funnel all starting points into Weapon Skill, Fellowship, and Willpower.',
+        bullets: [
+          'Homeworld: Pleasure World (Homeworlds of the Expanse) for Opulence (+PF/10 FEL).',
+          'Origin: Sanctioned Psyker — start with Sanctic (Word of the Emperor) at Level 1.',
+          'Starting Stats: Weapon Skill 45 (+15), Fellowship 45 (+15), Willpower 35 (+5). Leave INT, BS, PER, AGI, TGH, STR at 30.',
+          'Skills: Max Persuasion and Medicae every level; put 2–3 ranks into Commerce to hit 40 Commerce before Level 25.'
+        ],
+        deepDive: 'Starting as Sanctioned Psyker rather than Origins of the Expanse Unsanctioned Psyker unlocks Psy Rating 2 at Level 20 (5 levels earlier) so Sword of Faith comes online at the start of Act 2, avoids 5% point-blank Perils knockdowns in melee, and preserves full Face dialogue reactivity across all Acts and DLC4.'
+      },
+      {
+        id: 'eng-fellowship',
+        category: 'engines',
+        accent: 'cyan',
+        levelTag: 'ENGINE I',
+        sourceTag: 'PLEASURE WORLD',
+        typeTag: 'FACE & RESOLVE',
+        title: 'Fellowship → Resolve → Sanctic & Face',
+        summary: 'One stat rules every dialogue check, Logic/Lore roll, Momentum spike, and Sanctic psychic damage formula.',
+        bullets: [
+          'Opulence adds floor(Profit Factor / 10) directly to Fellowship without spending gear slots.',
+          'Ethos Over Logos (Lv 17) & Master of Whispers (Lv 34) substitute Fellowship for Intelligence on Logic and all Lore tests.',
+          'Resolve scales directly off Fellowship—and Sanctic powers (Word of the Emperor, Purge Soul, Sword of Faith) scale off Resolve rather than Willpower.'
+        ],
+        deepDive: 'Casting Word of the Emperor on Turn 1 spikes your Resolve immediately, amplifying your own Purge Soul and Sword of Faith damage while flooding the party Momentum bar to unlock Round 1 Heroic Acts.'
+      },
+      {
+        id: 'eng-weaponskill',
+        category: 'engines',
+        accent: 'emerald',
+        levelTag: 'ENGINE II',
+        sourceTag: 'BLADEDANCER / EXEC',
+        typeTag: 'WOUNDS & CRITS',
+        title: 'Weapon Skill → Medicae → Wounds & Crits',
+        summary: 'Eliminates Toughness and Intelligence investment by routing Medicae, maximum Wounds, and Critical Damage through Weapon Skill.',
+        bullets: [
+          'Death Warden (Lv 3, Bladedancer) bases Medicae on Weapon Skill instead of Intelligence and adds Crit Damage based on Medicae.',
+          'Anatomy Expert (Lv 19, Executioner) converts your WS-inflated Medicae into massive bonus Wounds.',
+          'High Weapon Skill simultaneously secures melee accuracy, Parry defense, Medicae scaling, and Force-sword crit lethality.'
+        ],
+        deepDive: 'Because Death Warden links Medicae directly to Weapon Skill, every +5 Weapon Skill advancement and weapon-skill buff increases your HP pool and critical strike multiplier simultaneously.'
+      },
+      {
+        id: 'eng-iconoclast',
+        category: 'engines',
+        accent: 'amber',
+        levelTag: 'ENGINE III',
+        sourceTag: 'ICONOCLAST',
+        typeTag: 'CONVICTION',
+        title: 'Iconoclast Conviction Synergy',
+        summary: 'Sanctic powers have zero Conviction locks. Iconoclast trades Dogmatic flat Resolve gear for 0-Momentum Heroic Acts and extra turns.',
+        bullets: [
+          'Rank 1 — Transcend the Potential: Trigger an ally Officer’s Finest Hour for 0 Momentum on Round 1.',
+          'Rapidly stacks Psalms of Heroes (+1 Psy Rating per allied Heroic Act) in early rounds.',
+          'Rank 3 — Lead from the Front (+5 Momentum on kill; Heroic Acts buff allies) & Rank 5 — Seize the Moment (full extra turn with full AP/MP on kill/crit).'
+        ],
+        deepDive: 'Iconoclast colony decisions also tend to generate higher Profit Factor across Acts 2–4, feeding both Pleasure World Opulence and Rogue Trader Dynastic Coffers.'
+      },
+
+      // -----------------------------------------------------------------------
+      // 2. TIER 1: BLADEDANCER LEVEL 1–15 (14 MILESTONE CARDS)
+      // -----------------------------------------------------------------------
+      {
+        id: 't1-lv02',
+        category: 'tier1',
+        accent: 'indigo',
+        levelTag: 'LV 02',
+        sourceTag: 'BLADEDANCER',
+        typeTag: 'ABILITY',
+        title: 'Blood Oath',
+        summary: 'Marks a priority target for a free single-target melee strike and refunds Death From Above charges upon kill.',
+        bullets: [
+          'Core Act 1 mobility and single-target opener.',
+          'Pairs with Death From Above to chain-leap across weak enemies in the Prologue and Rykad system.'
+        ],
+        deepDive: 'Use Blood Oath on wounded targets you are confident you can finish off to keep Death From Above chaining without spending extra AP.'
+      },
+      {
+        id: 't1-lv03',
+        category: 'tier1',
+        accent: 'emerald',
+        levelTag: 'LV 03',
+        sourceTag: 'BLADEDANCER',
+        typeTag: 'CORE TALENT',
+        title: 'Death Warden',
+        summary: 'Build-defining cornerstone: replaces Intelligence with Weapon Skill for Medicae and adds Crit Damage scaled by Medicae.',
+        bullets: [
+          'Unlocks full Medicae progression without putting a single point into Intelligence.',
+          'Sets up Executioner’s Anatomy Expert Wound scaling at Level 19.'
+        ],
+        deepDive: 'Take this immediately at Level 3 so all early Medicae skill ranks benefit from your 45+ starting Weapon Skill.'
+      },
+      {
+        id: 't1-lv04',
+        category: 'tier1',
+        accent: 'amber',
+        levelTag: 'LV 04',
+        sourceTag: 'VANILLA / PSY EXP',
+        typeTag: 'PSYCHIC AWAKENING',
+        title: 'Psychic Awakening: Pyromancy (or Electromancy)',
+        summary: 'Unlocks Ignite for ranged Burning DoTs that Executioner detonates—or choose Electromancy for Chain Lightning AoE.',
+        bullets: [
+          'Pyromancy (Recommended): Grants Ignite to apply Burning at range and sets up Orchestrate Flames at Lv 18.',
+          'Electromancy Alt (Psykers of the Expanse): Grants Chain Lightning for multi-target shock clear and Static Field defense.'
+        ],
+        deepDive: 'Pyromancy has the highest synergy with Executioner’s Maddening Flames and All-Encompassing Agony because Burning + Bleeding triggers multi-DoT multipliers.'
+      },
+      {
+        id: 't1-lv05',
+        category: 'tier1',
+        accent: 'indigo',
+        levelTag: 'LV 05',
+        sourceTag: 'CHARACTERISTIC',
+        typeTag: 'STAT +5',
+        title: 'Weapon Skill +5',
+        summary: 'Pushes base Weapon Skill to 50, boosting melee hit chance, Parry, Medicae, and Death Warden Crit Damage.',
+        bullets: [
+          'Always prioritize Weapon Skill and Fellowship advancements throughout Tier 1.'
+        ],
+        deepDive: 'Reaching 50 Weapon Skill unlocks key melee common talent prerequisites ahead of schedule.'
+      },
+      {
+        id: 't1-lv06',
+        category: 'tier1',
+        accent: 'cyan',
+        levelTag: 'LV 06',
+        sourceTag: 'BLADEDANCER + PSY EXP',
+        typeTag: 'DUAL TALENTS',
+        title: 'Facing the End + Sword or Gun and Sorcery',
+        summary: 'Boosts melee damage when spending Wounds and removes dual-wield penalties for pairing a 1H Force Sword with a Psyker Staff.',
+        bullets: [
+          'Facing the End (Bladedancer): Amplifies melee output whenever you spend Wounds for abilities.',
+          'Sword or Gun and Sorcery (Psykers of the Expanse): Enables 1H Force Sword (main hand) + Sanctified Staff (off-hand).'
+        ],
+        deepDive: 'Equipping a Sanctified Staff in your off-hand grants Emperor’s Wrath—an AoE Resolve-scaling blast—while keeping your Force Sword active in your main hand.'
+      },
+      {
+        id: 't1-lv07',
+        category: 'tier1',
+        accent: 'indigo',
+        levelTag: 'LV 07',
+        sourceTag: 'BLADEDANCER',
+        typeTag: 'ABILITY',
+        title: 'Veil of Blades',
+        summary: 'Defensive stance that boosts Parry and deflects melee retaliation when diving into crowded enemy lines.',
+        bullets: [
+          'Essential survival tool in Act 1 before Executioner’s Anatomy Expert Wound pool comes online.'
+        ],
+        deepDive: 'Activate Veil of Blades at the end of your turn whenever you finish a Blade Dance combo adjacent to multiple melee bruisers.'
+      },
+      {
+        id: 't1-lv08',
+        category: 'tier1',
+        accent: 'cyan',
+        levelTag: 'LV 08',
+        sourceTag: 'BLADEDANCER + PSY EXP',
+        typeTag: 'CORE COMBO',
+        title: 'Blood Rush + Battle Sorcerer',
+        summary: 'Casting any damaging psychic power triggers an immediate free Force Sword attack once per turn.',
+        bullets: [
+          'Blood Rush (Bladedancer): Extra movement and damage momentum when inflicting/spending blood.',
+          'Battle Sorcerer (Psykers of the Expanse): Cast Ignite, Purge Soul, or Emperor’s Wrath → get a free Force Sword slash.'
+        ],
+        deepDive: 'Battle Sorcerer turns your ranged psychic nukes into hybrid spell-and-blade openers, saving AP for Blade Dance and Where It Hurts.'
+      },
+      {
+        id: 't1-lv09',
+        category: 'tier1',
+        accent: 'indigo',
+        levelTag: 'LV 09',
+        sourceTag: 'BLADEDANCER',
+        typeTag: 'HEROIC UPGRADE',
+        title: 'Death From Below — Upgrade I',
+        summary: 'Reduces AP cost and strengthens multi-target chain slashes on your Tier 1 Heroic Act.',
+        bullets: [
+          'Carries Act 1 boss and swarm encounters until Carnival of Misery unlocks at Level 16.'
+        ],
+        deepDive: 'Pair with Word of the Emperor on Turn 1 to reach Heroic Act Momentum thresholds early.'
+      },
+      {
+        id: 't1-lv10',
+        category: 'tier1',
+        accent: 'amber',
+        levelTag: 'LV 10',
+        sourceTag: 'STAT + SANCTIONED',
+        typeTag: 'POWER SPIKE',
+        title: 'Fellowship +5 + Psy Rating 1',
+        summary: 'Unlocks Tier 1 Psyker scaling 5 levels ahead of Unsanctioned Psyker while raising Fellowship to 50.',
+        bullets: [
+          'Psy Rating 1 (Mandatory): Unlocks Psyker Minoris prerequisites for Immaterial Edge and Warp Sense.',
+          'Fellowship +5: Boosts Persuasion, Resolve, and Sanctic power scaling.'
+        ],
+        deepDive: 'Sanctioned Psyker hits Psy Rating 1 at Level 10 (vs Level 15 for Unsanctioned), giving you a clear mid-Act 1 power jump.'
+      },
+      {
+        id: 't1-lv11',
+        category: 'tier1',
+        accent: 'amber',
+        levelTag: 'LV 11',
+        sourceTag: 'SANCTIC',
+        typeTag: 'PSYCHIC POWER',
+        title: 'Purge Soul',
+        summary: 'High-damage single-target Sanctic nuke that scales directly off your inflated Resolve and triggers Battle Sorcerer.',
+        bullets: [
+          'Scales with Resolve (driven by Fellowship + Opulence + Word of the Emperor), not Willpower.',
+          'Triggers a free Force Sword attack via Battle Sorcerer when used in melee range.'
+        ],
+        deepDive: 'Purge Soul gives you reliable armor-piercing single-target burst against Act 1 bosses and chaos spawn.'
+      },
+      {
+        id: 't1-lv12',
+        category: 'tier1',
+        accent: 'cyan',
+        levelTag: 'LV 12',
+        sourceTag: 'BLADEDANCER + VON VALANCIUS',
+        typeTag: 'DUAL TALENTS',
+        title: 'Blade Flurry + Immaterial Edge',
+        summary: 'Adds +(3 × Psy Rating)% Critical Damage with Force Weapons on top of Death Warden’s Medicae crit scaling.',
+        bullets: [
+          'Blade Flurry (Bladedancer): Scales multi-hit Blade Dance efficiency.',
+          'Immaterial Edge (Talents of House von Valancius): Requires Psyker Minoris; grants +(3 × PR)% Force Weapon Crit Damage.'
+        ],
+        deepDive: 'Every hit of Blade Dance rolls individual crit checks with your Force Sword, multiplying Immaterial Edge + Death Warden across 4–6 swings per cast.'
+      },
+      {
+        id: 't1-lv13',
+        category: 'tier1',
+        accent: 'indigo',
+        levelTag: 'LV 13',
+        sourceTag: 'BLADEDANCER',
+        typeTag: 'TALENT',
+        title: 'It Will Not Die',
+        summary: 'Flat bonus Wounds to bridge frontline durability during the Act 1 finale.',
+        bullets: [
+          'Gives you extra Wound buffer for Blood Oath and Facing the End before Anatomy Expert arrives at Level 19.'
+        ],
+        deepDive: 'A reliable defensive bridge for the Aurora fight at the end of Chapter 1.'
+      },
+      {
+        id: 't1-lv14',
+        category: 'tier1',
+        accent: 'cyan',
+        levelTag: 'LV 14',
+        sourceTag: 'STAT + VON VALANCIUS',
+        typeTag: 'STAT + TALENT',
+        title: 'Weapon Skill +5 + Warp Sense',
+        summary: 'Substitutes Willpower for Perception on Awareness checks and adds your Willpower bonus directly to Initiative.',
+        bullets: [
+          'Weapon Skill +5: Pushes base WS to 55.',
+          'Warp Sense (Talents of House von Valancius): Lets you spot traps/hidden loot with dumped Perception and act earlier in Round 1.'
+        ],
+        deepDive: 'Warp Sense solves two classic melee-psyker weaknesses in one slot: trap detection and Turn 1 turn order.'
+      },
+      {
+        id: 't1-lv15',
+        category: 'tier1',
+        accent: 'indigo',
+        levelTag: 'LV 15',
+        sourceTag: 'BLADEDANCER',
+        typeTag: 'HEROIC UPGRADE',
+        title: 'Death From Below — Upgrade II',
+        summary: 'Final Tier 1 Heroic Act upgrade right before transitioning into Executioner at Level 16.',
+        bullets: [
+          'Maximizes Act 1 cleanup chains while you prepare for Carnival of Misery.'
+        ],
+        deepDive: 'Once you hit Level 16, Carnival of Misery becomes your primary Heroic Act for map-wide DoT detonations.'
+      },
+
+      // -----------------------------------------------------------------------
+      // 3. TIER 2: EXECUTIONER LEVEL 16–35 (20 MILESTONE CARDS)
+      // -----------------------------------------------------------------------
+      {
+        id: 't2-lv16',
+        category: 'tier2',
+        accent: 'emerald',
+        levelTag: 'LV 16',
+        sourceTag: 'TIER 2 UNLOCK',
+        typeTag: 'ARCHETYPE',
+        title: 'Executioner Archetype Unlock',
+        summary: 'Unlocks Where It Hurts (instant DoT detonation) and Carnival of Misery (map-wide DoT Heroic Act).',
+        bullets: [
+          'Where It Hurts: Inflicts heavy DoT damage and immediately triggers existing Bleeding, Burning, and Toxin stacks.',
+          'Carnival of Misery: Heroic Act that afflicts every enemy on the battlefield with Bleeding, Burning, and Toxin.'
+        ],
+        deepDive: 'Remember that Executioner lacks native Persuasion class ranks—spend your Common Skill points (and Expanded Archetypes bonus skill upgrades) on Persuasion and Medicae every level.'
+      },
+      {
+        id: 't2-lv17',
+        category: 'tier2',
+        accent: 'cyan',
+        levelTag: 'LV 17',
+        sourceTag: 'STAT + HOMEWORLDS',
+        typeTag: 'FACE TALENT',
+        title: 'Fellowship +5 + Ethos Over Logos',
+        summary: 'Substitutes Fellowship for Intelligence on all Logic skill checks while pushing base Fellowship to 55.',
+        bullets: [
+          'Ethos Over Logos (Homeworlds of the Expanse): Turns your Opulence-boosted Fellowship into a top-tier Logic score.',
+          'Covers cogitator, cipher, and investigation checks in DLC4 without investing in Intelligence.'
+        ],
+        deepDive: 'Combined with Master of Whispers at Level 34, your Rogue Trader covers Persuasion, Coercion, Commerce, Logic, and all three Lore skills off Fellowship alone.'
+      },
+      {
+        id: 't2-lv18',
+        category: 'tier2',
+        accent: 'amber',
+        levelTag: 'LV 18',
+        sourceTag: 'PYROMANCY',
+        typeTag: 'PSYCHIC POWER',
+        title: 'Orchestrate Flames',
+        summary: 'Infuses your Force Sword attacks with Burning DoTs so every Blade Dance swing primes Where It Hurts detonations.',
+        bullets: [
+          'Applies Burning on every melee hit—stacking alongside Bleeding for Executioner’s multi-DoT damage multipliers.',
+          'Alternative: Shield of the Emperor if you want extra party armor in heavy firefights.'
+        ],
+        deepDive: 'Orchestrate Flames + Deep Laceration ensures a single Blade Dance applies both Bleeding and Burning simultaneously.'
+      },
+      {
+        id: 't2-lv19',
+        category: 'tier2',
+        accent: 'emerald',
+        levelTag: 'LV 19',
+        sourceTag: 'EXECUTIONER + SANCTIC',
+        typeTag: 'CORE ENGINE',
+        title: 'Anatomy Expert + Hymns of Hatred',
+        summary: 'Converts your Weapon-Skill-scaled Medicae into massive bonus Wounds while scaling Crit Chance off Resolve.',
+        bullets: [
+          'Anatomy Expert (Executioner): Your HP pool jumps dramatically the moment you take this talent.',
+          'Hymns of Hatred (Sanctic): Stacks Critical Hit Chance based on your inflated Resolve.'
+        ],
+        deepDive: 'This is the defensive turning point of the build—you gain front-line tank Wounds without spending a single stat point on Toughness.'
+      },
+      {
+        id: 't2-lv20',
+        category: 'tier2',
+        accent: 'amber',
+        levelTag: 'LV 20',
+        sourceTag: 'EXECUTIONER + SANCTIONED',
+        typeTag: 'POWER SPIKE',
+        title: 'Deep Laceration + Psy Rating 2',
+        summary: 'Melee crits stack heavy Bleeding, and Psy Rating 2 unlocks Sword of Faith 5 levels earlier than Unsanctioned.',
+        bullets: [
+          'Deep Laceration (Executioner): Synergizes with Hymns of Hatred crit scaling to flood targets with Bleeding.',
+          'Psy Rating 2 (Mandatory): Unlocks Psyker Majoris talents and Sword of Faith.'
+        ],
+        deepDive: 'With Hymns of Hatred + Blade Dance, Deep Laceration applies multiple Bleeding stacks in a single 1-AP action.'
+      },
+      {
+        id: 't2-lv21',
+        category: 'tier2',
+        accent: 'emerald',
+        levelTag: 'LV 21',
+        sourceTag: 'EXECUTIONER',
+        typeTag: 'TALENT',
+        title: 'Maddening Flames',
+        summary: 'Amplifies Burning DoT damage and instant detonation scaling across all Orchestrate Flames and Ignite hits.',
+        bullets: [
+          'Directly multiplies the damage of Where It Hurts whenever Burning is active on your target.'
+        ],
+        deepDive: 'Pairs with Carnival of Misery to turn Burning ticks into screen-clearing damage.'
+      },
+      {
+        id: 't2-lv22',
+        category: 'tier2',
+        accent: 'amber',
+        levelTag: 'LV 22',
+        sourceTag: 'SANCTIC',
+        typeTag: 'SIGNATURE POWER',
+        title: 'Sword of Faith',
+        summary: 'Signature Act 2 spike: manifests a blazing Resolve-scaling Force Blade with an AoE cleave attack.',
+        bullets: [
+          'Damage scales directly with your Fellowship-driven Resolve and Psy Rating.',
+          'Counts as a Force Weapon, benefiting from Immaterial Edge crit damage and Blade Dance multi-attacks.'
+        ],
+        deepDive: 'Once Sword of Faith is active, both your single-target and AoE melee swings scale off Resolve.'
+      },
+      {
+        id: 't2-lv23',
+        category: 'tier2',
+        accent: 'indigo',
+        levelTag: 'LV 23',
+        sourceTag: 'CHARACTERISTIC',
+        typeTag: 'STAT +5',
+        title: 'Weapon Skill +5',
+        summary: 'Pushes base Weapon Skill to 60, raising hit accuracy, Parry, Medicae, Wounds, and Crit Damage.',
+        bullets: [
+          'Unlocks Weapon Skill 60 prerequisite for late-game dueling and dual-weapon talents.'
+        ],
+        deepDive: 'At 60+ base WS (before gear and buffs), your Medicae and Anatomy Expert Wounds scale effortlessly into Act 3.'
+      },
+      {
+        id: 't2-lv24',
+        category: 'tier2',
+        accent: 'cyan',
+        levelTag: 'LV 24',
+        sourceTag: 'EXECUTIONER + VON VALANCIUS',
+        typeTag: 'ICONOCLAST RANK 3',
+        title: 'Pain Resonance + Lead from the Front',
+        summary: 'Kills grant +5 Momentum once per round, and activating Carnival of Misery buffs nearby allies’ damage and MP.',
+        bullets: [
+          'Pain Resonance (Executioner): Increases damage and survivability against DoT-ridden enemies.',
+          'Lead from the Front (Talents of House von Valancius — Iconoclast Rank 3): Accelerates Momentum snowballing on kills.'
+        ],
+        deepDive: 'Lead from the Front helps you chain from your free Officer Finest Hour straight into your own 175-Momentum Carnival of Misery.'
+      },
+      {
+        id: 't2-lv25',
+        category: 'tier2',
+        accent: 'cyan',
+        levelTag: 'LV 25',
+        sourceTag: 'EXECUTIONER + VON VALANCIUS',
+        typeTag: 'FACE CAPSTONE',
+        title: 'Racking Weakness + Dynastic Coffers',
+        summary: 'Strips enemy Armor per DoT stack while Dynastic Coffers converts Profit Factor into +10 Persuasion and +2 Resolve.',
+        bullets: [
+          'Racking Weakness (Executioner): Shreds heavy armor on bosses via Bleeding + Burning stacks.',
+          'Dynastic Coffers (Talents of House von Valancius — Req: Rogue Trader, Lv 25, FEL 40, Commerce 40): Grants floor(PF/20) rank (max 5) = up to +10 Persuasion, +10 Coercion, +15 Commerce, +5% Dmg/Armour, and +2 Resolve.'
+        ],
+        deepDive: 'Make sure you have 40 Commerce by Level 25 so you can grab Dynastic Coffers immediately—its +2 Resolve directly boosts Sword of Faith and Purge Soul.'
+      },
+      {
+        id: 't2-lv26',
+        category: 'tier2',
+        accent: 'cyan',
+        levelTag: 'LV 26',
+        sourceTag: 'VON VALANCIUS',
+        typeTag: 'FACE TALENT',
+        title: 'Friends in High Places',
+        summary: 'Scales Persuasion, Dodge, Parry, and Armour directly off your Voidship vendor reputation ranks.',
+        bullets: [
+          'Grants +2 × Imperial Navy rank to Persuasion (up to +10 Persuasion).',
+          'Grants +2 × Kasballica Mission rank to Dodge and Parry, plus +2 × Explorator rank to Armour.'
+        ],
+        deepDive: 'Between Opulence, Dynastic Coffers, and Friends in High Places, you gain +20 to +30 bonus Persuasion before counting skill ranks or gear.'
+      },
+      {
+        id: 't2-lv27',
+        category: 'tier2',
+        accent: 'emerald',
+        levelTag: 'LV 27',
+        sourceTag: 'EXECUTIONER',
+        typeTag: 'HEROIC UPGRADE',
+        title: 'Carnival of Misery — Upgrade I',
+        summary: 'Reduces the AP cost of Where It Hurts after activating Carnival of Misery so you can chain-detonate DoTs.',
+        bullets: [
+          'Lets you follow up Carnival of Misery with multiple discounted Where It Hurts detonations in the same turn.'
+        ],
+        deepDive: 'Essential upgrade for boss encounters where elites survive the initial Heroic Act application.'
+      },
+      {
+        id: 't2-lv28',
+        category: 'tier2',
+        accent: 'amber',
+        levelTag: 'LV 28',
+        sourceTag: 'STAT + SANCTIC',
+        typeTag: 'STAT + POWER',
+        title: 'Fellowship +5 + Destined',
+        summary: 'Stacks bonus Armour as Momentum rises (which Word of the Emperor maxes on Turn 1) while raising Fellowship to 60.',
+        bullets: [
+          'Destined (Sanctic): Converts your high Round 1 Momentum into heavy flat Armour.',
+          'Fellowship +5: Further boosts Resolve, Persuasion, and Logic/Lore checks.'
+        ],
+        deepDive: 'Destined gives you heavy-armor mitigation while wearing light armor for full Bladedancer Dodge.'
+      },
+      {
+        id: 't2-lv29',
+        category: 'tier2',
+        accent: 'emerald',
+        levelTag: 'LV 29',
+        sourceTag: 'EXECUTIONER',
+        typeTag: 'TALENT',
+        title: 'All-Encompassing Agony',
+        summary: 'Multiplies your damage whenever an enemy suffers from multiple DoT types simultaneously (Bleeding + Burning).',
+        bullets: [
+          'Triggered automatically by Orchestrate Flames (Burning) + Deep Laceration (Bleeding) or Carnival of Misery.'
+        ],
+        deepDive: 'One of Executioner’s strongest multiplicative damage boosters against high-HP DLC4 bosses.'
+      },
+      {
+        id: 't2-lv30',
+        category: 'tier2',
+        accent: 'amber',
+        levelTag: 'LV 30',
+        sourceTag: 'EXECUTIONER + SANCTIONED',
+        typeTag: 'POWER SPIKE',
+        title: 'Forced Repentance + Psy Rating 3',
+        summary: 'Grants a bonus melee strike against DoT-afflicted targets and unlocks Tier 3 Psyker scaling.',
+        bullets: [
+          'Forced Repentance (Executioner): Extra attack action against targets suffering from Bleeding or Burning.',
+          'Psy Rating 3 (Mandatory): Scales Sword of Faith, Purge Soul, and Immaterial Edge (+9% Force Crit Dmg).'
+        ],
+        deepDive: 'Stacks with Blade Dance and Battle Sorcerer to push your single-turn Force Sword attack count even higher.'
+      },
+      {
+        id: 't2-lv31',
+        category: 'tier2',
+        accent: 'cyan',
+        levelTag: 'LV 31',
+        sourceTag: 'VON VALANCIUS',
+        typeTag: 'MELEE TALENT',
+        title: 'Duelist',
+        summary: 'Grants +10 Weapon Skill and +10% Parry whenever you are adjacent to a single enemy.',
+        bullets: [
+          'Requires Weapon Skill 45 (Talents of House von Valancius).',
+          'Directly boosts your Medicae, Crit Damage, and Parry during boss duels.'
+        ],
+        deepDive: 'After Death From Above clears surrounding adds, Duelist activates automatically against the surviving elite.'
+      },
+      {
+        id: 't2-lv32',
+        category: 'tier2',
+        accent: 'amber',
+        levelTag: 'LV 32',
+        sourceTag: 'EXECUTIONER + SANCTIC',
+        typeTag: 'CORE SCALING',
+        title: 'Exsanguination + Psalms of Heroes',
+        summary: 'Massive bonus damage vs Bleeding targets plus +1 Psy Rating every time an ally activates a Heroic Act.',
+        bullets: [
+          'Exsanguination (Executioner): Amplifies damage against Bleeding targets.',
+          'Psalms of Heroes (Sanctic): Iconoclast’s Transcend the Potential triggers an extra allied Heroic Act on Round 1, stacking Psy Rating immediately.'
+        ],
+        deepDive: 'Psalms of Heroes lets an Iconoclast psyker match or exceed Dogmatic Psy Rating totals over multi-round fights.'
+      },
+      {
+        id: 't2-lv33',
+        category: 'tier2',
+        accent: 'indigo',
+        levelTag: 'LV 33',
+        sourceTag: 'CHARACTERISTIC',
+        typeTag: 'STAT +5',
+        title: 'Weapon Skill +5',
+        summary: 'Caps out Tier 2 Weapon Skill progression at 65 base before Exemplar.',
+        bullets: [
+          'Maximizes hit chance, Parry, Medicae, Anatomy Expert Wounds, and Death Warden Crit Damage.'
+        ],
+        deepDive: 'Combined with Duelist (+10 WS) and gear, you easily cross 100+ Weapon Skill in Act 3.'
+      },
+      {
+        id: 't2-lv34',
+        category: 'tier2',
+        accent: 'cyan',
+        levelTag: 'LV 34',
+        sourceTag: 'HOMEWORLDS',
+        typeTag: 'FACE TALENT',
+        title: 'Master of Whispers',
+        summary: 'Substitutes Fellowship for Intelligence on all Lore (Warp, Imperium, Xenos) skill tests.',
+        bullets: [
+          'Master of Whispers (Homeworlds of the Expanse): Completes your one-person skill encyclopedia.',
+          'Crucial for passing esoteric Warp/Imperium checks in Processional of the Damned.'
+        ],
+        deepDive: 'You now pass Persuasion, Coercion, Commerce, Logic, Awareness (Warp Sense), and all Lore checks without investing in Intelligence or Perception.'
+      },
+      {
+        id: 't2-lv35',
+        category: 'tier2',
+        accent: 'emerald',
+        levelTag: 'LV 35',
+        sourceTag: 'EXECUTIONER',
+        typeTag: 'HEROIC CAPSTONE',
+        title: 'Carnival of Misery — Upgrade II',
+        summary: 'Enemies suffer immediate full DoT damage ticks the instant Carnival of Misery is cast—wiping entire encounters.',
+        bullets: [
+          'Turns Carnival of Misery from a setup debuff into a map-wide instant nuke.'
+        ],
+        deepDive: 'Triggering this on Round 1 via Iconoclast Transcend the Potential + Word of the Emperor clears most rooms before enemies act.'
+      },
+
+      // -----------------------------------------------------------------------
+      // 4. TIER 3: EXEMPLAR LEVEL 36–55 PRIORITIES (3 CARDS)
+      // -----------------------------------------------------------------------
+      {
+        id: 't3-early',
+        category: 'tier3',
+        accent: 'indigo',
+        levelTag: 'LV 36–40',
+        sourceTag: 'EXEMPLAR',
+        typeTag: 'EARLY PRIORITIES',
+        title: 'Exemplar Lv 36–40 Core Picks',
+        summary: 'Frontload Turn 1 AP economy, hit Psy Rating 4, and multiply multi-hit damage on DoT-stripped targets.',
+        bullets: [
+          'Eager for Battle: Grants +2 AP and +2 MP on Turn 1 so you can cast Word of the Emperor, Sword of Faith, Purge Soul, and Blade Dance in one turn.',
+          'Psy Rating 4 (Level 40): Maximum base Sanctioned Psy Rating tier.',
+          'Degraded Defence: Adds flat bonus damage on every single Blade Dance hit against DoT-afflicted enemies.'
+        ],
+        deepDive: 'Eager for Battle + Iconoclast’s free Finest Hour gives you an overwhelming amount of AP in Round 1.'
+      },
+      {
+        id: 't3-capstones',
+        category: 'tier3',
+        accent: 'cyan',
+        levelTag: 'LV 41–55',
+        sourceTag: 'EXEMPLAR + MODS',
+        typeTag: 'CAPSTONES',
+        title: 'Exemplar Lv 41–55 Capstones',
+        summary: 'Combine Iconoclast’s Rank 5 extra-turn capstone with Wound-to-Damage scaling and Fellowship-based Dodge.',
+        bullets: [
+          'Seize the Moment (Iconoclast Rank 5 — Talents of House von Valancius): Once per combat, scoring a kill or crit grants a full extra turn with full AP & MP.',
+          'Peak Condition: Scales melee damage directly off your massive Anatomy Expert Wound total.',
+          'Audacity (Expanded Archetypes): Substitutes Fellowship for Agility when calculating Dodge.'
+        ],
+        deepDive: 'With Audacity + Ghost Helm, your high Fellowship fuels Dodge, which in turn grants +1 Psy Rating every time you dodge an enemy attack.'
+      },
+      {
+        id: 't3-sanctioned-note',
+        category: 'tier3',
+        accent: 'amber',
+        levelTag: 'ORIGIN NOTE',
+        sourceTag: 'SANCTIONED VS UNSANCTIONED',
+        typeTag: 'COMPARISON',
+        title: 'Why Sanctioned Beats Unsanctioned Here',
+        summary: 'Sanctioned Psyker hits key Psy Rating milestones 5 levels earlier and prevents melee Perils knockdowns.',
+        bullets: [
+          '5-Level Advantage: Hits Psy Rating 2 at Lv 20 (vs Lv 25 for Origins of the Expanse Unsanctioned), unlocking Sword of Faith at the start of Act 2.',
+          'Zero Low-Veil Perils: Unsanctioned carries a permanent 5% Perils chance at 0 Veil Degradation—risking point-blank knockdowns mid-Blade Dance.',
+          'Narrative Reactivity: Preserves full official Sanctioned dialogue reactivity across all Acts and DLC4.'
+        ],
+        deepDive: 'Unsanctioned Psyker is only preferable on a Heretic run utilizing Warp Conductor Gloves to farm Perils-triggered Psy Rating.'
+      },
+
+      // -----------------------------------------------------------------------
+      // 5. AUGMENTS OF HOUSE VON VALANCIUS — 10-SLOT BLUEPRINT (4 CARDS)
+      // -----------------------------------------------------------------------
+      {
+        id: 'aug-laryngeal',
+        category: 'augments',
+        accent: 'cyan',
+        levelTag: 'SLOT 01',
+        sourceTag: 'AUGMENTS MOD',
+        typeTag: 'LARYNGEAL (THROAT)',
+        title: 'Priority 1: Laryngeal Insertion (Throat)',
+        summary: 'Unlock first with a Rite of Implantation. Houses vox/command implants boosting Fellowship, Persuasion, and aura range.',
+        bullets: [
+          'How to Unlock: Consume a Rite of Implantation (found in Ch. 1 Rykad Minoris / voidship lower decks and Ch. 2+ vendors).',
+          'Best Implants: Vox/command augments that grant flat Fellowship, Persuasion bonuses, and Momentum generation.',
+          'Avoid any implant whose drawback reduces Weapon Skill or Fellowship.'
+        ],
+        deepDive: 'Laryngeal Insertion is the single best augment slot in the mod for a Face/Sanctic build because Fellowship boosts both Persuasion and Resolve.'
+      },
+      {
+        id: 'aug-psykanic',
+        category: 'augments',
+        accent: 'amber',
+        levelTag: 'SLOT 02',
+        sourceTag: 'AUGMENTS MOD',
+        typeTag: 'PSYKANIC (CROWN)',
+        title: 'Priority 2: Psykanic Insertion (Crown)',
+        summary: 'Unlocked automatically for all Psykers (10th slot exclusive to psykers). Houses Psy Rating and Veil-control implants.',
+        bullets: [
+          'Auto-Unlocked: Available from Level 1 with zero Rite of Implantation cost.',
+          'Best Implants: Astropathic Choir psyker implants or Idira’s Grey Hood that raise Psy Rating, Willpower, or Veil stability.',
+          'Critical Check: Reject any Psykanic implant that carries a -3 or -10% Fellowship penalty.'
+        ],
+        deepDive: 'Because every augment has a built-in drawback, always inspect the penalty line before slotting a Psykanic implant so you do not nerf your Sanctic Resolve.'
+      },
+      {
+        id: 'aug-spinal-visceral',
+        category: 'augments',
+        accent: 'emerald',
+        levelTag: 'SLOTS 03–04',
+        sourceTag: 'AUGMENTS MOD',
+        typeTag: 'SPINAL & VISCERAL',
+        title: 'Priority 3: Spinal (Back) & Visceral (Abdomen)',
+        summary: 'Visceral is open from the start; unlock Spinal with your 2nd Rite of Implantation for Initiative, Parry, or melee mitigation.',
+        bullets: [
+          'Spinal Insertion (Back): Unlock with 2nd Rite of Implantation for reflex, Initiative, Parry, or flat melee damage reduction.',
+          'Visceral Insertion (Abdomen): Unlocked by default—only slot toxin/bleed immunity or regen organs with zero Fellowship loss.',
+          'Osseous Insertion (Shoulder): Optional 3rd Rite unlock if you want extra deflection or knockback immunity.'
+        ],
+        deepDive: 'Spinal reflex implants stack cleanly with Warp Sense and Duelist to keep you safe on the frontline.'
+      },
+      {
+        id: 'aug-ferrum-cap',
+        category: 'augments',
+        accent: 'rose',
+        levelTag: 'SLOTS 05–10',
+        sourceTag: 'FERRUM SANCTUM',
+        typeTag: 'VANILLA & CAP',
+        title: 'Vanilla 5 Slots & Ferrum Sanctum Cap (4–6 Max)',
+        summary: 'Slot Cranial/Optical implants that penalize dump stats (INT/PER), and cap total implants at 4–6 to avoid Shock one-shots.',
+        bullets: [
+          'Vanilla Slots (Optical, Cranial, Sinistral, Dextral, Somatic): Look for optics/neural implants trading Intelligence or Perception for +Weapon Skill or +Crit Chance.',
+          'Ferrum Sanctum Rule: Every equipped implant adds +1 stack (+15% incoming Shock/Energy damage per stack).',
+          'Recommended Cap: Equip 4 to 6 high-impact implants total (or take Occulta Ferrum) so arc rifles and warp lightning do not one-shot you.'
+        ],
+        deepDive: 'At 5 implants, Ferrum Sanctum sits at +75% incoming Shock/Energy damage—manageable with Destined armor and Anatomy Expert Wounds, whereas 10/10 slots (+150%) makes energy weapons lethal.'
+      },
+
+      // -----------------------------------------------------------------------
+      // 6. GEAR LOADOUT, COMBAT ROTATION & MOD LOAD ORDER (4 CARDS)
+      // -----------------------------------------------------------------------
+      {
+        id: 'gear-weapons',
+        category: 'gear',
+        accent: 'amber',
+        levelTag: 'LOADOUT',
+        sourceTag: 'WEAPONS & ARMOR',
+        typeTag: 'EQUIPMENT',
+        title: 'Force Sword, Sanctified Staff & Ghost Helm',
+        summary: 'Dual-wield a 1H Force Sword with a Sanctified Staff, and wear Ghost Helm to gain +1 Psy Rating on Dodge.',
+        bullets: [
+          'Main Hand: Best 1H Force Sword (Ancient Force Sword → Veilrender → Tearer of Reality → Sanctified Force Sword).',
+          'Off-Hand: Sanctified Staff (grants Emperor’s Wrath AoE Resolve blast that triggers Battle Sorcerer free sword hits).',
+          'Head Slot: Ghost Helm (+1 Psy Rating whenever you dodge—replaces Dogmatic-locked Eyes of Joyeuse).',
+          'Patch 1.7 Note: Officer’s Aquila Pendant was reworked in 1.7—it no longer grants +1 AP during Move, Move, Move!, instead unlocking non-movement abilities.'
+        ],
+        deepDive: 'Pair Ghost Helm with light armor and Audacity (Fellowship-based Dodge) to farm +1 Psy Rating stacks whenever enemies swing at you.'
+      },
+      {
+        id: 'gear-rotation',
+        category: 'gear',
+        accent: 'indigo',
+        levelTag: 'ROTATION',
+        sourceTag: 'ROUND 1–2 LOOP',
+        typeTag: 'COMBAT FLOW',
+        title: 'Round 1–2 Battlefield Wipe Rotation',
+        summary: 'Chain Iconoclast’s free Finest Hour into Word of the Emperor, Sword of Faith, Battle Sorcerer, and Carnival of Misery.',
+        bullets: [
+          'Step 1 (Turn 0): Ally Officer (Cassia or Jae) uses Iconoclast Rank 1 Transcend the Potential + Finest Hour (0 Momentum) on you.',
+          'Step 2 (Buff): Cast Word of the Emperor (spikes Resolve & Momentum) + Sword of Faith (Manifests Resolve Force Blade).',
+          'Step 3 (Spell-to-Blade): Cast Emperor’s Wrath or Purge Soul → triggers a free Force Sword strike via Battle Sorcerer.',
+          'Step 4 (Shred & Wipe): Death From Above (0 AP) + Blade Dance (1 AP) + Where It Hurts (1 AP) → pop 175-Momentum Carnival of Misery to clear the room.'
+        ],
+        deepDive: 'Because Transcend the Potential does not consume Momentum, your own Word of the Emperor and Death From Above kills fill the bar to 175+ inside the same round.'
+      },
+      {
+        id: 'gear-companions',
+        category: 'gear',
+        accent: 'cyan',
+        levelTag: 'SQUAD',
+        sourceTag: 'PARTY SYNERGY',
+        typeTag: 'COMPANIONS',
+        title: 'Ideal Companion Party Synergies',
+        summary: 'Pair with an Officer/Grand Strategist for Turn-0 Finest Hour, plus bleed/Heroic Act allies to feed Psalms of Heroes.',
+        bullets: [
+          'Cassia or Jae (Officer → Grand Strategist): Acts first every fight, triggers 0-Momentum Finest Hour via Transcend the Potential, and stacks Resolve.',
+          'Heinrix (Sanctic / Biomancy): Provides Iron Arm (+STR/TGH) and Warp Speed (+AP/MP) while triggering extra allied Heroic Acts.',
+          'Kibellah / Abelard / Stella (DLC4): Frontline melee partners who apply extra Bleeding stacks for Executioner and trigger Psalms of Heroes (+1 PR per allied Heroic Act).'
+        ],
+        deepDive: 'Each allied Heroic Act grants you +1 Psy Rating via Psalms of Heroes, making a 2-Officer or high-Momentum party ideal.'
+      },
+      {
+        id: 'mods-load-order',
+        category: 'mods',
+        accent: 'rose',
+        levelTag: 'PATCH 1.7',
+        sourceTag: 'MOD SETUP',
+        typeTag: 'LOAD ORDER & UI',
+        title: 'Patch 1.7 Mod Load Order & UI Requirements',
+        summary: 'Ensure Foundations loads above House von Valancius mods, use Mouse & Keyboard UI for extra augment slots, and verify 1.7 updates.',
+        bullets: [
+          'Required Dependency: Load Foundations of House von Valancius and MicroPatches ABOVE Talents of House von Valancius and Augments of House von Valancius.',
+          'UI Mode Rule: The 5 new augment slot widgets (Psykanic, Laryngeal, Visceral, Osseous, Spinal) only render in Mouse & Keyboard UI mode (not controller UI).',
+          'Homeworlds + Origins Fix: If Homeworlds of the Expanse ever hides behind Origins of the Expanse in creation, toggle Origins off, launch to menu, exit, and re-enable.',
+          'ModFinder Check: Verify 1.7-updated builds for Expanded Archetypes, Homeworlds of the Expanse, and ToyBox.'
+        ],
+        deepDive: 'Keep ToyBox handy as a safety net for DLC4 (Processional of the Damned) patch transitions in case any modded talent description needs refreshing.'
+      }
+    ];
+
+    // =========================================================================
+    // STATE MANAGEMENT & PERSISTENCE
+    // =========================================================================
+    const STORAGE_KEY = 'rt_sanctic_sovereign_codex_v1';
+
+    const DEFAULT_STATE = {
+      checkedIds: [],
+      activeCategory: 'all',
+      searchQuery: '',
+      calc: {
+        pf: 55,
+        ws: 75,
+        fel: 70,
+        navy: 3,
+        aug: 5,
+      },
+    };
+
+    let state = loadState();
+    let activeModalCardId = null;
+
+    function loadState() {
+      try {
+        const raw = localStorage.getItem(STORAGE_KEY);
+        if (!raw) return structuredClone(DEFAULT_STATE);
+        const parsed = JSON.parse(raw);
+        return {
+          checkedIds: Array.isArray(parsed.checkedIds) ? parsed.checkedIds : [],
+          activeCategory: parsed.activeCategory || 'all',
+          searchQuery: '',
+          calc: {
+            pf: Number(parsed.calc?.pf ?? 55),
+            ws: Number(parsed.calc?.ws ?? 75),
+            fel: Number(parsed.calc?.fel ?? 70),
+            navy: Number(parsed.calc?.navy ?? 3),
+            aug: Number(parsed.calc?.aug ?? 5),
+          },
+        };
+      } catch (e) {
+        return structuredClone(DEFAULT_STATE);
+      }
+    }
+
+    function saveState() {
+      try {
+        localStorage.setItem(
+          STORAGE_KEY,
+          JSON.stringify({
+            checkedIds: state.checkedIds,
+            activeCategory: state.activeCategory,
+            calc: state.calc,
+          })
+        );
+      } catch (e) {
+        // Ignore storage quota errors in sandboxed iframes
+      }
+    }
+
+    // =========================================================================
+    // TOAST NOTIFICATION SYSTEM
+    // =========================================================================
+    function showToast(message, tone = 'indigo') {
+      const container = document.getElementById('toastContainer');
+      const toast = document.createElement('div');
+
+      const toneClasses = {
+        indigo: 'border-indigo-500/40 bg-[#131926]/95 text-[#f1f5f9]',
+        cyan: 'border-cyan-500/40 bg-[#131926]/95 text-cyan-200',
+        emerald: 'border-emerald-500/40 bg-[#131926]/95 text-emerald-200',
+        rose: 'border-rose-500/40 bg-[#131926]/95 text-rose-200',
+      };
+
+      const dotClasses = {
+        indigo: 'bg-indigo-400',
+        cyan: 'bg-cyan-400',
+        emerald: 'bg-emerald-400',
+        rose: 'bg-rose-400',
+      };
+
+      toast.className = `pointer-events-auto flex items-center gap-2.5 px-3.5 py-2.5 rounded-xl border shadow-xl backdrop-blur-md font-mono text-xs transition-all duration-300 translate-y-2 opacity-0 ${toneClasses[tone] || toneClasses.indigo}`;
+      toast.innerHTML = `
+        <span class="w-2 h-2 rounded-full shrink-0 ${dotClasses[tone] || dotClasses.indigo}"></span>
+        <span class="leading-snug">${message}</span>
+      `;
+
+      container.appendChild(toast);
+      requestAnimationFrame(() => {
+        toast.classList.remove('translate-y-2', 'opacity-0');
+      });
+
+      setTimeout(() => {
+        toast.classList.add('translate-y-2', 'opacity-0');
+        setTimeout(() => toast.remove(), 300);
+      }, 2600);
+    }
+
+    // =========================================================================
+    // LIVE SYNERGY CALCULATOR
+    // =========================================================================
+    function updateCalculator() {
+      const { pf, ws, fel, navy, aug } = state.calc;
+
+      // Sync slider & readout labels
+      document.getElementById('calcPF').value = pf;
+      document.getElementById('valPF').textContent = pf;
+
+      document.getElementById('calcWS').value = ws;
+      document.getElementById('valWS').textContent = ws;
+      const wsBonus = Math.floor(ws / 10);
+      document.getElementById('wsBonusTag').textContent = `+${wsBonus}`;
+
+      document.getElementById('calcFEL').value = fel;
+      document.getElementById('valFEL').textContent = fel;
+
+      document.getElementById('calcNavy').value = navy;
+      document.getElementById('valNavy').textContent = `Rank ${navy}`;
+
+      document.getElementById('calcAug').value = aug;
+      document.getElementById('valAug').textContent = `${aug} / 10`;
+
+      // Formulas
+      const opulenceFel = Math.floor(pf / 10);
+      const effFel = fel + opulenceFel;
+      const effFelBonus = Math.floor(effFel / 10);
+
+      const coffersRank = Math.min(5, Math.floor(pf / 20));
+      const coffersPers = coffersRank * 2;
+      const coffersResolve = coffersRank >= 5 ? 2 : coffersRank >= 3 ? 1 : 0;
+
+      const navyPers = navy * 2;
+      const totalModPers = coffersPers + navyPers + Math.floor(opulenceFel / 2);
+
+      const ferrumPct = aug * 15;
+
+      // Populate Output Cards
+      document.getElementById('outOpulence').textContent = `+${opulenceFel} FEL`;
+      document.getElementById('outEffFel').textContent = `Eff. FEL: ${effFel} (+${effFelBonus})`;
+
+      document.getElementById('outCoffersRank').textContent = `Rank ${coffersRank}/5`;
+      document.getElementById('outCoffersBonus').textContent = `+${coffersPers} Pers • +${coffersResolve} Res`;
+
+      document.getElementById('outTotalPers').textContent = `+${totalModPers} Persuasion`;
+      document.getElementById('outNavyBonus').textContent = `Navy: +${navyPers} | Opulence: +${Math.floor(opulenceFel / 2)}`;
+
+      document.getElementById('outDeathWarden').textContent = `Medicae ← WS (${ws})`;
+      document.getElementById('outCritBonus').textContent = `WS Bonus: +${wsBonus}`;
+
+      document.getElementById('outFerrumPct').textContent = `+${ferrumPct}% Shock Vuln`;
+      const ferrumStatus = document.getElementById('outFerrumStatus');
+      const ferrumPctEl = document.getElementById('outFerrumPct');
+
+      if (aug <= 6) {
+        ferrumPctEl.className = 'text-sm font-bold text-cyan-300';
+        ferrumStatus.className = 'text-[10px] px-1.5 py-0.5 rounded bg-cyan-500/15 text-cyan-300 border border-cyan-500/30';
+        ferrumStatus.textContent = aug === 0 ? 'CLEAN' : 'OPTIMAL';
+      } else if (aug <= 8) {
+        ferrumPctEl.className = 'text-sm font-bold text-amber-300';
+        ferrumStatus.className = 'text-[10px] px-1.5 py-0.5 rounded bg-amber-500/15 text-amber-300 border border-amber-500/30';
+        ferrumStatus.textContent = 'CAUTION';
+      } else {
+        ferrumPctEl.className = 'text-sm font-bold text-rose-300';
+        ferrumStatus.className = 'text-[10px] px-1.5 py-0.5 rounded bg-rose-500/15 text-rose-300 border border-rose-500/30';
+        ferrumStatus.textContent = 'HIGH RISK';
+      }
+    }
+
+    // =========================================================================
+    // FILTER BAR & CARD GRID RENDERING
+    // =========================================================================
+    function renderFilterBar() {
+      const bar = document.getElementById('filterBar');
+      bar.innerHTML = CATEGORIES.map((cat) => {
+        const count =
+          cat.id === 'all'
+            ? BUILD_CARDS.length
+            : BUILD_CARDS.filter((c) => c.category === cat.id).length;
+        const isActive = state.activeCategory === cat.id;
+
+        return `
+          <button
+            type="button"
+            data-category="${cat.id}"
+            class="filter-pill shrink-0 px-3 py-1.5 rounded-xl font-mono text-xs font-medium border transition-all cursor-pointer flex items-center gap-2 ${
+              isActive
+                ? 'bg-indigo-500/20 text-cyan-200 border-indigo-500/50 shadow-sm'
+                : 'bg-[#0b0f17] hover:bg-[#1b2333] text-[#94a3b8] hover:text-[#f1f5f9] border-[#263044]'
+            }"
+          >
+            <span>${cat.label}</span>
+            <span class="px-1.5 py-0.2 rounded text-[10px] ${
+              isActive ? 'bg-indigo-500/30 text-cyan-200' : 'bg-[#131926] text-[#94a3b8]'
+            }">${count}</span>
+          </button>
+        `;
+      }).join('');
+
+      bar.querySelectorAll('.filter-pill').forEach((btn) => {
+        btn.addEventListener('click', () => {
+          state.activeCategory = btn.dataset.category;
+          saveState();
+          renderFilterBar();
+          renderCards();
+        });
+      });
+    }
+
+    function getAccentStyles(accent) {
+      const map = {
+        indigo: {
+          gradient: 'from-indigo-500/12 to-transparent',
+          badge: 'bg-indigo-500/15 text-indigo-300 border-indigo-500/30',
+          bar: 'from-indigo-500 to-cyan-400',
+        },
+        cyan: {
+          gradient: 'from-cyan-500/12 to-transparent',
+          badge: 'bg-cyan-500/15 text-cyan-300 border-cyan-500/30',
+          bar: 'from-cyan-400 to-indigo-500',
+        },
+        emerald: {
+          gradient: 'from-emerald-500/12 to-transparent',
+          badge: 'bg-emerald-500/15 text-emerald-300 border-emerald-500/30',
+          bar: 'from-emerald-400 to-cyan-400',
+        },
+        amber: {
+          gradient: 'from-amber-500/12 to-transparent',
+          badge: 'bg-amber-500/15 text-amber-300 border-amber-500/30',
+          bar: 'from-amber-400 to-orange-500',
+        },
+        rose: {
+          gradient: 'from-rose-500/12 to-transparent',
+          badge: 'bg-rose-500/15 text-rose-300 border-rose-500/30',
+          bar: 'from-rose-500 to-amber-400',
+        },
+      };
+      return map[accent] || map.indigo;
+    }
+
+    function updateProgressUI() {
+      const total = BUILD_CARDS.length;
+      const completed = state.checkedIds.length;
+      const pct = total > 0 ? Math.round((completed / total) * 100) : 0;
+
+      document.getElementById('progressText').textContent = `${completed}/${total}`;
+      document.getElementById('bannerProgressPct').textContent = `${pct}%`;
+      document.getElementById('bannerProgressBar').style.width = `${pct}%`;
+      document.getElementById('bannerProgressCount').textContent = `${completed} of ${total} milestones`;
+    }
+
+    function toggleCardComplete(cardId) {
+      const idx = state.checkedIds.indexOf(cardId);
+      const card = BUILD_CARDS.find((c) => c.id === cardId);
+      if (idx === -1) {
+        state.checkedIds.push(cardId);
+        showToast(`Completed: ${card?.title || cardId}`, 'emerald');
+      } else {
+        state.checkedIds.splice(idx, 1);
+        showToast(`Unchecked: ${card?.title || cardId}`, 'indigo');
+      }
+      saveState();
+      updateProgressUI();
+      renderCards();
+    }
+
+    function renderCards() {
+      const grid = document.getElementById('cardsGrid');
+      const emptyState = document.getElementById('emptyState');
+      const query = state.searchQuery.trim().toLowerCase();
+
+      const filtered = BUILD_CARDS.filter((card) => {
+        const matchesCategory =
+          state.activeCategory === 'all' || card.category === state.activeCategory;
+        if (!matchesCategory) return false;
+        if (!query) return true;
+
+        const haystack = [
+          card.title,
+          card.levelTag,
+          card.sourceTag,
+          card.typeTag,
+          card.summary,
+          card.deepDive,
+          ...card.bullets,
+        ]
+          .join(' ')
+          .toLowerCase();
+
+        return haystack.includes(query);
+      });
+
+      // Update status bar
+      const catObj = CATEGORIES.find((c) => c.id === state.activeCategory);
+      const clearBtn = document.getElementById('clearFiltersBtn');
+      if (query || state.activeCategory !== 'all') {
+        clearBtn.classList.remove('hidden');
+        document.getElementById('resultsCountLabel').textContent =
+          `Showing ${filtered.length} of ${BUILD_CARDS.length} nodes (${catObj?.label || 'All'}${query ? ` • "${state.searchQuery}"` : ''})`;
+      } else {
+        clearBtn.classList.add('hidden');
+        document.getElementById('resultsCountLabel').textContent =
+          `Showing all ${BUILD_CARDS.length} build nodes`;
+      }
+
+      if (filtered.length === 0) {
+        grid.innerHTML = '';
+        emptyState.classList.remove('hidden');
+        return;
+      }
+
+      emptyState.classList.add('hidden');
+
+      grid.innerHTML = filtered
+        .map((card) => {
+          const isChecked = state.checkedIds.includes(card.id);
+          const styles = getAccentStyles(card.accent);
+
+          return `
+            <article
+              data-card-id="${card.id}"
+              class="group rounded-2xl bg-[#131926] hover:bg-[#1b2333] border ${
+                isChecked ? 'border-indigo-500/50' : 'border-[#263044]'
+              } transition-all duration-200 flex flex-col justify-between relative overflow-hidden"
+            >
+              <!-- Translucent Top Accent Gradient -->
+              <div class="absolute inset-x-0 top-0 h-20 bg-gradient-to-b ${styles.gradient} pointer-events-none"></div>
+
+              <div class="p-4 sm:p-5 space-y-3.5 relative">
+                <!-- Top Micro-Badges + Checkbox -->
+                <div class="flex items-start justify-between gap-2">
+                  <div class="flex flex-wrap items-center gap-1.5">
+                    <span class="px-2 py-0.5 rounded-md font-mono text-[11px] font-semibold border ${styles.badge}">
+                      ${card.levelTag}
+                    </span>
+                    <span class="px-2 py-0.5 rounded-md font-mono text-[10px] bg-[#0b0f17] text-[#94a3b8] border border-[#263044]">
+                      ${card.sourceTag}
+                    </span>
+                    <span class="px-2 py-0.5 rounded-md font-mono text-[10px] bg-[#0b0f17] text-cyan-300/90 border border-[#263044]">
+                      ${card.typeTag}
+                    </span>
+                  </div>
+
+                  <label
+                    class="inline-flex items-center justify-center w-6 h-6 rounded-lg bg-[#0b0f17] border border-[#263044] hover:border-indigo-400 cursor-pointer shrink-0 transition-colors"
+                    title="Mark milestone complete"
+                  >
+                    <input
+                      type="checkbox"
+                      data-check-id="${card.id}"
+                      ${isChecked ? 'checked' : ''}
+                      class="sr-only peer"
+                    />
+                    <svg class="w-3.5 h-3.5 text-cyan-300 opacity-0 peer-checked:opacity-100 transition-opacity" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3">
+                      <polyline points="20 6 9 17 4 12"></polyline>
+                    </svg>
+                  </label>
+                </div>
+
+                <!-- Title & Summary -->
+                <div class="space-y-1.5">
+                  <h3 class="text-base font-semibold leading-snug ${
+                    isChecked ? 'text-cyan-200' : 'text-[#f1f5f9]'
+                  }">
+                    ${card.title}
+                  </h3>
+                  <p class="text-xs text-[#94a3b8] leading-relaxed">
+                    ${card.summary}
+                  </p>
+                </div>
+
+                <!-- Key Bullet Mechanics -->
+                <ul class="space-y-1.5 pt-1 border-t border-[#263044]/80">
+                  ${card.bullets
+                    .map(
+                      (b) => `
+                    <li class="flex items-start gap-2 text-xs text-[#f1f5f9]/90 leading-relaxed">
+                      <span class="w-1.5 h-1.5 rounded-full bg-indigo-400 mt-1.5 shrink-0"></span>
+                      <span>${b}</span>
+                    </li>
+                  `
+                    )
+                    .join('')}
+                </ul>
+              </div>
+
+              <!-- Card Footer -->
+              <div class="px-4 sm:px-5 py-3 bg-[#0b0f17]/50 border-t border-[#263044] flex items-center justify-between gap-2 relative">
+                <span class="font-mono text-[10px] ${
+                  isChecked ? 'text-emerald-400' : 'text-[#94a3b8]'
+                }">
+                  ${isChecked ? '● ACQUIRED' : '○ PENDING'}
+                </span>
+                <button
+                  type="button"
+                  data-detail-id="${card.id}"
+                  class="font-mono text-[11px] text-cyan-300 hover:text-cyan-200 flex items-center gap-1 cursor-pointer"
+                >
+                  <span>Tactical Note</span>
+                  <svg class="w-3 h-3" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                    <path d="M5 12h14"></path>
+                    <path d="m12 5 7 7-7 7"></path>
+                  </svg>
+                </button>
+              </div>
+            </article>
+          `;
+        })
+        .join('');
+
+      // Bind checkboxes
+      grid.querySelectorAll('input[data-check-id]').forEach((input) => {
+        input.addEventListener('change', (e) => {
+          e.stopPropagation();
+          toggleCardComplete(input.dataset.checkId);
+        });
+      });
+
+      // Bind detail buttons
+      grid.querySelectorAll('button[data-detail-id]').forEach((btn) => {
+        btn.addEventListener('click', () => {
+          openDetailModal(btn.dataset.detailId);
+        });
+      });
+    }
+
+    // =========================================================================
+    // DETAIL MODAL
+    // =========================================================================
+    function openDetailModal(cardId) {
+      const card = BUILD_CARDS.find((c) => c.id === cardId);
+      if (!card) return;
+      activeModalCardId = cardId;
+      const styles = getAccentStyles(card.accent);
+
+      document.getElementById('modalAccent').className = `h-1.5 w-full bg-gradient-to-r ${styles.bar}`;
+      document.getElementById('modalBadges').innerHTML = `
+        <span class="px-2 py-0.5 rounded-md font-mono text-[11px] font-semibold border ${styles.badge}">${card.levelTag}</span>
+        <span class="px-2 py-0.5 rounded-md font-mono text-[11px] bg-[#0b0f17] text-[#94a3b8] border border-[#263044]">${card.sourceTag}</span>
+        <span class="px-2 py-0.5 rounded-md font-mono text-[11px] bg-[#0b0f17] text-cyan-300 border border-[#263044]">${card.typeTag}</span>
+      `;
+      document.getElementById('modalTitle').textContent = card.title;
+      document.getElementById('modalSummary').textContent = card.summary;
+      document.getElementById('modalDetails').innerHTML = `
+        <div class="font-mono text-[11px] uppercase text-cyan-300 mb-1">Synergy & Execution Notes</div>
+        <p class="text-[#f1f5f9] text-xs sm:text-sm leading-relaxed">${card.deepDive}</p>
+        <ul class="space-y-1.5 pt-2 mt-2 border-t border-[#263044]">
+          ${card.bullets.map((b) => `<li>• ${b}</li>`).join('')}
+        </ul>
+      `;
+
+      document.getElementById('detailModal').classList.remove('hidden');
+    }
+
+    function closeDetailModal() {
+      activeModalCardId = null;
+      document.getElementById('detailModal').classList.add('hidden');
+    }
+
+    // =========================================================================
+    // GITHUB PAGES SINGLE-FILE HTML EXPORT
+    // =========================================================================
+    function downloadStandaloneHtml() {
+      try {
+        const docClone = document.documentElement.cloneNode(true);
+        // Clean transient UI states in exported file
+        const toastBox = docClone.querySelector('#toastContainer');
+        if (toastBox) toastBox.innerHTML = '';
+        const modal = docClone.querySelector('#detailModal');
+        if (modal) modal.classList.add('hidden');
+        const resetBanner = docClone.querySelector('#resetBanner');
+        if (resetBanner) resetBanner.classList.add('hidden');
+
+        const htmlContent = '<!DOCTYPE html>\n' + docClone.outerHTML;
+        const blob = new Blob([htmlContent], { type: 'text/html;charset=utf-8' });
+        const url = URL.createObjectURL(blob);
+        const a = document.createElement('a');
+        a.href = url;
+        a.download = 'index.html';
+        document.body.appendChild(a);
+        a.click();
+        document.body.removeChild(a);
+        URL.revokeObjectURL(url);
+        showToast('Exported index.html ready for GitHub Pages!', 'cyan');
+      } catch (e) {
+        showToast('Unable to export HTML in this browser context.', 'rose');
+      }
+    }
+
+    // =========================================================================
+    // EVENT LISTENERS & KEYBOARD SHORTCUTS
+    // =========================================================================
+    window.addEventListener('DOMContentLoaded', () => {
+      updateCalculator();
+      renderFilterBar();
+      updateProgressUI();
+      renderCards();
+
+      // Calculator inputs
+      const sliderMap = [
+        ['calcPF', 'pf'],
+        ['calcWS', 'ws'],
+        ['calcFEL', 'fel'],
+        ['calcNavy', 'navy'],
+        ['calcAug', 'aug'],
+      ];
+
+      sliderMap.forEach(([elId, key]) => {
+        document.getElementById(elId).addEventListener('input', (e) => {
+          state.calc[key] = Number(e.target.value);
+          saveState();
+          updateCalculator();
+        });
+      });
+
+      // Search inputs (Desktop + Mobile synced)
+      const desktopSearch = document.getElementById('searchInput');
+      const mobileSearch = document.getElementById('mobileSearchInput');
+
+      function handleSearch(val) {
+        state.searchQuery = val;
+        desktopSearch.value = val;
+        mobileSearch.value = val;
+        renderCards();
+      }
+
+      desktopSearch.addEventListener('input', (e) => handleSearch(e.target.value));
+      mobileSearch.addEventListener('input', (e) => handleSearch(e.target.value));
+
+      document.getElementById('clearFiltersBtn').addEventListener('click', () => {
+        state.activeCategory = 'all';
+        handleSearch('');
+        saveState();
+        renderFilterBar();
+        renderCards();
+      });
+
+      // Inline Reset Banner (No window.confirm)
+      const resetBanner = document.getElementById('resetBanner');
+      document.getElementById('resetTriggerBtn').addEventListener('click', () => {
+        resetBanner.classList.toggle('hidden');
+      });
+      document.getElementById('cancelResetBtn').addEventListener('click', () => {
+        resetBanner.classList.add('hidden');
+      });
+      document.getElementById('confirmResetBtn').addEventListener('click', () => {
+        state = structuredClone(DEFAULT_STATE);
+        saveState();
+        desktopSearch.value = '';
+        mobileSearch.value = '';
+        resetBanner.classList.add('hidden');
+        updateCalculator();
+        renderFilterBar();
+        updateProgressUI();
+        renderCards();
+        showToast('Campaign progress and calculator reset.', 'rose');
+      });
+
+      // Export HTML button
+      document.getElementById('exportHtmlBtn').addEventListener('click', downloadStandaloneHtml);
+
+      // Modal controls
+      document.getElementById('closeModalBtn').addEventListener('click', closeDetailModal);
+      document.getElementById('detailModal').addEventListener('click', (e) => {
+        if (e.target.id === 'detailModal') closeDetailModal();
+      });
+      document.getElementById('modalToggleCheckBtn').addEventListener('click', () => {
+        if (activeModalCardId) {
+          toggleCardComplete(activeModalCardId);
+        }
+      });
+
+      // Global Keyboard Shortcuts: '/' to focus search, 'Esc' to close overlays or clear search
+      document.addEventListener('keydown', (e) => {
+        const tag = document.activeElement?.tagName;
+        const isTyping = tag === 'INPUT' || tag === 'TEXTAREA';
+
+        if (e.key === '/' && !isTyping) {
+          e.preventDefault();
+          desktopSearch.focus();
+          desktopSearch.select();
+        } else if (e.key === 'Escape') {
+          if (!document.getElementById('detailModal').classList.contains('hidden')) {
+            closeDetailModal();
+          } else if (!resetBanner.classList.contains('hidden')) {
+            resetBanner.classList.add('hidden');
+          } else if (state.searchQuery) {
+            handleSearch('');
+            desktopSearch.blur();
+          }
+        }
+      });
+    });
+  </script>
+</body>
+</html>
