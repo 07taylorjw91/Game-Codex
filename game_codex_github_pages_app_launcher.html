@@ -1,0 +1,1720 @@
+<!DOCTYPE html>
+<html lang="en" class="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0" />
+  <meta name="theme-color" content="#0b0f17" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+  <meta name="apple-mobile-web-app-title" content="Game Codex" />
+  <meta name="description" content="Unified landing hub and embedded app launcher for standalone GitHub Pages game guides, build planners, and checklists." />
+  <title>GAME CODEX // GitHub Pages Hub</title>
+
+  <!-- Inline SVG Data URI Favicon & Apple Touch Icon for single-file PWA convenience -->
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%230b0f17'/%3E%3Crect x='2' y='2' width='60' height='60' rx='14' fill='none' stroke='%236366f1' stroke-width='3'/%3E%3Cpolygon points='32,12 12,23 32,34 52,23' fill='none' stroke='%23818cf8' stroke-width='3.5' stroke-linejoin='round'/%3E%3Cpolyline points='12,33 32,44 52,33' fill='none' stroke='%2322d3ee' stroke-width='3.5' stroke-linecap='round' stroke-linejoin='round'/%3E%3Cpolyline points='12,43 32,54 52,43' fill='none' stroke='%23818cf8' stroke-width='3.5' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E" />
+
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+
+  <!-- Google Fonts: Inter & JetBrains Mono -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600;700&display=swap" rel="stylesheet" />
+
+  <script>
+    tailwind.config = {
+      darkMode: 'class',
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['Inter', 'system-ui', '-apple-system', 'sans-serif'],
+            mono: ['JetBrains Mono', 'monospace'],
+          },
+          colors: {
+            obsidian: '#0b0f17',
+            surface: '#131926',
+            elevated: '#1b2333',
+            borderline: '#263044',
+          }
+        }
+      }
+    };
+  </script>
+
+  <style>
+    ::-webkit-scrollbar {
+      width: 6px;
+      height: 6px;
+    }
+    ::-webkit-scrollbar-track {
+      background: #0b0f17;
+    }
+    ::-webkit-scrollbar-thumb {
+      background: #263044;
+      border-radius: 9999px;
+    }
+    ::-webkit-scrollbar-thumb:hover {
+      background: #384663;
+    }
+
+    body {
+      background-color: #0b0f17;
+      color: #f1f5f9;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    .glass-nav {
+      background: rgba(11, 15, 23, 0.88);
+      backdrop-filter: blur(14px);
+      -webkit-backdrop-filter: blur(14px);
+    }
+
+    @keyframes fadeSlideUp {
+      from {
+        opacity: 0;
+        transform: translateY(6px);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+    .animate-view {
+      animation: fadeSlideUp 0.16s ease-out forwards;
+    }
+
+    /* Subtle grid background texture */
+    .bg-grid-pattern {
+      background-image: radial-gradient(rgba(99, 102, 241, 0.08) 1px, transparent 1px);
+      background-size: 24px 24px;
+    }
+  </style>
+</head>
+<body class="min-h-screen flex flex-col font-sans antialiased bg-grid-pattern selection:bg-indigo-500/30 selection:text-indigo-200">
+
+  <!-- ===================================================================== -->
+  <!-- 1. UNIFIED TOP NAVIGATION BAR (56px / h-14)                           -->
+  <!-- ===================================================================== -->
+  <header class="sticky top-0 z-40 glass-nav border-b border-[#263044] h-14">
+    <div class="max-w-[1920px] mx-auto px-3 sm:px-6 h-full flex items-center justify-between gap-2 sm:gap-4">
+
+      <!-- Left: Brand Button + Quick-Switch Dropdown -->
+      <div class="flex items-center gap-2 sm:gap-3 min-w-0">
+        <button
+          id="brandHomeBtn"
+          onclick="navigateToHub()"
+          class="group flex items-center gap-2.5 text-left focus:outline-none shrink-0 py-1.5 px-2 -ml-2 rounded-lg hover:bg-[#1b2333] transition-colors"
+          title="Return to Game Codex Landing Grid"
+        >
+          <div class="w-8 h-8 rounded-lg bg-gradient-to-br from-indigo-500/25 to-cyan-500/20 border border-indigo-400/35 flex items-center justify-center shadow-inner">
+            <svg class="w-4 h-4 text-indigo-400 group-hover:text-cyan-300 transition-colors" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+              <polygon points="12 2 2 7 12 12 22 7 12 2"></polygon>
+              <polyline points="2 17 12 22 22 17"></polyline>
+              <polyline points="2 12 12 17 22 12"></polyline>
+            </svg>
+          </div>
+          <div class="flex items-center gap-1.5">
+            <span class="font-extrabold tracking-tight text-sm sm:text-base text-slate-100">GAME CODEX</span>
+            <span class="hidden xl:inline-block font-mono text-[10px] px-1.5 py-0.5 rounded bg-[#1b2333] text-slate-400 border border-[#263044]">HUB</span>
+          </div>
+        </button>
+
+        <span class="text-[#263044] select-none hidden sm:inline">/</span>
+
+        <!-- Quick-Switch Dropdown -->
+        <div class="relative" id="quickSwitchContainer">
+          <button
+            id="quickSwitchBtn"
+            onclick="toggleQuickSwitch()"
+            class="flex items-center gap-2 px-2.5 py-1.5 rounded-lg bg-[#131926] hover:bg-[#1b2333] border border-[#263044] text-xs sm:text-sm font-medium text-slate-200 transition-colors max-w-[160px] sm:max-w-[250px]"
+            title="Quick-Switch Hosted Apps"
+          >
+            <span id="quickSwitchDot" class="w-2 h-2 rounded-full bg-indigo-400 shrink-0"></span>
+            <span id="quickSwitchLabel" class="truncate">All Projects</span>
+            <svg class="w-3.5 h-3.5 text-slate-400 shrink-0 ml-auto" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <polyline points="6 9 12 15 18 9"></polyline>
+            </svg>
+          </button>
+
+          <!-- Dropdown Menu -->
+          <div
+            id="quickSwitchMenu"
+            class="hidden absolute left-0 mt-1.5 w-72 sm:w-80 rounded-xl bg-[#131926] border border-[#263044] shadow-2xl shadow-black/80 py-1.5 z-50"
+          >
+            <div class="px-3 py-1.5 flex items-center justify-between text-[10px] font-mono uppercase tracking-wider text-slate-400 border-b border-[#263044]/70">
+              <span>Quick-Switch App</span>
+              <span>Pinned First</span>
+            </div>
+            <div id="quickSwitchList" class="max-h-80 overflow-y-auto divide-y divide-[#263044]/40">
+              <!-- Populated dynamically -->
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Right: Live Search Input, Sync/Backup & + Add Project -->
+      <div class="flex items-center gap-2 sm:gap-2.5">
+        <!-- Desktop Search Input -->
+        <div class="relative hidden md:block w-56 lg:w-72">
+          <svg class="w-3.5 h-3.5 text-slate-400 absolute left-3 top-1/2 -translate-y-1/2 pointer-events-none" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <circle cx="11" cy="11" r="8"></circle>
+            <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
+          </svg>
+          <input
+            id="globalSearchInput"
+            type="text"
+            placeholder="Filter projects, URLs..."
+            class="w-full bg-[#131926] border border-[#263044] focus:border-indigo-500/80 focus:ring-1 focus:ring-indigo-500/40 rounded-lg pl-8 pr-11 py-1.5 text-xs text-slate-100 placeholder-slate-500 outline-none transition-all"
+          />
+          <kbd class="absolute right-2 top-1/2 -translate-y-1/2 font-mono text-[10px] px-1.5 py-0.5 rounded bg-[#1b2333] text-slate-400 border border-[#263044] pointer-events-none">
+            /
+          </kbd>
+        </div>
+
+        <!-- Mobile Search Toggle -->
+        <button
+          onclick="toggleMobileSearch()"
+          class="md:hidden p-2 rounded-lg bg-[#131926] border border-[#263044] text-slate-300 hover:bg-[#1b2333] transition-colors"
+          title="Search Projects"
+        >
+          <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <circle cx="11" cy="11" r="8"></circle>
+            <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
+          </svg>
+        </button>
+
+        <!-- Sync / Backup Button -->
+        <button
+          onclick="openSyncModal()"
+          class="flex items-center gap-1.5 px-2.5 sm:px-3 py-1.5 rounded-lg bg-[#131926] hover:bg-[#1b2333] border border-[#263044] text-slate-200 text-xs font-medium transition-colors shrink-0"
+          title="Sync & Backup Projects"
+        >
+          <svg class="w-3.5 h-3.5 text-cyan-400" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <polyline points="23 4 23 10 17 10"></polyline>
+            <polyline points="1 20 1 14 7 14"></polyline>
+            <path d="M3.51 9a9 9 0 0 1 14.85-3.36L23 10M1 14l4.64 4.36A9 9 0 0 0 20.49 15"></path>
+          </svg>
+          <span class="hidden sm:inline">Sync / Backup</span>
+        </button>
+
+        <!-- + Add Project Primary Button -->
+        <button
+          onclick="openProjectModal()"
+          class="flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-indigo-600 hover:bg-indigo-500 active:bg-indigo-700 text-white text-xs font-semibold shadow-sm shadow-indigo-950/50 transition-colors shrink-0"
+        >
+          <svg class="w-3.5 h-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5">
+            <line x1="12" y1="5" x2="12" y2="19"></line>
+            <line x1="5" y1="12" x2="19" y2="12"></line>
+          </svg>
+          <span>Add Project</span>
+        </button>
+      </div>
+    </div>
+
+    <!-- Mobile Search Drawer -->
+    <div id="mobileSearchBar" class="hidden md:hidden px-3 py-2.5 border-b border-[#263044] bg-[#0b0f17]">
+      <input
+        id="mobileSearchInput"
+        type="text"
+        placeholder="Filter projects, categories, URLs..."
+        class="w-full bg-[#131926] border border-[#263044] focus:border-indigo-500 rounded-lg px-3 py-2 text-xs text-slate-100 placeholder-slate-500 outline-none"
+      />
+    </div>
+  </header>
+
+  <!-- ===================================================================== -->
+  <!-- TOAST NOTIFICATION STACK                                              -->
+  <!-- ===================================================================== -->
+  <div id="toastContainer" class="fixed bottom-4 right-4 z-50 flex flex-col gap-2 pointer-events-none max-w-sm w-full px-4 sm:px-0"></div>
+
+  <!-- ===================================================================== -->
+  <!-- MAIN VIEWPORT (Landing Grid OR Embedded Full-Viewport Iframe)         -->
+  <!-- ===================================================================== -->
+  <main id="appViewport" class="flex-1 flex flex-col">
+    <!-- Rendered dynamically -->
+  </main>
+
+  <!-- ===================================================================== -->
+  <!-- 4. DYNAMIC ADD / EDIT PROJECT MODAL                                   -->
+  <!-- ===================================================================== -->
+  <div
+    id="projectModal"
+    class="hidden fixed inset-0 z-50 bg-black/75 backdrop-blur-sm flex items-center justify-center p-3 sm:p-4 overflow-y-auto"
+    onclick="if(event.target === this) closeProjectModal()"
+  >
+    <div class="bg-[#131926] border border-[#263044] rounded-2xl w-full max-w-xl shadow-2xl overflow-hidden my-auto animate-view">
+      <!-- Modal Header -->
+      <div class="px-5 py-4 border-b border-[#263044] flex items-center justify-between bg-[#1b2333]/60">
+        <div>
+          <h2 id="projectModalTitle" class="text-base font-bold text-slate-100">Add GitHub Pages Project</h2>
+          <p class="text-xs text-slate-400 mt-0.5">Save a hosted guide, checklist, or build planner to your Codex hub.</p>
+        </div>
+        <button
+          type="button"
+          onclick="closeProjectModal()"
+          class="p-1.5 rounded-lg text-slate-400 hover:text-slate-200 hover:bg-[#263044]/60 transition-colors"
+          aria-label="Close modal"
+        >
+          <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <line x1="18" y1="6" x2="6" y2="18"></line>
+            <line x1="6" y1="6" x2="18" y2="18"></line>
+          </svg>
+        </button>
+      </div>
+
+      <!-- Project Form -->
+      <form id="projectForm" onsubmit="handleSaveProject(event)" class="p-5 space-y-4">
+        <input type="hidden" id="projId" value="" />
+
+        <!-- Title & Monogram -->
+        <div class="grid grid-cols-1 sm:grid-cols-4 gap-3.5">
+          <div class="sm:col-span-3">
+            <label for="projTitle" class="block text-xs font-medium text-slate-300 mb-1">
+              Game / Project Title <span class="text-rose-400">*</span>
+            </label>
+            <input
+              type="text"
+              id="projTitle"
+              required
+              placeholder="e.g., Baldur's Gate 3 — DIQ Party Guide"
+              class="w-full bg-[#0b0f17] border border-[#263044] focus:border-indigo-500 rounded-lg px-3 py-2 text-xs text-slate-100 placeholder-slate-500 outline-none"
+            />
+          </div>
+
+          <div>
+            <label for="projMonogram" class="block text-xs font-medium text-slate-300 mb-1">
+              Icon / Badge
+            </label>
+            <input
+              type="text"
+              id="projMonogram"
+              maxlength="4"
+              placeholder="BG3 / ⚔️"
+              class="w-full bg-[#0b0f17] border border-[#263044] focus:border-indigo-500 rounded-lg px-3 py-2 font-mono text-xs text-center uppercase text-slate-100 placeholder-slate-500 outline-none"
+            />
+          </div>
+        </div>
+
+        <!-- Short Description -->
+        <div>
+          <label for="projDesc" class="block text-xs font-medium text-slate-300 mb-1">
+            Short Description / Notes
+          </label>
+          <textarea
+            id="projDesc"
+            rows="2"
+            placeholder="Brief overview of what this app tracks or guides..."
+            class="w-full bg-[#0b0f17] border border-[#263044] focus:border-indigo-500 rounded-lg px-3 py-2 text-xs text-slate-100 placeholder-slate-500 outline-none resize-none"
+          ></textarea>
+        </div>
+
+        <!-- GitHub Pages Live URL -->
+        <div>
+          <label for="projLiveUrl" class="block text-xs font-medium text-slate-300 mb-1">
+            GitHub Pages Live URL <span class="text-slate-500 font-normal">(or relative path like <code class="font-mono text-indigo-300">./bg3/</code>)</span>
+          </label>
+          <input
+            type="text"
+            id="projLiveUrl"
+            placeholder="https://username.github.io/bg3-builds/"
+            class="w-full bg-[#0b0f17] border border-[#263044] focus:border-indigo-500 rounded-lg px-3 py-2 font-mono text-xs text-cyan-300 placeholder-slate-600 outline-none"
+          />
+        </div>
+
+        <!-- GitHub Repo URL & Cover Image URL -->
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-3.5">
+          <div>
+            <label for="projRepoUrl" class="block text-xs font-medium text-slate-300 mb-1">
+              GitHub Repository URL <span class="text-slate-500 font-normal">(optional)</span>
+            </label>
+            <input
+              type="text"
+              id="projRepoUrl"
+              placeholder="https://github.com/username/repo"
+              class="w-full bg-[#0b0f17] border border-[#263044] focus:border-indigo-500 rounded-lg px-3 py-2 font-mono text-xs text-slate-200 placeholder-slate-600 outline-none"
+            />
+          </div>
+
+          <div>
+            <label for="projCoverUrl" class="block text-xs font-medium text-slate-300 mb-1">
+              Cover Image URL <span class="text-slate-500 font-normal">(optional)</span>
+            </label>
+            <input
+              type="text"
+              id="projCoverUrl"
+              placeholder="https://.../banner.jpg"
+              class="w-full bg-[#0b0f17] border border-[#263044] focus:border-indigo-500 rounded-lg px-3 py-2 font-mono text-xs text-slate-200 placeholder-slate-600 outline-none"
+            />
+          </div>
+        </div>
+
+        <!-- Category, Status & Accent Swatches -->
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-3.5">
+          <div class="grid grid-cols-2 gap-2.5">
+            <div>
+              <label for="projCategory" class="block text-xs font-medium text-slate-300 mb-1">Category</label>
+              <select
+                id="projCategory"
+                class="w-full bg-[#0b0f17] border border-[#263044] focus:border-indigo-500 rounded-lg px-2.5 py-2 text-xs text-slate-100 outline-none"
+              >
+                <option value="Build Guide">Build Guide</option>
+                <option value="Checklist">Checklist</option>
+                <option value="Tracker">Tracker</option>
+                <option value="Reference">Reference</option>
+                <option value="Tool">Tool</option>
+              </select>
+            </div>
+
+            <div>
+              <label for="projStatus" class="block text-xs font-medium text-slate-300 mb-1">Status Override</label>
+              <select
+                id="projStatus"
+                class="w-full bg-[#0b0f17] border border-[#263044] focus:border-indigo-500 rounded-lg px-2.5 py-2 text-xs text-slate-100 outline-none"
+              >
+                <option value="auto">Auto (Live / No URL)</option>
+                <option value="Live">Live</option>
+                <option value="WIP">WIP</option>
+              </select>
+            </div>
+          </div>
+
+          <!-- Accent Color Swatches -->
+          <div>
+            <span class="block text-xs font-medium text-slate-300 mb-1.5">Accent Theme</span>
+            <input type="hidden" id="projAccent" value="indigo" />
+            <div id="accentSwatchContainer" class="flex items-center gap-2 pt-0.5">
+              <!-- Rendered dynamically -->
+            </div>
+          </div>
+        </div>
+
+        <!-- Pin to Top Checkbox -->
+        <div class="pt-1">
+          <label class="inline-flex items-center gap-2 cursor-pointer select-none">
+            <input
+              type="checkbox"
+              id="projPinned"
+              class="w-4 h-4 rounded accent-indigo-500 bg-[#0b0f17] border-[#263044]"
+            />
+            <span class="text-xs font-medium text-slate-200">Pin to top of grid & quick-switch menu</span>
+          </label>
+        </div>
+
+        <!-- Inline Delete Confirmation Banner (hidden until Delete clicked) -->
+        <div id="deleteConfirmBox" class="hidden p-3 rounded-xl bg-rose-950/40 border border-rose-500/40 flex items-center justify-between gap-3">
+          <span class="text-xs text-rose-200">Remove this project card from Game Codex?</span>
+          <div class="flex items-center gap-2 shrink-0">
+            <button
+              type="button"
+              onclick="cancelDeleteProject()"
+              class="px-2.5 py-1 rounded-lg bg-[#1b2333] text-xs text-slate-300 hover:text-white"
+            >
+              Keep
+            </button>
+            <button
+              type="button"
+              onclick="confirmDeleteProject()"
+              class="px-3 py-1 rounded-lg bg-rose-600 hover:bg-rose-500 text-xs font-semibold text-white"
+            >
+              Yes, Delete
+            </button>
+          </div>
+        </div>
+
+        <!-- Footer Action Buttons -->
+        <div class="pt-3 border-t border-[#263044] flex items-center justify-between gap-2">
+          <div id="deleteBtnWrapper">
+            <button
+              type="button"
+              onclick="promptDeleteProject()"
+              class="px-3 py-1.5 rounded-lg text-xs font-medium text-rose-400 hover:bg-rose-500/10 border border-transparent hover:border-rose-500/30 transition-colors"
+            >
+              Delete Project
+            </button>
+          </div>
+
+          <div class="flex items-center gap-2 ml-auto">
+            <button
+              type="button"
+              onclick="closeProjectModal()"
+              class="px-3.5 py-1.5 rounded-lg text-xs font-medium text-slate-300 hover:bg-[#1b2333] transition-colors"
+            >
+              Cancel
+            </button>
+            <button
+              type="submit"
+              class="px-4 py-1.5 rounded-lg bg-indigo-600 hover:bg-indigo-500 text-white text-xs font-semibold shadow transition-colors"
+            >
+              Save Project
+            </button>
+          </div>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- ===================================================================== -->
+  <!-- 5. MULTI-DEVICE SYNC & BACKUP MODAL                                   -->
+  <!-- ===================================================================== -->
+  <div
+    id="syncModal"
+    class="hidden fixed inset-0 z-50 bg-black/75 backdrop-blur-sm flex items-center justify-center p-3 sm:p-4 overflow-y-auto"
+    onclick="if(event.target === this) closeSyncModal()"
+  >
+    <div class="bg-[#131926] border border-[#263044] rounded-2xl w-full max-w-xl shadow-2xl overflow-hidden my-auto animate-view">
+      <!-- Header -->
+      <div class="px-5 py-4 border-b border-[#263044] flex items-center justify-between bg-[#1b2333]/60">
+        <div>
+          <h2 class="text-base font-bold text-slate-100">Sync & Backup Hub Projects</h2>
+          <p class="text-xs text-slate-400 mt-0.5">Transfer your saved GitHub Pages links across desktop, laptop, and mobile.</p>
+        </div>
+        <button
+          type="button"
+          onclick="closeSyncModal()"
+          class="p-1.5 rounded-lg text-slate-400 hover:text-slate-200 hover:bg-[#263044]/60 transition-colors"
+        >
+          <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <line x1="18" y1="6" x2="6" y2="18"></line>
+            <line x1="6" y1="6" x2="18" y2="18"></line>
+          </svg>
+        </button>
+      </div>
+
+      <div class="p-5 space-y-4">
+        <!-- Quick Sync Actions Grid -->
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+          <!-- One-Click Sync Link -->
+          <button
+            type="button"
+            onclick="copyOneClickSyncLink()"
+            class="p-3.5 rounded-xl bg-[#0b0f17] hover:bg-[#1b2333] border border-[#263044] hover:border-indigo-500/60 text-left transition-all group"
+          >
+            <div class="flex items-center justify-between mb-1">
+              <span class="text-xs font-bold text-indigo-300 group-hover:text-indigo-200">One-Click Sync Link</span>
+              <svg class="w-4 h-4 text-indigo-400" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"></path>
+                <path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"></path>
+              </svg>
+            </div>
+            <p class="text-[11px] text-slate-400 leading-relaxed">
+              Copies a URL with <code class="font-mono text-slate-300">#sync=...</code> so opening it on your phone imports everything immediately.
+            </p>
+          </button>
+
+          <!-- Download projects.json -->
+          <button
+            type="button"
+            onclick="downloadProjectsJson()"
+            class="p-3.5 rounded-xl bg-[#0b0f17] hover:bg-[#1b2333] border border-[#263044] hover:border-cyan-500/60 text-left transition-all group"
+          >
+            <div class="flex items-center justify-between mb-1">
+              <span class="text-xs font-bold text-cyan-300 group-hover:text-cyan-200">Download projects.json</span>
+              <svg class="w-4 h-4 text-cyan-400" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path>
+                <polyline points="7 10 12 15 17 10"></polyline>
+                <line x1="12" y1="15" x2="12" y2="3"></line>
+              </svg>
+            </div>
+            <p class="text-[11px] text-slate-400 leading-relaxed">
+              Save <code class="font-mono text-slate-300">projects.json</code> alongside <code class="font-mono text-slate-300">index.html</code> in your GitHub repo to auto-seed new devices.
+            </p>
+          </button>
+        </div>
+
+        <!-- Copy / Paste JSON Config -->
+        <div>
+          <div class="flex items-center justify-between mb-1.5">
+            <label for="syncJsonArea" class="text-xs font-medium text-slate-300">JSON Configuration (Export / Paste to Import)</label>
+            <button
+              type="button"
+              onclick="copyRawJsonConfig()"
+              class="font-mono text-[11px] text-indigo-400 hover:text-indigo-300"
+            >
+              Copy JSON
+            </button>
+          </div>
+          <textarea
+            id="syncJsonArea"
+            rows="6"
+            class="w-full bg-[#0b0f17] border border-[#263044] focus:border-indigo-500 rounded-xl p-3 font-mono text-[11px] text-slate-300 outline-none resize-y"
+          ></textarea>
+        </div>
+
+        <!-- Bottom Controls -->
+        <div class="pt-3 border-t border-[#263044] flex flex-wrap items-center justify-between gap-2">
+          <button
+            type="button"
+            onclick="handleResetDefaults()"
+            class="px-3 py-1.5 rounded-lg text-xs font-medium text-rose-400 hover:bg-rose-500/10 border border-transparent hover:border-rose-500/30 transition-colors"
+          >
+            Reset to Defaults
+          </button>
+
+          <div class="flex items-center gap-2 ml-auto">
+            <button
+              type="button"
+              onclick="closeSyncModal()"
+              class="px-3.5 py-1.5 rounded-lg text-xs font-medium text-slate-300 hover:bg-[#1b2333] transition-colors"
+            >
+              Close
+            </button>
+            <button
+              type="button"
+              onclick="importJsonFromTextarea()"
+              class="px-4 py-1.5 rounded-lg bg-cyan-600 hover:bg-cyan-500 text-white text-xs font-semibold shadow transition-colors"
+            >
+              Import JSON
+            </button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ===================================================================== -->
+  <!-- APPLICATION LOGIC & STATE CONTROLLER                                  -->
+  <!-- ===================================================================== -->
+  <script>
+    // =========================================================================
+    // 1. ACCENT COLOR DEFINITIONS
+    // =========================================================================
+    const ACCENTS = {
+      indigo: {
+        label: 'Indigo',
+        swatch: 'bg-indigo-500',
+        dot: 'bg-indigo-400',
+        gradient: 'from-indigo-600/25 via-indigo-500/10 to-transparent',
+        monogramBg: 'bg-indigo-500/20 text-indigo-300 border-indigo-400/35',
+        badge: 'bg-indigo-500/15 text-indigo-300 border-indigo-500/30',
+        borderHover: 'hover:border-indigo-500/60',
+        btnPrimary: 'bg-indigo-600 hover:bg-indigo-500 text-white shadow-indigo-950/40',
+        accentText: 'text-indigo-400'
+      },
+      violet: {
+        label: 'Violet',
+        swatch: 'bg-violet-500',
+        dot: 'bg-violet-400',
+        gradient: 'from-violet-600/25 via-purple-500/10 to-transparent',
+        monogramBg: 'bg-violet-500/20 text-violet-300 border-violet-400/35',
+        badge: 'bg-violet-500/15 text-violet-300 border-violet-500/30',
+        borderHover: 'hover:border-violet-500/60',
+        btnPrimary: 'bg-violet-600 hover:bg-violet-500 text-white shadow-violet-950/40',
+        accentText: 'text-violet-400'
+      },
+      cyan: {
+        label: 'Cyan',
+        swatch: 'bg-cyan-500',
+        dot: 'bg-cyan-400',
+        gradient: 'from-cyan-600/25 via-teal-500/10 to-transparent',
+        monogramBg: 'bg-cyan-500/20 text-cyan-300 border-cyan-400/35',
+        badge: 'bg-cyan-500/15 text-cyan-300 border-cyan-500/30',
+        borderHover: 'hover:border-cyan-500/60',
+        btnPrimary: 'bg-cyan-600 hover:bg-cyan-500 text-white shadow-cyan-950/40',
+        accentText: 'text-cyan-400'
+      },
+      emerald: {
+        label: 'Emerald',
+        swatch: 'bg-emerald-500',
+        dot: 'bg-emerald-400',
+        gradient: 'from-emerald-600/25 via-teal-500/10 to-transparent',
+        monogramBg: 'bg-emerald-500/20 text-emerald-300 border-emerald-400/35',
+        badge: 'bg-emerald-500/15 text-emerald-300 border-emerald-500/30',
+        borderHover: 'hover:border-emerald-500/60',
+        btnPrimary: 'bg-emerald-600 hover:bg-emerald-500 text-white shadow-emerald-950/40',
+        accentText: 'text-emerald-400'
+      },
+      amber: {
+        label: 'Amber',
+        swatch: 'bg-amber-500',
+        dot: 'bg-amber-400',
+        gradient: 'from-amber-600/25 via-orange-500/10 to-transparent',
+        monogramBg: 'bg-amber-500/20 text-amber-300 border-amber-400/35',
+        badge: 'bg-amber-500/15 text-amber-300 border-amber-500/30',
+        borderHover: 'hover:border-amber-500/60',
+        btnPrimary: 'bg-amber-600 hover:bg-amber-500 text-white shadow-amber-950/40',
+        accentText: 'text-amber-400'
+      },
+      rose: {
+        label: 'Rose',
+        swatch: 'bg-rose-500',
+        dot: 'bg-rose-400',
+        gradient: 'from-rose-600/25 via-pink-500/10 to-transparent',
+        monogramBg: 'bg-rose-500/20 text-rose-300 border-rose-400/35',
+        badge: 'bg-rose-500/15 text-rose-300 border-rose-500/30',
+        borderHover: 'hover:border-rose-500/60',
+        btnPrimary: 'bg-rose-600 hover:bg-rose-500 text-white shadow-rose-950/40',
+        accentText: 'text-rose-400'
+      }
+    };
+
+    const CATEGORIES = ['All', 'Build Guide', 'Checklist', 'Tracker', 'Reference', 'Tool'];
+
+    // =========================================================================
+    // 2. STARTER SEED PROJECTS
+    // =========================================================================
+    const DEFAULT_PROJECTS = [
+      {
+        id: 'bg3-diq-guide',
+        title: "Baldur's Gate 3 — DIQ Party & Build Guide",
+        description: 'Modded Honour Mode party progression, level-by-level respecs, gear checklists, and spellbook notes.',
+        liveUrl: '',
+        repoUrl: '',
+        coverUrl: '',
+        category: 'Build Guide',
+        statusOverride: 'auto',
+        accent: 'violet',
+        monogram: 'BG3',
+        pinned: true
+      },
+      {
+        id: 'warframe-matrix',
+        title: 'Warframe — Mastery & Acquisition Matrix',
+        description: 'Completionist tracker for Warframes, Weapons, Companions, Steel Path farms, and Relic priorities.',
+        liveUrl: '',
+        repoUrl: '',
+        coverUrl: '',
+        category: 'Checklist',
+        statusOverride: 'auto',
+        accent: 'cyan',
+        monogram: 'WF',
+        pinned: true
+      }
+    ];
+
+    const STORAGE_KEY = 'game_codex_github_launcher_v1';
+
+    let state = {
+      activeProjectId: null, // null = Landing Grid, string = Embedded Iframe View
+      selectedCategory: 'All',
+      searchQuery: '',
+      dismissedFrameNotice: false,
+      projects: []
+    };
+
+    // =========================================================================
+    // 3. PERSISTENCE, URL HASH SYNC & SILENT projects.json LOADER
+    // =========================================================================
+    function loadFromLocalStorage() {
+      try {
+        const raw = localStorage.getItem(STORAGE_KEY);
+        if (!raw) return null;
+        const parsed = JSON.parse(raw);
+        if (parsed && Array.isArray(parsed.projects)) {
+          return parsed;
+        }
+      } catch (err) {
+        console.warn('Could not read localStorage:', err);
+      }
+      return null;
+    }
+
+    function saveState() {
+      try {
+        localStorage.setItem(STORAGE_KEY, JSON.stringify({
+          projects: state.projects,
+          dismissedFrameNotice: state.dismissedFrameNotice
+        }));
+      } catch (err) {
+        console.error('Failed to save to localStorage:', err);
+      }
+    }
+
+    // Encode/Decode Unicode-safe Base64 for #sync= URL sharing
+    function encodeSyncPayload(projects) {
+      const json = JSON.stringify(projects);
+      const bytes = new TextEncoder().encode(json);
+      let bin = '';
+      bytes.forEach(b => { bin += String.fromCharCode(b); });
+      return btoa(bin);
+    }
+
+    function decodeSyncPayload(base64Str) {
+      const bin = atob(base64Str);
+      const bytes = new Uint8Array(bin.length);
+      for (let i = 0; i < bin.length; i++) {
+        bytes[i] = bin.charCodeAt(i);
+      }
+      const json = new TextDecoder().decode(bytes);
+      return JSON.parse(json);
+    }
+
+    function checkUrlSyncHash() {
+      const hash = window.location.hash || '';
+      if (!hash.startsWith('#sync=')) return false;
+      try {
+        const encoded = decodeURIComponent(hash.slice(6));
+        const imported = decodeSyncPayload(encoded);
+        if (Array.isArray(imported) && imported.length > 0) {
+          state.projects = imported.map(normalizeProject);
+          saveState();
+          // Clean hash without reloading
+          history.replaceState(null, '', window.location.pathname + window.location.search);
+          setTimeout(() => showToast(`Synced ${state.projects.length} project(s) from link!`, 'success'), 250);
+          return true;
+        }
+      } catch (err) {
+        console.warn('Invalid #sync payload:', err);
+        showToast('Sync link could not be decoded.', 'warn');
+      }
+      return false;
+    }
+
+    async function fetchRepoProjectsJson() {
+      try {
+        const res = await fetch('./projects.json', { cache: 'no-store' });
+        if (!res.ok) return;
+        const data = await res.json();
+        const remoteList = Array.isArray(data) ? data : (Array.isArray(data.projects) ? data.projects : null);
+        if (!remoteList || remoteList.length === 0) return;
+
+        // Merge cleanly: add any remote projects whose ID isn't already in localStorage
+        const existingIds = new Set(state.projects.map(p => p.id));
+        let addedCount = 0;
+        remoteList.forEach(rawItem => {
+          const item = normalizeProject(rawItem);
+          if (!existingIds.has(item.id)) {
+            state.projects.push(item);
+            addedCount++;
+          }
+        });
+
+        if (addedCount > 0) {
+          saveState();
+          renderApp();
+          showToast(`Loaded ${addedCount} project(s) from projects.json`, 'info');
+        }
+      } catch (_) {
+        // Silent fail if projects.json is not present
+      }
+    }
+
+    function normalizeProject(p) {
+      return {
+        id: p.id || ('proj-' + Date.now() + '-' + Math.random().toString(36).slice(2, 6)),
+        title: String(p.title || 'Untitled Project').trim(),
+        description: String(p.description || '').trim(),
+        liveUrl: String(p.liveUrl || '').trim(),
+        repoUrl: String(p.repoUrl || '').trim(),
+        coverUrl: String(p.coverUrl || '').trim(),
+        category: CATEGORIES.includes(p.category) && p.category !== 'All' ? p.category : 'Build Guide',
+        statusOverride: ['auto', 'Live', 'WIP'].includes(p.statusOverride) ? p.statusOverride : 'auto',
+        accent: ACCENTS[p.accent] ? p.accent : 'indigo',
+        monogram: String(p.monogram || generateMonogram(p.title || 'GC')).trim().slice(0, 4),
+        pinned: Boolean(p.pinned)
+      };
+    }
+
+    function generateMonogram(title) {
+      const words = title.replace(/[^a-zA-Z0-9\s]/g, '').trim().split(/\s+/).filter(Boolean);
+      if (words.length === 0) return 'GC';
+      if (words.length === 1) return words[0].slice(0, 3).toUpperCase();
+      return (words[0][0] + words[1][0] + (words[2] ? words[2][0] : '')).toUpperCase();
+    }
+
+    // =========================================================================
+    // 4. HELPERS & SORTING
+    // =========================================================================
+    function escapeHtml(str) {
+      if (str === null || str === undefined) return '';
+      return String(str)
+        .replace(/&/g, '&amp;')
+        .replace(/</g, '&lt;')
+        .replace(/>/g, '&gt;')
+        .replace(/"/g, '&quot;')
+        .replace(/'/g, '&#039;');
+    }
+
+    function showToast(message, type = 'info') {
+      const container = document.getElementById('toastContainer');
+      const toast = document.createElement('div');
+      const styles = {
+        info: 'bg-[#1b2333] border-indigo-500/40 text-slate-100',
+        success: 'bg-[#112622] border-emerald-500/50 text-emerald-200',
+        warn: 'bg-[#261f12] border-amber-500/50 text-amber-200'
+      };
+      toast.className = `pointer-events-auto flex items-center justify-between gap-3 px-3.5 py-2.5 rounded-xl border shadow-2xl text-xs font-medium animate-view ${styles[type] || styles.info}`;
+      toast.innerHTML = `
+        <span>${escapeHtml(message)}</span>
+        <button onclick="this.parentElement.remove()" class="text-slate-400 hover:text-white ml-2">✕</button>
+      `;
+      container.appendChild(toast);
+      setTimeout(() => {
+        if (toast.parentElement) toast.remove();
+      }, 3400);
+    }
+
+    function copyTextToClipboard(text, successMsg) {
+      const ta = document.createElement('textarea');
+      ta.value = text;
+      ta.style.position = 'fixed';
+      ta.style.opacity = '0';
+      document.body.appendChild(ta);
+      ta.select();
+      try {
+        document.execCommand('copy');
+        showToast(successMsg, 'success');
+      } catch (err) {
+        showToast('Copy failed — please copy manually.', 'warn');
+      }
+      document.body.removeChild(ta);
+    }
+
+    function getProjectStatus(project) {
+      if (project.statusOverride && project.statusOverride !== 'auto') {
+        return project.statusOverride;
+      }
+      return project.liveUrl ? 'Live' : 'No URL Set';
+    }
+
+    function getStatusBadgeClasses(status) {
+      if (status === 'Live') return 'bg-emerald-500/15 text-emerald-300 border-emerald-500/30';
+      if (status === 'WIP') return 'bg-amber-500/15 text-amber-300 border-amber-500/30';
+      return 'bg-slate-500/15 text-slate-400 border-slate-500/30';
+    }
+
+    // Returns projects ordered with Pinned first while preserving relative order
+    function getOrderedProjects() {
+      const pinned = [];
+      const unpinned = [];
+      state.projects.forEach((p, idx) => {
+        if (p.pinned) pinned.push({ project: p, rawIndex: idx });
+        else unpinned.push({ project: p, rawIndex: idx });
+      });
+      return [...pinned, ...unpinned];
+    }
+
+    // =========================================================================
+    // 5. NAVIGATION & UI TOGGLES
+    // =========================================================================
+    function navigateToHub() {
+      state.activeProjectId = null;
+      closeQuickSwitch();
+      renderApp();
+    }
+
+    function launchProject(projectId) {
+      const project = state.projects.find(p => p.id === projectId);
+      if (!project) return;
+      closeQuickSwitch();
+
+      // If no URL configured yet, open Edit modal focused on the URL input
+      if (!project.liveUrl) {
+        openProjectModal(projectId, true);
+        showToast('Set your GitHub Pages URL first to launch inside Codex.', 'info');
+        return;
+      }
+
+      state.activeProjectId = project.id;
+      renderApp();
+    }
+
+    function toggleQuickSwitch() {
+      const menu = document.getElementById('quickSwitchMenu');
+      menu.classList.toggle('hidden');
+    }
+
+    function closeQuickSwitch() {
+      const menu = document.getElementById('quickSwitchMenu');
+      if (menu) menu.classList.add('hidden');
+    }
+
+    function toggleMobileSearch() {
+      const bar = document.getElementById('mobileSearchBar');
+      bar.classList.toggle('hidden');
+      if (!bar.classList.contains('hidden')) {
+        document.getElementById('mobileSearchInput').focus();
+      }
+    }
+
+    // =========================================================================
+    // 6. TOP BAR & QUICK-SWITCH RENDERER
+    // =========================================================================
+    function renderTopNav() {
+      const activeProj = state.projects.find(p => p.id === state.activeProjectId);
+      const labelEl = document.getElementById('quickSwitchLabel');
+      const dotEl = document.getElementById('quickSwitchDot');
+
+      if (!activeProj) {
+        labelEl.textContent = 'All Projects';
+        dotEl.className = 'w-2 h-2 rounded-full bg-indigo-400 shrink-0';
+      } else {
+        const acc = ACCENTS[activeProj.accent] || ACCENTS.indigo;
+        labelEl.textContent = activeProj.title;
+        dotEl.className = `w-2 h-2 rounded-full ${acc.dot} shrink-0`;
+      }
+
+      const ordered = getOrderedProjects();
+      const listEl = document.getElementById('quickSwitchList');
+
+      let html = `
+        <button
+          onclick="navigateToHub()"
+          class="w-full px-3 py-2.5 text-left flex items-center justify-between hover:bg-[#1b2333] transition-colors ${!activeProj ? 'bg-[#1b2333]/80' : ''}"
+        >
+          <div class="flex items-center gap-2.5">
+            <span class="w-2 h-2 rounded-full bg-indigo-400"></span>
+            <div>
+              <div class="text-xs font-semibold text-slate-100">Landing Hub Grid</div>
+              <div class="text-[10px] text-slate-400">View all hosted game projects</div>
+            </div>
+          </div>
+          <span class="font-mono text-[10px] text-slate-400">${state.projects.length}</span>
+        </button>
+      `;
+
+      ordered.forEach(({ project }) => {
+        const acc = ACCENTS[project.accent] || ACCENTS.indigo;
+        const status = getProjectStatus(project);
+        const isCurrent = state.activeProjectId === project.id;
+        html += `
+          <button
+            onclick="launchProject('${escapeHtml(project.id)}')"
+            class="w-full px-3 py-2.5 text-left flex items-center justify-between gap-2 hover:bg-[#1b2333] transition-colors ${isCurrent ? 'bg-[#1b2333]/80' : ''}"
+          >
+            <div class="flex items-center gap-2.5 min-w-0">
+              <span class="w-2 h-2 rounded-full ${acc.dot} shrink-0"></span>
+              <div class="min-w-0">
+                <div class="text-xs font-semibold text-slate-100 truncate flex items-center gap-1.5">
+                  <span class="truncate">${escapeHtml(project.title)}</span>
+                  ${project.pinned ? '<span class="text-amber-400 text-[10px]" title="Pinned">★</span>' : ''}
+                </div>
+                <div class="text-[10px] text-slate-400 truncate font-mono">
+                  ${project.liveUrl ? escapeHtml(project.liveUrl.replace(/^https?:\/\//, '')) : 'Click to set GitHub URL'}
+                </div>
+              </div>
+            </div>
+            <span class="font-mono text-[9px] px-1.5 py-0.5 rounded border ${getStatusBadgeClasses(status)} shrink-0">
+              ${escapeHtml(status)}
+            </span>
+          </button>
+        `;
+      });
+
+      listEl.innerHTML = html;
+    }
+
+    // =========================================================================
+    // 7. VIEW 1: LANDING PAGE GRID & PROJECT CARDS
+    // =========================================================================
+    function renderLandingGrid() {
+      const q = state.searchQuery.trim().toLowerCase();
+      const cat = state.selectedCategory;
+      const ordered = getOrderedProjects();
+
+      const filtered = ordered.filter(({ project }) => {
+        if (cat !== 'All' && project.category !== cat) return false;
+        if (!q) return true;
+        const hay = `${project.title} ${project.description} ${project.category} ${project.liveUrl} ${project.repoUrl} ${project.monogram}`.toLowerCase();
+        return hay.includes(q);
+      });
+
+      const liveCount = state.projects.filter(p => getProjectStatus(p) === 'Live').length;
+      const pinnedCount = state.projects.filter(p => p.pinned).length;
+
+      const pillsHtml = CATEGORIES.map(c => {
+        const active = cat === c;
+        return `
+          <button
+            onclick="setCategoryFilter('${c}')"
+            class="px-3 py-1.5 rounded-lg text-xs font-medium border transition-all ${
+              active
+                ? 'bg-indigo-600 text-white border-indigo-500 shadow-sm'
+                : 'bg-[#131926] text-slate-300 border-[#263044] hover:bg-[#1b2333]'
+            }"
+          >
+            ${c}
+          </button>
+        `;
+      }).join('');
+
+      const cardsHtml = filtered.map(({ project }, displayIdx) => {
+        const acc = ACCENTS[project.accent] || ACCENTS.indigo;
+        const status = getProjectStatus(project);
+        const hasUrl = Boolean(project.liveUrl);
+        const displayUrl = hasUrl
+          ? project.liveUrl.replace(/^https?:\/\//, '')
+          : 'No GitHub Pages URL set — click Edit or Launch to configure';
+
+        // Determine if Left/Right reorder arrows are available within the same pin group
+        const canMoveLeft = displayIdx > 0 && filtered[displayIdx - 1].project.pinned === project.pinned;
+        const canMoveRight = displayIdx < filtered.length - 1 && filtered[displayIdx + 1].project.pinned === project.pinned;
+
+        return `
+          <article class="group bg-[#131926] border border-[#263044] ${acc.borderHover} rounded-2xl overflow-hidden flex flex-col justify-between transition-all duration-200 hover:-translate-y-0.5 hover:shadow-2xl hover:shadow-black/50">
+            <div>
+              <!-- Accent Banner / Optional Cover Image Header -->
+              <div class="relative h-24 bg-gradient-to-br ${acc.gradient} border-b border-[#263044]/80 p-4 flex items-start justify-between overflow-hidden">
+                ${project.coverUrl ? `
+                  <img
+                    src="${escapeHtml(project.coverUrl)}"
+                    alt=""
+                    onerror="this.style.display='none'"
+                    class="absolute inset-0 w-full h-full object-cover opacity-30 group-hover:scale-105 transition-transform duration-300 pointer-events-none"
+                  />
+                  <div class="absolute inset-0 bg-gradient-to-t from-[#131926] via-[#131926]/40 to-transparent pointer-events-none"></div>
+                ` : ''}
+
+                <!-- Monogram / Icon Badge -->
+                <div class="relative z-10 w-11 h-11 rounded-xl border ${acc.monogramBg} backdrop-blur-md flex items-center justify-center font-mono font-bold text-sm tracking-tight shadow-md">
+                  ${escapeHtml(project.monogram || generateMonogram(project.title))}
+                </div>
+
+                <!-- Top-Right Badges & Pin Star Toggle -->
+                <div class="relative z-10 flex items-center gap-1.5">
+                  <span class="font-mono text-[10px] px-2 py-0.5 rounded-md border bg-[#0b0f17]/80 backdrop-blur-sm ${acc.badge}">
+                    ${escapeHtml(project.category)}
+                  </span>
+                  <span class="font-mono text-[10px] px-2 py-0.5 rounded-md border bg-[#0b0f17]/80 backdrop-blur-sm ${getStatusBadgeClasses(status)}">
+                    ${escapeHtml(status)}
+                  </span>
+                  <button
+                    onclick="togglePinProject('${escapeHtml(project.id)}')"
+                    class="p-1.5 rounded-lg bg-[#0b0f17]/80 hover:bg-[#1b2333] border border-[#263044] transition-colors ${
+                      project.pinned ? 'text-amber-400' : 'text-slate-400 hover:text-amber-300'
+                    }"
+                    title="${project.pinned ? 'Unpin project' : 'Pin project to top'}"
+                  >
+                    <svg class="w-3.5 h-3.5" viewBox="0 0 24 24" fill="${project.pinned ? 'currentColor' : 'none'}" stroke="currentColor" stroke-width="2">
+                      <polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"></polygon>
+                    </svg>
+                  </button>
+                </div>
+              </div>
+
+              <!-- Card Body: Title, Description & URL Preview -->
+              <div class="p-4 sm:p-5 space-y-2.5">
+                <h2 class="text-base sm:text-lg font-bold text-slate-100 group-hover:text-white leading-snug">
+                  ${escapeHtml(project.title)}
+                </h2>
+
+                <p class="text-xs text-slate-400 leading-relaxed line-clamp-3 min-h-[3rem]">
+                  ${escapeHtml(project.description || 'Standalone GitHub Pages guide / companion tool.')}
+                </p>
+
+                <!-- Truncated URL Bar -->
+                <div class="pt-1">
+                  <div class="flex items-center gap-2 px-2.5 py-1.5 rounded-lg bg-[#0b0f17] border border-[#263044]/90 font-mono text-[11px]">
+                    <span class="w-1.5 h-1.5 rounded-full ${hasUrl ? 'bg-emerald-400' : 'bg-slate-600'} shrink-0"></span>
+                    <span class="truncate ${hasUrl ? 'text-slate-300' : 'text-slate-500 italic'}">
+                      ${escapeHtml(displayUrl)}
+                    </span>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <!-- Card Footer: Primary Launch + Secondary Controls -->
+            <div class="px-4 sm:px-5 pb-4 pt-3 border-t border-[#263044]/70 space-y-2.5">
+              <!-- Primary Action: Launch in Codex -->
+              <button
+                onclick="launchProject('${escapeHtml(project.id)}')"
+                class="w-full py-2 px-3.5 rounded-xl text-xs font-semibold shadow-md flex items-center justify-center gap-2 transition-all ${
+                  hasUrl
+                    ? acc.btnPrimary
+                    : 'bg-[#1b2333] hover:bg-[#263044] text-slate-200 border border-[#263044]'
+                }"
+              >
+                <svg class="w-3.5 h-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+                  <polygon points="5 3 19 12 5 21 5 3"></polygon>
+                </svg>
+                <span>${hasUrl ? 'Launch in Codex' : 'Set GitHub URL to Launch'}</span>
+              </button>
+
+              <!-- Secondary Action Row -->
+              <div class="flex items-center justify-between gap-1.5">
+                <div class="flex items-center gap-1.5">
+                  ${hasUrl ? `
+                    <a
+                      href="${escapeHtml(project.liveUrl)}"
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      class="inline-flex items-center gap-1 px-2.5 py-1.5 rounded-lg bg-[#0b0f17] hover:bg-[#1b2333] border border-[#263044] text-[11px] font-medium text-slate-300 hover:text-white transition-colors"
+                      title="Open in New Browser Tab"
+                    >
+                      <span>Open Tab</span>
+                      <svg class="w-3 h-3" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                        <path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"></path>
+                        <polyline points="15 3 21 3 21 9"></polyline>
+                        <line x1="10" y1="14" x2="21" y2="3"></line>
+                      </svg>
+                    </a>
+                  ` : ''}
+
+                  ${project.repoUrl ? `
+                    <a
+                      href="${escapeHtml(project.repoUrl)}"
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      class="inline-flex items-center gap-1 px-2.5 py-1.5 rounded-lg bg-[#0b0f17] hover:bg-[#1b2333] border border-[#263044] text-[11px] font-medium text-slate-300 hover:text-white transition-colors"
+                      title="Open GitHub Repository"
+                    >
+                      <svg class="w-3.5 h-3.5" viewBox="0 0 24 24" fill="currentColor">
+                        <path fill-rule="evenodd" clip-rule="evenodd" d="M12 2C6.477 2 2 6.484 2 12.017c0 4.425 2.865 8.18 6.839 9.504.5.092.682-.217.682-.483 0-.237-.008-.868-.013-1.703-2.782.605-3.369-1.343-3.369-1.343-.454-1.158-1.11-1.466-1.11-1.466-.908-.62.069-.608.069-.608 1.003.07 1.53 1.032 1.53 1.032.892 1.53 2.341 1.088 2.91.832.092-.647.35-1.088.636-1.338-2.22-.253-4.555-1.113-4.555-4.951 0-1.093.39-1.988 1.029-2.688-.103-.253-.446-1.272.098-2.65 0 0 .84-.27 2.75 1.026A9.564 9.564 0 0112 6.844c.85.004 1.705.115 2.504.337 1.909-1.296 2.747-1.027 2.747-1.027.546 1.379.202 2.398.1 2.651.64.7 1.028 1.595 1.028 2.688 0 3.848-2.339 4.695-4.566 4.943.359.309.678.92.678 1.855 0 1.338-.012 2.419-.012 2.747 0 .268.18.58.688.482A10.019 10.019 0 0022 12.017C22 6.484 17.522 2 12 2z" />
+                      </svg>
+                      <span class="hidden sm:inline">Repo</span>
+                    </a>
+                  ` : ''}
+                </div>
+
+                <!-- Edit + Left/Right Reorder Controls -->
+                <div class="flex items-center gap-1 ml-auto">
+                  <button
+                    onclick="moveProject('${escapeHtml(project.id)}', -1)"
+                    ${!canMoveLeft ? 'disabled' : ''}
+                    class="p-1.5 rounded-lg bg-[#0b0f17] border border-[#263044] text-slate-400 hover:text-white hover:bg-[#1b2333] disabled:opacity-30 disabled:pointer-events-none transition-colors"
+                    title="Move Left"
+                  >
+                    <svg class="w-3 h-3" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4">
+                      <polyline points="15 18 9 12 15 6"></polyline>
+                    </svg>
+                  </button>
+
+                  <button
+                    onclick="moveProject('${escapeHtml(project.id)}', 1)"
+                    ${!canMoveRight ? 'disabled' : ''}
+                    class="p-1.5 rounded-lg bg-[#0b0f17] border border-[#263044] text-slate-400 hover:text-white hover:bg-[#1b2333] disabled:opacity-30 disabled:pointer-events-none transition-colors"
+                    title="Move Right"
+                  >
+                    <svg class="w-3 h-3" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4">
+                      <polyline points="9 18 15 12 9 6"></polyline>
+                    </svg>
+                  </button>
+
+                  <button
+                    onclick="openProjectModal('${escapeHtml(project.id)}')"
+                    class="inline-flex items-center gap-1 px-2.5 py-1.5 rounded-lg bg-[#0b0f17] hover:bg-[#1b2333] border border-[#263044] text-[11px] font-medium text-slate-300 hover:text-white transition-colors"
+                    title="Edit Project Settings & URL"
+                  >
+                    <svg class="w-3 h-3" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                      <path d="M11 4H4a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2v-7"></path>
+                      <path d="M18.5 2.5a2.121 2.121 0 0 1 3 3L12 15l-4 1 1-4 9.5-9.5z"></path>
+                    </svg>
+                    <span>Edit</span>
+                  </button>
+                </div>
+              </div>
+            </div>
+          </article>
+        `;
+      }).join('');
+
+      // Dedicated Dashed "+ Add New GitHub Project" Slot Card at the end of the grid
+      const addSlotCardHtml = `
+        <button
+          onclick="openProjectModal()"
+          class="group min-h-[290px] rounded-2xl border-2 border-dashed border-[#263044] hover:border-indigo-500/70 bg-[#131926]/40 hover:bg-[#131926]/90 p-6 flex flex-col items-center justify-center text-center transition-all duration-200 hover:-translate-y-0.5"
+        >
+          <div class="w-12 h-12 rounded-2xl bg-[#1b2333] group-hover:bg-indigo-600/20 border border-[#263044] group-hover:border-indigo-500/50 flex items-center justify-center text-slate-400 group-hover:text-indigo-300 transition-colors mb-3">
+            <svg class="w-6 h-6" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2">
+              <line x1="12" y1="5" x2="12" y2="19"></line>
+              <line x1="5" y1="12" x2="19" y2="12"></line>
+            </svg>
+          </div>
+          <span class="text-sm font-bold text-slate-200 group-hover:text-white">
+            + Add New GitHub Project
+          </span>
+          <span class="text-xs text-slate-400 mt-1 max-w-[220px]">
+            Link a hosted <code class="font-mono text-indigo-300">*.github.io</code> guide, checklist, or tool without touching HTML.
+          </span>
+        </button>
+      `;
+
+      return `
+        <div class="max-w-[1920px] w-full mx-auto px-3 sm:px-6 py-5 sm:py-6 space-y-5 animate-view">
+          <!-- Compact Portal Header Bar -->
+          <div class="bg-[#131926]/90 border border-[#263044] rounded-2xl p-4 sm:p-5 flex flex-col lg:flex-row lg:items-center justify-between gap-4 shadow-lg shadow-black/20">
+            <div>
+              <div class="flex flex-wrap items-center gap-2">
+                <span class="font-mono text-[10px] uppercase tracking-wider px-2 py-0.5 rounded bg-indigo-500/15 text-indigo-300 border border-indigo-500/30">
+                  Unified PWA Portal
+                </span>
+                <span class="font-mono text-[11px] text-slate-400">
+                  ${state.projects.length} Hosted Apps • ${liveCount} Live • ${pinnedCount} Pinned
+                </span>
+              </div>
+              <h1 class="text-xl sm:text-2xl font-extrabold tracking-tight text-slate-100 mt-1.5">
+                Your Game Guides & Build Planners, One App
+              </h1>
+              <p class="text-xs sm:text-sm text-slate-400 mt-0.5">
+                Launch your standalone GitHub Pages apps right inside this shell—no extra bookmarks or home screen clutter.
+              </p>
+            </div>
+
+            <!-- Category Filter Pills -->
+            <div class="flex flex-wrap items-center gap-1.5">
+              ${pillsHtml}
+            </div>
+          </div>
+
+          <!-- Responsive Project Grid -->
+          <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-4 sm:gap-5">
+            ${cardsHtml}
+            ${addSlotCardHtml}
+          </div>
+        </div>
+      `;
+    }
+
+    // =========================================================================
+    // 8. VIEW 2: EMBEDDED FULL-VIEWPORT APP VIEWER
+    // =========================================================================
+    function renderEmbeddedViewer(project) {
+      const acc = ACCENTS[project.accent] || ACCENTS.indigo;
+
+      return `
+        <div class="flex flex-col w-full h-[calc(100vh-56px)] bg-[#0b0f17] animate-view">
+          <!-- Slim Contextual Sub-Bar -->
+          <div class="bg-[#131926] border-b border-[#263044] px-3 sm:px-5 py-2 flex flex-wrap items-center justify-between gap-2 shrink-0">
+            <div class="flex items-center gap-2.5 min-w-0">
+              <button
+                onclick="navigateToHub()"
+                class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-lg bg-[#1b2333] hover:bg-[#263044] border border-[#263044] text-xs font-medium text-slate-200 transition-colors shrink-0"
+              >
+                <svg class="w-3.5 h-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2">
+                  <line x1="19" y1="12" x2="5" y2="12"></line>
+                  <polyline points="12 19 5 12 12 5"></polyline>
+                </svg>
+                <span>Back to Hub</span>
+              </button>
+
+              <span class="w-2 h-2 rounded-full ${acc.dot} shrink-0"></span>
+              <span class="text-xs sm:text-sm font-bold text-slate-100 truncate">${escapeHtml(project.title)}</span>
+              <span class="hidden lg:inline-block font-mono text-[11px] text-slate-400 truncate max-w-xs">
+                (${escapeHtml(project.liveUrl)})
+              </span>
+            </div>
+
+            <!-- Frame Controls -->
+            <div class="flex items-center gap-1.5 shrink-0">
+              <button
+                onclick="reloadActiveFrame()"
+                class="inline-flex items-center gap-1 px-2.5 py-1 rounded-lg bg-[#0b0f17] hover:bg-[#1b2333] border border-[#263044] text-xs text-slate-300 hover:text-white transition-colors"
+                title="Reload Embedded App"
+              >
+                <svg class="w-3.5 h-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                  <polyline points="23 4 23 10 17 10"></polyline>
+                  <path d="M20.49 15a9 9 0 1 1-2.12-9.36L23 10"></path>
+                </svg>
+                <span class="hidden sm:inline">Reload Frame</span>
+              </button>
+
+              <button
+                onclick="openProjectModal('${escapeHtml(project.id)}', true)"
+                class="inline-flex items-center gap-1 px-2.5 py-1 rounded-lg bg-[#0b0f17] hover:bg-[#1b2333] border border-[#263044] text-xs text-slate-300 hover:text-white transition-colors"
+                title="Edit Project URL"
+              >
+                <svg class="w-3.5 h-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                  <path d="M11 4H4a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2v-7"></path>
+                  <path d="M18.5 2.5a2.121 2.121 0 0 1 3 3L12 15l-4 1 1-4 9.5-9.5z"></path>
+                </svg>
+                <span class="hidden sm:inline">Edit URL</span>
+              </button>
+
+              <a
+                href="${escapeHtml(project.liveUrl)}"
+                target="_blank"
+                rel="noopener noreferrer"
+                class="inline-flex items-center gap-1 px-2.5 py-1 rounded-lg ${acc.btnPrimary} text-xs font-semibold transition-colors"
+                title="Open in New Tab"
+              >
+                <span>Open in New Tab</span>
+                <svg class="w-3.5 h-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                  <path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"></path>
+                  <polyline points="15 3 21 3 21 9"></polyline>
+                  <line x1="10" y1="14" x2="21" y2="3"></line>
+                </svg>
+              </a>
+            </div>
+          </div>
+
+          <!-- Dismissible Helpful Frame Notice -->
+          ${!state.dismissedFrameNotice ? `
+            <div class="bg-indigo-950/50 border-b border-indigo-500/30 px-3 sm:px-5 py-1.5 flex items-center justify-between gap-3 text-[11px] text-indigo-200 shrink-0">
+              <div class="flex items-center gap-2">
+                <svg class="w-3.5 h-3.5 text-indigo-400 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                  <circle cx="12" cy="12" r="10"></circle>
+                  <line x1="12" y1="16" x2="12" y2="12"></line>
+                  <line x1="12" y1="8" x2="12.01" y2="8"></line>
+                </svg>
+                <span>
+                  GitHub Pages (<code class="font-mono text-cyan-300">*.github.io</code>) embeds seamlessly here. If an external site blocks <code class="font-mono text-indigo-300">X-Frame-Options</code>, use <strong>Open in New Tab</strong> on the right.
+                </span>
+              </div>
+              <button
+                onclick="dismissFrameNotice()"
+                class="text-indigo-300 hover:text-white font-mono text-xs px-1.5 py-0.5 rounded hover:bg-indigo-500/20 shrink-0"
+                title="Dismiss notice"
+              >
+                Dismiss ✕
+              </button>
+            </div>
+          ` : ''}
+
+          <!-- Full-Height Embedded Iframe -->
+          <div class="flex-1 relative w-full bg-[#0b0f17] overflow-hidden">
+            <iframe
+              id="codexAppFrame"
+              src="${escapeHtml(project.liveUrl)}"
+              class="w-full h-full border-0 block"
+              title="${escapeHtml(project.title)}"
+              allow="clipboard-read; clipboard-write; fullscreen"
+            ></iframe>
+          </div>
+        </div>
+      `;
+    }
+
+    // =========================================================================
+    // 9. MASTER RENDER DISPATCHER
+    // =========================================================================
+    function renderApp() {
+      renderTopNav();
+      const viewport = document.getElementById('appViewport');
+
+      if (state.activeProjectId) {
+        const proj = state.projects.find(p => p.id === state.activeProjectId);
+        if (proj && proj.liveUrl) {
+          viewport.innerHTML = renderEmbeddedViewer(proj);
+          return;
+        }
+        state.activeProjectId = null;
+      }
+
+      viewport.innerHTML = renderLandingGrid();
+    }
+
+    // =========================================================================
+    // 10. GRID FILTER, PIN & REORDER ACTIONS
+    // =========================================================================
+    function setCategoryFilter(cat) {
+      state.selectedCategory = cat;
+      renderApp();
+    }
+
+    function togglePinProject(projectId) {
+      const proj = state.projects.find(p => p.id === projectId);
+      if (!proj) return;
+      proj.pinned = !proj.pinned;
+      saveState();
+      renderApp();
+      showToast(proj.pinned ? `Pinned "${proj.title}" to top.` : `Unpinned "${proj.title}".`, 'info');
+    }
+
+    function moveProject(projectId, direction) {
+      const ordered = getOrderedProjects();
+      const currentOrderedIdx = ordered.findIndex(item => item.project.id === projectId);
+      if (currentOrderedIdx === -1) return;
+
+      const targetOrderedIdx = currentOrderedIdx + direction;
+      if (targetOrderedIdx < 0 || targetOrderedIdx >= ordered.length) return;
+
+      // Only swap within same pin group
+      if (ordered[currentOrderedIdx].project.pinned !== ordered[targetOrderedIdx].project.pinned) return;
+
+      const rawA = ordered[currentOrderedIdx].rawIndex;
+      const rawB = ordered[targetOrderedIdx].rawIndex;
+
+      const temp = state.projects[rawA];
+      state.projects[rawA] = state.projects[rawB];
+      state.projects[rawB] = temp;
+
+      saveState();
+      renderApp();
+    }
+
+    function reloadActiveFrame() {
+      const frame = document.getElementById('codexAppFrame');
+      if (!frame) return;
+      const currentSrc = frame.src;
+      frame.src = 'about:blank';
+      setTimeout(() => {
+        frame.src = currentSrc;
+      }, 40);
+      showToast('Reloading embedded app...', 'info');
+    }
+
+    function dismissFrameNotice() {
+      state.dismissedFrameNotice = true;
+      saveState();
+      renderApp();
+    }
+
+    // =========================================================================
+    // 11. ADD / EDIT PROJECT MODAL LOGIC
+    // =========================================================================
+    function renderAccentSwatches(selectedAccent) {
+      const container = document.getElementById('accentSwatchContainer');
+      document.getElementById('projAccent').value = selectedAccent;
+      container.innerHTML = Object.entries(ACCENTS).map(([key, info]) => {
+        const isSelected = key === selectedAccent;
+        return `
+          <button
+            type="button"
+            onclick="selectAccentSwatch('${key}')"
+            class="w-7 h-7 rounded-full ${info.swatch} flex items-center justify-center transition-transform ${
+              isSelected ? 'ring-2 ring-white ring-offset-2 ring-offset-[#131926] scale-110' : 'opacity-75 hover:opacity-100'
+            }"
+            title="${info.label}"
+          >
+            ${isSelected ? '<svg class="w-3.5 h-3.5 text-white" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3"><polyline points="20 6 9 17 4 12"></polyline></svg>' : ''}
+          </button>
+        `;
+      }).join('');
+    }
+
+    function selectAccentSwatch(accentKey) {
+      renderAccentSwatches(accentKey);
+    }
+
+    function openProjectModal(projectId = null, focusUrlInput = false) {
+      const modal = document.getElementById('projectModal');
+      const titleEl = document.getElementById('projectModalTitle');
+      const deleteWrap = document.getElementById('deleteBtnWrapper');
+      const confirmBox = document.getElementById('deleteConfirmBox');
+
+      confirmBox.classList.add('hidden');
+
+      if (projectId) {
+        const proj = state.projects.find(p => p.id === projectId);
+        if (!proj) return;
+        titleEl.textContent = 'Edit GitHub Pages Project';
+        document.getElementById('projId').value = proj.id;
+        document.getElementById('projTitle').value = proj.title;
+        document.getElementById('projMonogram').value = proj.monogram || '';
+        document.getElementById('projDesc').value = proj.description || '';
+        document.getElementById('projLiveUrl').value = proj.liveUrl || '';
+        document.getElementById('projRepoUrl').value = proj.repoUrl || '';
+        document.getElementById('projCoverUrl').value = proj.coverUrl || '';
+        document.getElementById('projCategory').value = proj.category || 'Build Guide';
+        document.getElementById('projStatus').value = proj.statusOverride || 'auto';
+        document.getElementById('projPinned').checked = Boolean(proj.pinned);
+        renderAccentSwatches(proj.accent || 'indigo');
+        deleteWrap.classList.remove('hidden');
+      } else {
+        titleEl.textContent = 'Add GitHub Pages Project';
+        document.getElementById('projectForm').reset();
+        document.getElementById('projId').value = '';
+        document.getElementById('projCategory').value = 'Build Guide';
+        document.getElementById('projStatus').value = 'auto';
+        document.getElementById('projPinned').checked = false;
+        renderAccentSwatches('indigo');
+        deleteWrap.classList.add('hidden');
+      }
+
+      modal.classList.remove('hidden');
+
+      setTimeout(() => {
+        if (focusUrlInput) {
+          document.getElementById('projLiveUrl').focus();
+        } else {
+          document.getElementById('projTitle').focus();
+        }
+      }, 40);
+    }
+
+    function closeProjectModal() {
+      document.getElementById('projectModal').classList.add('hidden');
+    }
+
+    function handleSaveProject(e) {
+      e.preventDefault();
+      const existingId = document.getElementById('projId').value.trim();
+      const title = document.getElementById('projTitle').value.trim();
+      if (!title) return;
+
+      const rawMonogram = document.getElementById('projMonogram').value.trim();
+      const liveUrl = document.getElementById('projLiveUrl').value.trim();
+
+      const payload = normalizeProject({
+        id: existingId || ('proj-' + Date.now()),
+        title,
+        monogram: rawMonogram || generateMonogram(title),
+        description: document.getElementById('projDesc').value.trim(),
+        liveUrl,
+        repoUrl: document.getElementById('projRepoUrl').value.trim(),
+        coverUrl: document.getElementById('projCoverUrl').value.trim(),
+        category: document.getElementById('projCategory').value,
+        statusOverride: document.getElementById('projStatus').value,
+        accent: document.getElementById('projAccent').value,
+        pinned: document.getElementById('projPinned').checked
+      });
+
+      if (existingId) {
+        const idx = state.projects.findIndex(p => p.id === existingId);
+        if (idx !== -1) {
+          state.projects[idx] = payload;
+        }
+        showToast(`Updated "${payload.title}"`, 'success');
+      } else {
+        state.projects.push(payload);
+        showToast(`Added "${payload.title}" to Game Codex`, 'success');
+      }
+
+      saveState();
+      closeProjectModal();
+      renderApp();
+    }
+
+    function promptDeleteProject() {
+      document.getElementById('deleteConfirmBox').classList.remove('hidden');
+    }
+
+    function cancelDeleteProject() {
+      document.getElementById('deleteConfirmBox').classList.add('hidden');
+    }
+
+    function confirmDeleteProject() {
+      const id = document.getElementById('projId').value;
+      if (!id) return;
+      const target = state.projects.find(p => p.id === id);
+      state.projects = state.projects.filter(p => p.id !== id);
+      if (state.activeProjectId === id) {
+        state.activeProjectId = null;
+      }
+      saveState();
+      closeProjectModal();
+      renderApp();
+      showToast(`Deleted "${target ? target.title : 'project'}"`, 'info');
+    }
+
+    // =========================================================================
+    // 12. SYNC & BACKUP MODAL LOGIC
+    // =========================================================================
+    function openSyncModal() {
+      const area = document.getElementById('syncJsonArea');
+      area.value = JSON.stringify(state.projects, null, 2);
+      document.getElementById('syncModal').classList.remove('hidden');
+    }
+
+    function closeSyncModal() {
+      document.getElementById('syncModal').classList.add('hidden');
+    }
+
+    function copyRawJsonConfig() {
+      const area = document.getElementById('syncJsonArea');
+      copyTextToClipboard(area.value, 'JSON configuration copied to clipboard!');
+    }
+
+    function copyOneClickSyncLink() {
+      const base = window.location.href.split('#')[0];
+      const encoded = encodeURIComponent(encodeSyncPayload(state.projects));
+      const syncUrl = `${base}#sync=${encoded}`;
+      copyTextToClipboard(syncUrl, 'One-Click Sync Link copied! Open it on any device.');
+    }
+
+    function downloadProjectsJson() {
+      const jsonStr = JSON.stringify(state.projects, null, 2);
+      const blob = new Blob([jsonStr], { type: 'application/json' });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement('a');
+      a.href = url;
+      a.download = 'projects.json';
+      document.body.appendChild(a);
+      a.click();
+      document.body.removeChild(a);
+      URL.revokeObjectURL(url);
+      showToast('Downloaded projects.json', 'success');
+    }
+
+    function importJsonFromTextarea() {
+      const raw = document.getElementById('syncJsonArea').value.trim();
+      if (!raw) return;
+      try {
+        const parsed = JSON.parse(raw);
+        const list = Array.isArray(parsed) ? parsed : (Array.isArray(parsed.projects) ? parsed.projects : null);
+        if (!list) {
+          showToast('JSON must be an array of projects.', 'warn');
+          return;
+        }
+        state.projects = list.map(normalizeProject);
+        state.activeProjectId = null;
+        saveState();
+        closeSyncModal();
+        renderApp();
+        showToast(`Imported ${state.projects.length} project(s)!`, 'success');
+      } catch (err) {
+        showToast('Invalid JSON syntax — please check formatting.', 'warn');
+      }
+    }
+
+    function handleResetDefaults() {
+      localStorage.removeItem(STORAGE_KEY);
+      state.projects = structuredClone(DEFAULT_PROJECTS);
+      state.activeProjectId = null;
+      state.dismissedFrameNotice = false;
+      saveState();
+      closeSyncModal();
+      renderApp();
+      showToast('Reset Game Codex to starter projects.', 'info');
+    }
+
+    // =========================================================================
+    // 13. INITIALIZATION & GLOBAL SHORTCUTS
+    // =========================================================================
+    document.addEventListener('DOMContentLoaded', () => {
+      // 1. Hydrate from localStorage or defaults
+      const saved = loadFromLocalStorage();
+      if (saved) {
+        state.projects = saved.projects.map(normalizeProject);
+        state.dismissedFrameNotice = Boolean(saved.dismissedFrameNotice);
+      } else {
+        state.projects = structuredClone(DEFAULT_PROJECTS);
+        saveState();
+      }
+
+      // 2. Check for #sync=... hash in URL
+      checkUrlSyncHash();
+
+      // 3. Render initial view
+      renderApp();
+
+      // 4. Silently check for ./projects.json alongside index.html on GitHub Pages
+      fetchRepoProjectsJson();
+
+      // 5. Wire up live search inputs
+      const desktopSearch = document.getElementById('globalSearchInput');
+      const mobileSearch = document.getElementById('mobileSearchInput');
+
+      const onSearchInput = (val) => {
+        state.searchQuery = val;
+        if (desktopSearch.value !== val) desktopSearch.value = val;
+        if (mobileSearch.value !== val) mobileSearch.value = val;
+        if (state.activeProjectId) {
+          state.activeProjectId = null;
+        }
+        renderApp();
+      };
+
+      desktopSearch.addEventListener('input', e => onSearchInput(e.target.value));
+      mobileSearch.addEventListener('input', e => onSearchInput(e.target.value));
+
+      // 6. Keyboard shortcuts: '/' or Ctrl+K to search, 'Escape' to close modals/menus
+      document.addEventListener('keydown', (e) => {
+        const tag = document.activeElement.tagName.toLowerCase();
+        const isTyping = tag === 'input' || tag === 'textarea' || tag === 'select';
+
+        if ((e.key === '/' && !isTyping) || ((e.ctrlKey || e.metaKey) && e.key.toLowerCase() === 'k')) {
+          e.preventDefault();
+          if (window.innerWidth < 768) {
+            toggleMobileSearch();
+          } else {
+            desktopSearch.focus();
+          }
+        } else if (e.key === 'Escape') {
+          closeQuickSwitch();
+          closeProjectModal();
+          closeSyncModal();
+        }
+      });
+
+      // 7. Close Quick-Switch dropdown when clicking outside
+      document.addEventListener('click', (e) => {
+        const container = document.getElementById('quickSwitchContainer');
+        if (container && !container.contains(e.target)) {
+          closeQuickSwitch();
+        }
+      });
+    });
+  </script>
+</body>
+</html>
