@@ -102,67 +102,40 @@
       background-color: #6366f1;
       border-color: #6366f1;
     }
+
+    /* Slide-over Drawer Transitions */
+    .drawer-backdrop {
+      transition: opacity 0.2s ease;
+    }
+    .drawer-panel {
+      transition: transform 0.25s cubic-bezier(0.16, 1, 0.3, 1);
+    }
   </style>
 </head>
 <body class="min-h-screen antialiased selection:bg-indigo-500/30 selection:text-cyan-200">
 
   <!-- Sticky 56px Frosted Glass Header -->
   <header class="sticky top-0 z-40 h-14 border-b border-[#263044]" style="background: rgba(11, 15, 23, 0.88); backdrop-filter: blur(12px);">
-    <div class="max-w-[1920px] mx-auto h-full px-4 sm:px-6 flex items-center justify-between gap-2 sm:gap-3">
-      <!-- Brand & Version -->
-      <div class="flex items-center gap-2.5 min-w-0 shrink-0">
+    <div class="max-w-[1920px] mx-auto h-full px-3 sm:px-6 flex items-center justify-between gap-2">
+      <!-- Brand & Top-Level Tab Navigation -->
+      <div class="flex items-center gap-2 sm:gap-3 min-w-0 shrink-0">
         <div class="w-8 h-8 rounded-xl bg-indigo-500/15 border border-indigo-500/40 flex items-center justify-center shrink-0 text-cyan-400">
           <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
             <path d="M12 2L14.5 9.5L22 12L14.5 14.5L12 22L9.5 14.5L2 12L9.5 9.5L12 2Z" />
           </svg>
         </div>
-        <div class="flex items-center gap-2 min-w-0">
-          <h1 class="font-mono text-xs sm:text-sm font-bold tracking-wider text-[#f1f5f9] truncate">
-            Rogue Trader // Sanctus Sovereign
-          </h1>
-          <span class="hidden xl:inline-flex items-center px-2 py-0.5 rounded-md font-mono text-[10px] font-semibold bg-emerald-500/15 text-emerald-300 border border-emerald-500/30 shrink-0">
-            ICONOCLAST
-          </span>
-          <span class="hidden md:inline-flex items-center px-2 py-0.5 rounded-md font-mono text-[10px] font-medium bg-cyan-500/15 text-cyan-300 border border-cyan-500/30 shrink-0">
-            PATCH 1.7 / DLC4
-          </span>
-        </div>
-      </div>
+        <h1 class="font-mono text-xs sm:text-sm font-bold tracking-wider text-[#f1f5f9] truncate">
+          ROGUE TRADER // SANCTIC SOVEREIGN
+        </h1>
 
-      <!-- Quick-Jump & Header Loadout Switcher -->
-      <div class="hidden 2xl:flex items-center gap-2 shrink-0">
-        <button
-          id="jumpToGearBtn"
-          type="button"
-          class="h-8 px-2.5 rounded-xl bg-cyan-500/15 hover:bg-cyan-500/25 text-cyan-300 border border-cyan-500/30 font-mono text-[11px] font-medium flex items-center gap-1.5 transition-colors cursor-pointer"
-        >
-          <svg class="w-3.5 h-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-            <path d="M14.5 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V7.5L14.5 2z"></path>
-            <polyline points="14 2 14 8 20 8"></polyline>
-          </svg>
-          <span>Gear &amp; Loadout</span>
-        </button>
-
-        <div class="inline-flex p-0.5 rounded-xl bg-[#0b0f17] border border-[#263044]">
-          <button
-            id="headerVariantDualBtn"
-            type="button"
-            class="px-2.5 py-1 rounded-lg font-mono text-[10px] font-semibold transition-all cursor-pointer"
-          >
-            Dual-Wield: 1H Force Sword + Staff
-          </button>
-          <button
-            id="headerVariantSingleBtn"
-            type="button"
-            class="px-2.5 py-1 rounded-lg font-mono text-[10px] font-medium transition-all cursor-pointer"
-          >
-            Single 1H Force Sword + Empty Off-Hand
-          </button>
-        </div>
+        <!-- Desktop Top-Level Tabs -->
+        <nav id="desktopTopTabs" class="hidden lg:flex items-center gap-1 p-1 rounded-xl bg-[#0b0f17] border border-[#263044] ml-1">
+          <!-- Populated dynamically -->
+        </nav>
       </div>
 
       <!-- Search Bar -->
-      <div class="flex-1 max-w-sm lg:max-w-md hidden sm:block">
+      <div class="flex-1 max-w-xs xl:max-w-sm hidden md:block">
         <div class="relative flex items-center">
           <svg class="w-4 h-4 text-[#94a3b8] absolute left-3 pointer-events-none" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
             <circle cx="11" cy="11" r="8"></circle>
@@ -171,7 +144,7 @@
           <input
             id="searchInput"
             type="text"
-            placeholder="Search levels, talents, gear, vendors, acts..."
+            placeholder="Search levels, gear, route, DLCs..."
             class="w-full h-9 pl-9 pr-14 rounded-xl bg-[#0b0f17] border border-[#263044] text-xs text-[#f1f5f9] placeholder-[#94a3b8] focus:outline-none focus:border-indigo-500 transition-colors"
           />
           <button
@@ -188,27 +161,23 @@
         </div>
       </div>
 
-      <!-- Progress & Actions -->
-      <div class="flex items-center gap-2 shrink-0">
+      <!-- Completed Drawer, Export & Reset Actions -->
+      <div class="flex items-center gap-1.5 sm:gap-2 shrink-0">
         <button
-          id="mobileJumpGearBtn"
+          id="openCompletedDrawerBtn"
           type="button"
-          class="2xl:hidden h-9 px-2.5 rounded-xl bg-cyan-500/15 hover:bg-cyan-500/25 text-cyan-300 border border-cyan-500/30 font-mono text-xs font-medium flex items-center gap-1.5 transition-colors cursor-pointer"
-          title="Jump to Gear & Equipment"
+          title="Open Completed Items Drawer"
+          class="h-9 px-2.5 sm:px-3 rounded-xl bg-emerald-500/15 hover:bg-emerald-500/25 text-emerald-300 border border-emerald-500/35 font-mono text-xs font-semibold flex items-center gap-1.5 transition-colors cursor-pointer"
         >
-          <span>Gear</span>
+          <span class="w-2 h-2 rounded-full bg-emerald-400"></span>
+          <span id="headerCompletedBtnLabel">Completed (0)</span>
         </button>
-
-        <div class="hidden lg:flex items-center gap-2 px-2.5 py-1 rounded-xl bg-[#131926] border border-[#263044]">
-          <span class="w-2 h-2 rounded-full bg-cyan-400 animate-pulse"></span>
-          <span id="progressText" class="font-mono text-xs text-[#f1f5f9]">0/0</span>
-        </div>
 
         <button
           id="exportHtmlBtn"
           type="button"
           title="Download standalone HTML for GitHub Pages"
-          class="h-9 px-3 rounded-xl bg-indigo-500/15 hover:bg-indigo-500/25 text-indigo-300 border border-indigo-500/30 font-mono text-xs font-medium flex items-center gap-1.5 transition-colors cursor-pointer"
+          class="h-9 px-2.5 sm:px-3 rounded-xl bg-indigo-500/15 hover:bg-indigo-500/25 text-indigo-300 border border-indigo-500/30 font-mono text-xs font-medium flex items-center gap-1.5 transition-colors cursor-pointer"
         >
           <svg class="w-3.5 h-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
             <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path>
@@ -222,10 +191,9 @@
           id="resetTriggerBtn"
           type="button"
           title="Reset tracked progress"
-          class="h-9 px-3 rounded-xl bg-[#131926] hover:bg-rose-500/15 text-[#94a3b8] hover:text-rose-300 border border-[#263044] hover:border-rose-500/30 font-mono text-xs font-medium transition-colors cursor-pointer"
+          class="h-9 px-2.5 sm:px-3 rounded-xl bg-[#131926] hover:bg-rose-500/15 text-[#94a3b8] hover:text-rose-300 border border-[#263044] hover:border-rose-500/30 font-mono text-xs font-medium transition-colors cursor-pointer"
         >
-          <span class="hidden sm:inline">Reset Progress</span>
-          <span class="sm:hidden">Reset</span>
+          Reset
         </button>
       </div>
     </div>
@@ -240,7 +208,7 @@
           <line x1="12" y1="9" x2="12" y2="13"></line>
           <line x1="12" y1="17" x2="12.01" y2="17"></line>
         </svg>
-        <span>Reset all checked levels, Expanded Archetypes queues, acquired gear items, and calculator values?</span>
+        <span>Reset all checked levels, Expanded Archetypes queues, acquired gear, Act 1 route steps, and calculator values?</span>
       </div>
       <div class="flex items-center gap-2 self-end sm:self-auto">
         <button id="cancelResetBtn" type="button" class="px-3 py-1.5 rounded-xl bg-[#131926] hover:bg-[#1b2333] border border-[#263044] font-mono text-xs text-[#f1f5f9] cursor-pointer">
@@ -256,9 +224,12 @@
   <!-- Main Content Container -->
   <main class="max-w-[1920px] mx-auto px-4 sm:px-6 py-6 space-y-6">
 
-    <!-- Mobile Search Input -->
-    <div class="sm:hidden">
-      <div class="relative flex items-center">
+    <!-- Mobile / Tablet Top-Level Tabs + Search Bar -->
+    <div class="lg:hidden space-y-3">
+      <nav id="mobileTopTabs" class="flex items-center gap-1.5 overflow-x-auto pb-1">
+        <!-- Populated dynamically -->
+      </nav>
+      <div class="md:hidden relative flex items-center">
         <svg class="w-4 h-4 text-[#94a3b8] absolute left-3 pointer-events-none" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
           <circle cx="11" cy="11" r="8"></circle>
           <path d="m21 21-4.3-4.3"></path>
@@ -266,7 +237,7 @@
         <input
           id="mobileSearchInput"
           type="text"
-          placeholder="Search levels, talents, gear, vendors, acts..."
+          placeholder="Search levels, gear, route, DLCs..."
           class="w-full h-10 pl-9 pr-4 rounded-xl bg-[#131926] border border-[#263044] text-xs text-[#f1f5f9] placeholder-[#94a3b8] focus:outline-none focus:border-indigo-500"
         />
       </div>
@@ -276,7 +247,7 @@
     <section class="rounded-2xl bg-[#131926] border border-[#263044] overflow-hidden relative">
       <div class="absolute inset-x-0 top-0 h-24 bg-gradient-to-b from-indigo-500/12 via-cyan-500/5 to-transparent pointer-events-none"></div>
 
-      <div class="p-5 sm:p-6 space-y-6 relative">
+      <div class="p-5 sm:p-6 space-y-5 relative">
         <!-- Top Archetype Summary & Live Completion Tracker Bar -->
         <div class="flex flex-col xl:flex-row xl:items-center justify-between gap-4">
           <div class="space-y-2">
@@ -298,39 +269,80 @@
               Iconoclast Pleasure World Sanctioned Psyker → Bladedancer → Executioner
             </h2>
             <p class="text-xs sm:text-sm text-[#94a3b8] max-w-4xl leading-relaxed">
-              Audited Level 1–35 progression &amp; Act 1–4 Gear Codex for <span class="text-[#f1f5f9] font-medium">Processional of the Damned (DLC4)</span>. Double-dips across <span class="text-cyan-300 font-mono text-xs">Fellowship/Resolve</span> (Opulence + Dynastic Coffers + Sanctic), <span class="text-indigo-300 font-mono text-xs">Weapon Skill/Medicae</span> (Death Warden + Anatomy Expert + Pulse of Life), and <span class="text-amber-300 font-mono text-xs">Psy Rating</span>.
+              Audited Level 1–35 progression, Act 1–4 Gear Codex, and optimal Act 1 Route &amp; DLC schedule for <span class="text-[#f1f5f9] font-medium">Processional of the Damned (DLC4)</span>. Double-dips across <span class="text-cyan-300 font-mono text-xs">Fellowship/Resolve</span>, <span class="text-indigo-300 font-mono text-xs">Weapon Skill/Medicae</span>, and <span class="text-amber-300 font-mono text-xs">Psy Rating</span>.
             </p>
           </div>
 
-          <!-- Live Completion Tracker Bar (Levels Checked + Gear Acquired) -->
-          <div class="w-full xl:w-80 p-3.5 rounded-xl bg-[#0b0f17] border border-[#263044] shrink-0 space-y-2.5">
+          <!-- Live Completion Tracker Bar across all 3 Tabs -->
+          <div class="w-full xl:w-96 p-3.5 rounded-xl bg-[#0b0f17] border border-[#263044] shrink-0 space-y-2.5">
             <div class="flex items-center justify-between font-mono text-xs">
               <span class="text-[#94a3b8]">TOTAL CODEX PROGRESS</span>
-              <span id="bannerProgressPct" class="text-cyan-300 font-semibold">0%</span>
+              <span id="bannerProgressPct" class="text-cyan-300 font-semibold">0% (0/0)</span>
             </div>
             <div class="w-full h-2 rounded-full bg-[#131926] overflow-hidden border border-[#263044]">
               <div id="bannerProgressBar" class="h-full bg-gradient-to-r from-indigo-500 to-cyan-400 transition-all duration-300" style="width: 0%"></div>
             </div>
-            <div class="grid grid-cols-2 gap-2 pt-0.5 font-mono text-[11px]">
+            <div class="grid grid-cols-3 gap-1.5 pt-0.5 font-mono text-[10px]">
               <div class="px-2 py-1 rounded-lg bg-[#131926] border border-[#263044] flex items-center justify-between">
-                <span class="text-[#94a3b8]">Levels/Queues</span>
-                <span id="levelsProgressCount" class="text-indigo-300 font-semibold">0/0</span>
+                <span class="text-[#94a3b8]">Build</span>
+                <span id="buildProgressCount" class="text-indigo-300 font-semibold">0/0</span>
               </div>
               <div class="px-2 py-1 rounded-lg bg-[#131926] border border-[#263044] flex items-center justify-between">
-                <span class="text-[#94a3b8]">Gear Acquired</span>
+                <span class="text-[#94a3b8]">Gear</span>
                 <span id="gearProgressCount" class="text-cyan-300 font-semibold">0/0</span>
+              </div>
+              <div class="px-2 py-1 rounded-lg bg-[#131926] border border-[#263044] flex items-center justify-between">
+                <span class="text-[#94a3b8]">Act 1</span>
+                <span id="routeProgressCount" class="text-emerald-300 font-semibold">0/0</span>
               </div>
             </div>
           </div>
         </div>
 
-        <!-- Weapon Loadout Variant Toggle Bar -->
-        <div class="rounded-2xl bg-[#0b0f17]/90 border border-[#263044] p-3.5 sm:p-4 flex flex-col lg:flex-row lg:items-center justify-between gap-3">
-          <div class="space-y-1">
+        <!-- Toolbar Row: Sub-Filter Pills + Completed Visibility Mode + Loadout Variant Switcher -->
+        <div class="pt-4 border-t border-[#263044]/80 flex flex-col xl:flex-row xl:items-center justify-between gap-3">
+          <!-- Tab-Contextual Filter Pills -->
+          <div id="subFilterBar" class="flex items-center gap-2 overflow-x-auto pb-1">
+            <!-- Populated dynamically based on active top-level tab -->
+          </div>
+
+          <!-- Right Controls: Completed Visibility Mode + Loadout Variant -->
+          <div class="flex flex-wrap items-center gap-2.5 shrink-0">
+            <!-- Completed Card Visibility Mode Control (3 States) -->
+            <div class="inline-flex items-center p-1 rounded-xl bg-[#0b0f17] border border-[#263044]" title="Control how completed/checked cards appear in the grid">
+              <span class="font-mono text-[10px] uppercase tracking-wider text-[#94a3b8] px-2 hidden sm:inline">Completed:</span>
+              <button
+                type="button"
+                data-vis-mode="hide"
+                class="vis-mode-btn px-2.5 py-1 rounded-lg font-mono text-[11px] font-medium transition-all cursor-pointer"
+              >
+                Hide Completed
+              </button>
+              <button
+                type="button"
+                data-vis-mode="minimize"
+                class="vis-mode-btn px-2.5 py-1 rounded-lg font-mono text-[11px] font-medium transition-all cursor-pointer"
+              >
+                Minimize Completed
+              </button>
+              <button
+                type="button"
+                data-vis-mode="show"
+                class="vis-mode-btn px-2.5 py-1 rounded-lg font-mono text-[11px] font-medium transition-all cursor-pointer"
+              >
+                Show All
+              </button>
+            </div>
+          </div>
+        </div>
+
+        <!-- Weapon Loadout Variant Bar (Shown on Build & Progression and Gear & Equipment tabs) -->
+        <div id="variantBarContainer" class="rounded-2xl bg-[#0b0f17]/90 border border-[#263044] p-3.5 flex flex-col lg:flex-row lg:items-center justify-between gap-3">
+          <div class="space-y-0.5">
             <div class="flex items-center gap-2">
               <span class="w-2 h-2 rounded-full bg-cyan-400"></span>
-              <span class="font-mono text-xs font-semibold uppercase tracking-wider text-[#f1f5f9]">
-                Weapon Loadout Variant (Updates Levels 5 &amp; 8 + Off-Hand Staff Gear Card)
+              <span class="font-mono text-[11px] font-semibold uppercase tracking-wider text-[#f1f5f9]">
+                Weapon Loadout Variant
               </span>
             </div>
             <p id="variantHintText" class="text-xs text-[#94a3b8]">
@@ -356,179 +368,263 @@
           </div>
         </div>
 
-        <!-- Live Stat & Profit Factor Synergy Calculator -->
-        <div class="rounded-2xl bg-[#0b0f17]/80 border border-[#263044] p-4 sm:p-5 space-y-4">
+        <!-- Live Stat & Profit Factor Synergy Calculator (Collapsible, shown on Build tab) -->
+        <div id="calculatorContainer" class="rounded-2xl bg-[#0b0f17]/80 border border-[#263044] p-4 sm:p-5 space-y-4">
           <div class="flex flex-wrap items-center justify-between gap-2">
             <div class="flex items-center gap-2">
               <span class="w-2 h-2 rounded-full bg-indigo-500"></span>
               <h3 class="font-mono text-xs font-semibold uppercase tracking-wider text-[#f1f5f9]">
-                Live Stat & Profit Factor Synergy Calculator
+                Live Stat &amp; Profit Factor Synergy Calculator
               </h3>
             </div>
-            <span class="font-mono text-[11px] text-[#94a3b8]">
-              Formulas: Opulence • Dynastic Coffers • Death Warden • Ferrum Sanctum
-            </span>
+            <button
+              id="toggleCalcBtn"
+              type="button"
+              class="font-mono text-[11px] text-cyan-300 hover:text-cyan-200 px-2.5 py-1 rounded-lg bg-[#131926] border border-[#263044] cursor-pointer"
+            >
+              Collapse Calculator
+            </button>
           </div>
 
-          <!-- 5 Recessed Input Wells -->
-          <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-3">
-            <!-- Profit Factor -->
-            <div class="p-3 rounded-xl bg-[#0b0f17] border border-[#263044] space-y-2">
-              <div class="flex items-center justify-between font-mono text-xs">
-                <label for="calcPF" class="text-[#94a3b8]">Profit Factor</label>
-                <span id="valPF" class="text-cyan-300 font-bold">55</span>
+          <div id="calculatorBody" class="space-y-4">
+            <!-- 5 Recessed Input Wells -->
+            <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-3">
+              <!-- Profit Factor -->
+              <div class="p-3 rounded-xl bg-[#0b0f17] border border-[#263044] space-y-2">
+                <div class="flex items-center justify-between font-mono text-xs">
+                  <label for="calcPF" class="text-[#94a3b8]">Profit Factor</label>
+                  <span id="valPF" class="text-cyan-300 font-bold">55</span>
+                </div>
+                <input id="calcPF" type="range" min="10" max="150" value="55" class="w-full" />
+                <div class="flex justify-between font-mono text-[10px] text-[#94a3b8]">
+                  <span>10</span>
+                  <span>Act 1 Max: +7 PF</span>
+                  <span>150</span>
+                </div>
               </div>
-              <input id="calcPF" type="range" min="10" max="150" value="55" class="w-full" />
-              <div class="flex justify-between font-mono text-[10px] text-[#94a3b8]">
-                <span>10</span>
-                <span>Act 2–4: 45–100+</span>
-                <span>150</span>
+
+              <!-- Base Weapon Skill -->
+              <div class="p-3 rounded-xl bg-[#0b0f17] border border-[#263044] space-y-2">
+                <div class="flex items-center justify-between font-mono text-xs">
+                  <label for="calcWS" class="text-[#94a3b8]">Weapon Skill</label>
+                  <span id="valWS" class="text-indigo-300 font-bold">60</span>
+                </div>
+                <input id="calcWS" type="range" min="40" max="120" value="60" class="w-full" />
+                <div class="flex justify-between font-mono text-[10px] text-[#94a3b8]">
+                  <span>Start: 40</span>
+                  <span>WS Bonus: <span id="wsBonusTag" class="text-[#f1f5f9]">+6</span></span>
+                  <span>120</span>
+                </div>
+              </div>
+
+              <!-- Base Fellowship -->
+              <div class="p-3 rounded-xl bg-[#0b0f17] border border-[#263044] space-y-2">
+                <div class="flex items-center justify-between font-mono text-xs">
+                  <label for="calcFEL" class="text-[#94a3b8]">Base Fellowship</label>
+                  <span id="valFEL" class="text-indigo-300 font-bold">65</span>
+                </div>
+                <input id="calcFEL" type="range" min="45" max="120" value="65" class="w-full" />
+                <div class="flex justify-between font-mono text-[10px] text-[#94a3b8]">
+                  <span>Start: 45</span>
+                  <span>Lv 28 Cap: 65</span>
+                  <span>120</span>
+                </div>
+              </div>
+
+              <!-- Imperial Navy Rank -->
+              <div class="p-3 rounded-xl bg-[#0b0f17] border border-[#263044] space-y-2">
+                <div class="flex items-center justify-between font-mono text-xs">
+                  <label for="calcNavy" class="text-[#94a3b8]">Navy Rep Rank</label>
+                  <span id="valNavy" class="text-amber-300 font-bold">Rank 3</span>
+                </div>
+                <input id="calcNavy" type="range" min="0" max="5" value="3" class="w-full" />
+                <div class="flex justify-between font-mono text-[10px] text-[#94a3b8]">
+                  <span>0</span>
+                  <span>Friends in High Places</span>
+                  <span>5</span>
+                </div>
+              </div>
+
+              <!-- Equipped Augments -->
+              <div class="p-3 rounded-xl bg-[#0b0f17] border border-[#263044] space-y-2">
+                <div class="flex items-center justify-between font-mono text-xs">
+                  <label for="calcAug" class="text-[#94a3b8]">Equipped Augments</label>
+                  <span id="valAug" class="text-emerald-300 font-bold">5 / 10</span>
+                </div>
+                <input id="calcAug" type="range" min="0" max="10" value="5" class="w-full" />
+                <div class="flex justify-between font-mono text-[10px] text-[#94a3b8]">
+                  <span>0</span>
+                  <span>Sweet Spot: 4–6</span>
+                  <span>10</span>
+                </div>
               </div>
             </div>
 
-            <!-- Base Weapon Skill -->
-            <div class="p-3 rounded-xl bg-[#0b0f17] border border-[#263044] space-y-2">
-              <div class="flex items-center justify-between font-mono text-xs">
-                <label for="calcWS" class="text-[#94a3b8]">Weapon Skill</label>
-                <span id="valWS" class="text-indigo-300 font-bold">60</span>
+            <!-- Dynamic Output Pills -->
+            <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-2.5 pt-1">
+              <div class="px-3 py-2.5 rounded-xl bg-[#131926] border border-[#263044] flex flex-col justify-between gap-1">
+                <span class="font-mono text-[10px] uppercase text-[#94a3b8]">Opulence (Pleasure World)</span>
+                <div class="flex items-baseline justify-between gap-2 font-mono">
+                  <span id="outOpulence" class="text-sm font-bold text-cyan-300">+5 FEL</span>
+                  <span id="outEffFel" class="text-xs text-[#f1f5f9]">Eff. FEL: 70 (+7)</span>
+                </div>
               </div>
-              <input id="calcWS" type="range" min="40" max="120" value="60" class="w-full" />
-              <div class="flex justify-between font-mono text-[10px] text-[#94a3b8]">
-                <span>Start: 40</span>
-                <span>WS Bonus: <span id="wsBonusTag" class="text-[#f1f5f9]">+6</span></span>
-                <span>120</span>
+
+              <div class="px-3 py-2.5 rounded-xl bg-[#131926] border border-[#263044] flex flex-col justify-between gap-1">
+                <span class="font-mono text-[10px] uppercase text-[#94a3b8]">Dynastic Coffers (Lv 25+)</span>
+                <div class="flex items-baseline justify-between gap-2 font-mono">
+                  <span id="outCoffersRank" class="text-sm font-bold text-indigo-300">Rank 2/5</span>
+                  <span id="outCoffersBonus" class="text-xs text-[#f1f5f9]">+4 Pers • +0 Res</span>
+                </div>
+              </div>
+
+              <div class="px-3 py-2.5 rounded-xl bg-[#131926] border border-[#263044] flex flex-col justify-between gap-1">
+                <span class="font-mono text-[10px] uppercase text-[#94a3b8]">Total Mod Persuasion Boost</span>
+                <div class="flex items-baseline justify-between gap-2 font-mono">
+                  <span id="outTotalPers" class="text-sm font-bold text-emerald-300">+12 Persuasion</span>
+                  <span id="outNavyBonus" class="text-xs text-[#94a3b8]">Navy: +6</span>
+                </div>
+              </div>
+
+              <div class="px-3 py-2.5 rounded-xl bg-[#131926] border border-[#263044] flex flex-col justify-between gap-1">
+                <span class="font-mono text-[10px] uppercase text-[#94a3b8]">Death Warden Engine</span>
+                <div class="flex items-baseline justify-between gap-2 font-mono">
+                  <span id="outDeathWarden" class="text-sm font-bold text-amber-300">Medicae ← WS (60)</span>
+                  <span id="outCritBonus" class="text-xs text-[#f1f5f9]">WS Bonus: +6</span>
+                </div>
+              </div>
+
+              <div id="ferrumCard" class="px-3 py-2.5 rounded-xl bg-[#131926] border border-[#263044] flex flex-col justify-between gap-1">
+                <span class="font-mono text-[10px] uppercase text-[#94a3b8]">Ferrum Sanctum Risk</span>
+                <div class="flex items-baseline justify-between gap-2 font-mono">
+                  <span id="outFerrumPct" class="text-sm font-bold text-cyan-300">+75% Shock Vuln</span>
+                  <span id="outFerrumStatus" class="text-[10px] px-1.5 py-0.2 rounded bg-cyan-500/15 text-cyan-300 border border-cyan-500/30">OPTIMAL</span>
+                </div>
               </div>
             </div>
-
-            <!-- Base Fellowship -->
-            <div class="p-3 rounded-xl bg-[#0b0f17] border border-[#263044] space-y-2">
-              <div class="flex items-center justify-between font-mono text-xs">
-                <label for="calcFEL" class="text-[#94a3b8]">Base Fellowship</label>
-                <span id="valFEL" class="text-indigo-300 font-bold">65</span>
-              </div>
-              <input id="calcFEL" type="range" min="45" max="120" value="65" class="w-full" />
-              <div class="flex justify-between font-mono text-[10px] text-[#94a3b8]">
-                <span>Start: 45</span>
-                <span>Lv 28 Cap: 65</span>
-                <span>120</span>
-              </div>
-            </div>
-
-            <!-- Imperial Navy Rank -->
-            <div class="p-3 rounded-xl bg-[#0b0f17] border border-[#263044] space-y-2">
-              <div class="flex items-center justify-between font-mono text-xs">
-                <label for="calcNavy" class="text-[#94a3b8]">Navy Rep Rank</label>
-                <span id="valNavy" class="text-amber-300 font-bold">Rank 3</span>
-              </div>
-              <input id="calcNavy" type="range" min="0" max="5" value="3" class="w-full" />
-              <div class="flex justify-between font-mono text-[10px] text-[#94a3b8]">
-                <span>0</span>
-                <span>Friends in High Places</span>
-                <span>5</span>
-              </div>
-            </div>
-
-            <!-- Equipped Augments -->
-            <div class="p-3 rounded-xl bg-[#0b0f17] border border-[#263044] space-y-2">
-              <div class="flex items-center justify-between font-mono text-xs">
-                <label for="calcAug" class="text-[#94a3b8]">Equipped Augments</label>
-                <span id="valAug" class="text-emerald-300 font-bold">5 / 10</span>
-              </div>
-              <input id="calcAug" type="range" min="0" max="10" value="5" class="w-full" />
-              <div class="flex justify-between font-mono text-[10px] text-[#94a3b8]">
-                <span>0</span>
-                <span>Sweet Spot: 4–6</span>
-                <span>10</span>
-              </div>
-            </div>
-          </div>
-
-          <!-- Dynamic Output Pills -->
-          <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-2.5 pt-1">
-            <div class="px-3 py-2.5 rounded-xl bg-[#131926] border border-[#263044] flex flex-col justify-between gap-1">
-              <span class="font-mono text-[10px] uppercase text-[#94a3b8]">Opulence (Pleasure World)</span>
-              <div class="flex items-baseline justify-between gap-2 font-mono">
-                <span id="outOpulence" class="text-sm font-bold text-cyan-300">+5 FEL</span>
-                <span id="outEffFel" class="text-xs text-[#f1f5f9]">Eff. FEL: 70 (+7)</span>
-              </div>
-            </div>
-
-            <div class="px-3 py-2.5 rounded-xl bg-[#131926] border border-[#263044] flex flex-col justify-between gap-1">
-              <span class="font-mono text-[10px] uppercase text-[#94a3b8]">Dynastic Coffers (Lv 25+)</span>
-              <div class="flex items-baseline justify-between gap-2 font-mono">
-                <span id="outCoffersRank" class="text-sm font-bold text-indigo-300">Rank 2/5</span>
-                <span id="outCoffersBonus" class="text-xs text-[#f1f5f9]">+4 Pers • +0 Res</span>
-              </div>
-            </div>
-
-            <div class="px-3 py-2.5 rounded-xl bg-[#131926] border border-[#263044] flex flex-col justify-between gap-1">
-              <span class="font-mono text-[10px] uppercase text-[#94a3b8]">Total Mod Persuasion Boost</span>
-              <div class="flex items-baseline justify-between gap-2 font-mono">
-                <span id="outTotalPers" class="text-sm font-bold text-emerald-300">+12 Persuasion</span>
-                <span id="outNavyBonus" class="text-xs text-[#94a3b8]">Navy: +6</span>
-              </div>
-            </div>
-
-            <div class="px-3 py-2.5 rounded-xl bg-[#131926] border border-[#263044] flex flex-col justify-between gap-1">
-              <span class="font-mono text-[10px] uppercase text-[#94a3b8]">Death Warden Engine</span>
-              <div class="flex items-baseline justify-between gap-2 font-mono">
-                <span id="outDeathWarden" class="text-sm font-bold text-amber-300">Medicae ← WS (60)</span>
-                <span id="outCritBonus" class="text-xs text-[#f1f5f9]">WS Bonus: +6</span>
-              </div>
-            </div>
-
-            <div id="ferrumCard" class="px-3 py-2.5 rounded-xl bg-[#131926] border border-[#263044] flex flex-col justify-between gap-1">
-              <span class="font-mono text-[10px] uppercase text-[#94a3b8]">Ferrum Sanctum Risk</span>
-              <div class="flex items-baseline justify-between gap-2 font-mono">
-                <span id="outFerrumPct" class="text-sm font-bold text-cyan-300">+75% Shock Vuln</span>
-                <span id="outFerrumStatus" class="text-[11px] px-1.5 py-0.2 rounded bg-cyan-500/15 text-cyan-300 border border-cyan-500/30">OPTIMAL</span>
-              </div>
-            </div>
-          </div>
-        </div>
-
-        <!-- Primary Category Filter Pills -->
-        <div class="space-y-2.5">
-          <div id="filterBar" class="flex items-center gap-2 overflow-x-auto pb-1">
-            <!-- Populated dynamically by JS -->
-          </div>
-
-          <!-- Contextual Act Filter Bar (Visible when Gear & Equipment or All is active) -->
-          <div id="actFilterContainer" class="flex flex-wrap items-center justify-between gap-2 pt-2 border-t border-[#263044]/70">
-            <div class="flex items-center gap-2">
-              <span class="font-mono text-[11px] uppercase tracking-wider text-[#94a3b8]">Gear Act Filter:</span>
-              <div id="actFilterBar" class="flex items-center gap-1.5 flex-wrap">
-                <!-- Populated dynamically by JS -->
-              </div>
-            </div>
-            <span class="font-mono text-[11px] text-[#94a3b8]">
-              Mod Synergy: <span class="text-cyan-300">Armoury of the Expanse</span> &amp; <span class="text-amber-300">Psykers of the Expanse</span>
-            </span>
           </div>
         </div>
       </div>
     </section>
 
-    <!-- Active Filter & Search Status Bar -->
-    <div id="resultsBar" class="flex items-center justify-between text-xs text-[#94a3b8] px-1">
-      <span id="resultsCountLabel" class="font-mono">Showing all build nodes</span>
+    <!-- Active Filter & Hidden Completed Status Bar -->
+    <div id="resultsBar" class="flex flex-wrap items-center justify-between gap-2 text-xs text-[#94a3b8] px-1">
+      <div class="flex flex-wrap items-center gap-2">
+        <span id="resultsCountLabel" class="font-mono">Showing active nodes</span>
+        <button
+          id="hiddenCountPill"
+          type="button"
+          class="hidden px-2.5 py-0.5 rounded-lg bg-emerald-500/15 hover:bg-emerald-500/25 text-emerald-300 border border-emerald-500/30 font-mono text-[11px] cursor-pointer transition-colors"
+        >
+          0 completed items hidden — inspect in drawer
+        </button>
+      </div>
       <button id="clearFiltersBtn" type="button" class="hidden font-mono text-cyan-300 hover:text-cyan-200 underline cursor-pointer">
         Clear search &amp; filters
       </button>
     </div>
 
-    <!-- Section Anchor for Gear Quick-Jump -->
+    <!-- Main Tab Content Container -->
     <div id="codexSectionsContainer" class="space-y-8">
       <!-- Structured sections + 1-to-4 column grids injected dynamically -->
     </div>
 
-    <!-- Empty Search Fallback -->
+    <!-- All Items Completed or Empty Search Fallback -->
     <div id="emptyState" class="hidden rounded-2xl bg-[#131926] border border-[#263044] p-10 text-center space-y-3">
-      <p class="font-mono text-sm text-[#f1f5f9]">No build nodes or gear pieces match your current filter or search query.</p>
-      <p class="text-xs text-[#94a3b8]">Press <kbd class="px-1.5 py-0.5 rounded bg-[#0b0f17] border border-[#263044] font-mono text-cyan-300">Esc</kbd> to clear your search or reset Act/Category filters.</p>
+      <p id="emptyStateTitle" class="font-mono text-sm text-[#f1f5f9]">No matching nodes visible in this view.</p>
+      <p id="emptyStateDesc" class="text-xs text-[#94a3b8]">All matching cards may be hidden as completed, or no cards match your filter.</p>
+      <div class="flex flex-wrap items-center justify-center gap-2 pt-2">
+        <button id="emptyOpenDrawerBtn" type="button" class="px-3.5 py-2 rounded-xl bg-emerald-500/15 hover:bg-emerald-500/25 text-emerald-300 border border-emerald-500/30 font-mono text-xs font-medium cursor-pointer">
+          Open Completed Drawer
+        </button>
+        <button id="emptyShowAllBtn" type="button" class="px-3.5 py-2 rounded-xl bg-indigo-500/15 hover:bg-indigo-500/25 text-indigo-300 border border-indigo-500/30 font-mono text-xs font-medium cursor-pointer">
+          Switch to Show All
+        </button>
+      </div>
     </div>
 
   </main>
+
+  <!-- Slide-Over Completed Items Drawer -->
+  <div id="completedDrawerOverlay" class="hidden fixed inset-0 z-50 flex justify-end">
+    <!-- Backdrop -->
+    <div id="completedDrawerBackdrop" class="drawer-backdrop fixed inset-0 bg-[#0b0f17]/80 backdrop-blur-sm opacity-0"></div>
+
+    <!-- Slide-Over Panel -->
+    <aside id="completedDrawerPanel" class="drawer-panel relative w-full max-w-xl bg-[#131926] border-l border-[#263044] h-full flex flex-col shadow-2xl translate-x-full">
+      <div class="h-1.5 w-full bg-gradient-to-r from-emerald-400 via-cyan-400 to-indigo-500 shrink-0"></div>
+
+      <!-- Drawer Header -->
+      <div class="p-4 sm:p-5 border-b border-[#263044] space-y-3 shrink-0">
+        <div class="flex items-center justify-between gap-3">
+          <div class="flex items-center gap-2.5">
+            <span class="w-2.5 h-2.5 rounded-full bg-emerald-400"></span>
+            <h3 id="drawerTitle" class="font-mono text-sm sm:text-base font-bold text-[#f1f5f9]">
+              Completed Items (0)
+            </h3>
+          </div>
+          <div class="flex items-center gap-2">
+            <button
+              id="drawerRestoreAllTriggerBtn"
+              type="button"
+              class="px-3 py-1.5 rounded-xl bg-rose-500/15 hover:bg-rose-500/25 text-rose-300 border border-rose-500/30 font-mono text-xs font-medium cursor-pointer transition-colors"
+            >
+              Restore All
+            </button>
+            <button
+              id="closeCompletedDrawerBtn"
+              type="button"
+              title="Close Drawer (Esc)"
+              class="p-2 rounded-xl bg-[#0b0f17] hover:bg-[#1b2333] border border-[#263044] text-[#94a3b8] hover:text-[#f1f5f9] cursor-pointer"
+            >
+              <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <line x1="18" y1="6" x2="6" y2="18"></line>
+                <line x1="6" y1="6" x2="18" y2="18"></line>
+              </svg>
+            </button>
+          </div>
+        </div>
+
+        <!-- Inline Restore-All Confirmation Banner inside Drawer -->
+        <div id="drawerRestoreAllConfirm" class="hidden p-3 rounded-xl bg-rose-950/50 border border-rose-500/40 flex flex-col sm:flex-row sm:items-center justify-between gap-2">
+          <span class="text-xs text-rose-200">Uncheck and restore all completed items back into active lists?</span>
+          <div class="flex items-center gap-2 self-end sm:self-auto">
+            <button id="cancelDrawerRestoreAllBtn" type="button" class="px-2.5 py-1 rounded-lg bg-[#131926] border border-[#263044] font-mono text-[11px] text-[#f1f5f9] cursor-pointer">
+              Cancel
+            </button>
+            <button id="confirmDrawerRestoreAllBtn" type="button" class="px-2.5 py-1 rounded-lg bg-rose-500/30 border border-rose-500/50 font-mono text-[11px] text-rose-100 font-semibold cursor-pointer">
+              Confirm Restore All
+            </button>
+          </div>
+        </div>
+
+        <!-- Drawer Search Input -->
+        <div class="relative flex items-center">
+          <svg class="w-4 h-4 text-[#94a3b8] absolute left-3 pointer-events-none" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <circle cx="11" cy="11" r="8"></circle>
+            <path d="m21 21-4.3-4.3"></path>
+          </svg>
+          <input
+            id="drawerSearchInput"
+            type="text"
+            placeholder="Filter completed items by level, gear, or route step..."
+            class="w-full h-9 pl-9 pr-3 rounded-xl bg-[#0b0f17] border border-[#263044] text-xs text-[#f1f5f9] placeholder-[#94a3b8] focus:outline-none focus:border-cyan-500"
+          />
+        </div>
+      </div>
+
+      <!-- Drawer Body (Grouped by Section) -->
+      <div id="drawerBody" class="flex-1 overflow-y-auto p-4 sm:p-5 space-y-5">
+        <!-- Populated dynamically -->
+      </div>
+
+      <!-- Drawer Footer -->
+      <div class="p-3.5 border-t border-[#263044] bg-[#0b0f17]/70 flex items-center justify-between text-[11px] font-mono text-[#94a3b8] shrink-0">
+        <span>Press Esc or click backdrop to close</span>
+        <span id="drawerFooterCount" class="text-cyan-300">0 items</span>
+      </div>
+    </aside>
+  </div>
 
   <!-- Card Detail Modal (Closes on Esc or backdrop click) -->
   <div id="detailModal" class="hidden fixed inset-0 z-50 flex items-center justify-center p-4 bg-[#0b0f17]/80 backdrop-blur-sm">
@@ -552,7 +648,7 @@
         <div class="flex items-center justify-between pt-2 border-t border-[#263044]">
           <span class="font-mono text-[11px] text-[#94a3b8]">Press Esc to close</span>
           <button id="modalToggleCheckBtn" type="button" class="px-4 py-2 rounded-xl bg-indigo-500/20 hover:bg-indigo-500/30 border border-indigo-500/40 font-mono text-xs font-semibold text-indigo-200 cursor-pointer">
-            Toggle Milestone Complete
+            Toggle Item Complete
           </button>
         </div>
       </div>
@@ -564,64 +660,142 @@
 
   <script>
     // =========================================================================
-    // AUDITED BUILD CODEX DATASET (PATCH 1.7 / PROCESSIONAL OF THE DAMNED DLC4)
+    // TOP-LEVEL TABS & SUB-FILTER DEFINITIONS
     // =========================================================================
-    const CATEGORIES = [
-      { id: 'all', label: 'All' },
-      { id: 'audit', label: 'Creation & Audit' },
-      { id: 'tier1', label: 'Tier 1: Bladedancer (1–15)' },
-      { id: 'tier2', label: 'Tier 2: Executioner (16–35)' },
+    const TOP_TABS = [
+      { id: 'build', label: 'Build & Progression' },
       { id: 'gear', label: 'Gear & Equipment' },
-      { id: 'queue', label: 'Expanded Queues & Augments' },
+      { id: 'route', label: 'Act 1 Route & DLCs' },
     ];
 
-    const ACT_FILTERS = [
-      { id: 'all', label: 'All Acts' },
-      { id: 'act1', label: 'Act 1' },
-      { id: 'act2', label: 'Act 2' },
-      { id: 'act34', label: 'Acts 3–4' },
-    ];
+    const SUB_FILTERS = {
+      build: [
+        { id: 'all', label: 'All Levels & Queues' },
+        { id: 'audit', label: 'Creation & Audit' },
+        { id: 'tier1', label: 'Tier 1: Bladedancer (1–15)' },
+        { id: 'tier2', label: 'Tier 2: Executioner (16–35)' },
+        { id: 'milestones', label: 'Stat & Skill Milestones' },
+        { id: 'queue', label: 'Expanded Queues' },
+      ],
+      gear: [
+        { id: 'all', label: 'All Acts' },
+        { id: 'act1', label: 'Act 1' },
+        { id: 'act2', label: 'Act 2' },
+        { id: 'act34', label: 'Acts 3–4' },
+        { id: 'augments', label: 'Augments' },
+      ],
+      route: [
+        { id: 'all', label: 'All Route Guides' },
+        { id: 'standard', label: 'Standard Optimal' },
+        { id: 'bothworlds', label: 'Best of Both Worlds' },
+        { id: 'allthree', label: 'All 3 Best Outcomes' },
+        { id: 'dlcs', label: 'Act 1 DLC Timing' },
+      ],
+    };
 
     const SECTION_META = {
+      // Tab 1: Build & Progression
       audit: {
-        title: 'Section 1 // Creation & Slot Audit (Levels 1–35)',
+        tab: 'build',
+        title: 'Character Creation & Audited Slot Rules',
         subtitle: 'Exact vanilla slot alignment, Commerce 40 prerequisite timing, prerequisite chain order, and starting characteristics.',
         badge: 'VERIFIED AUDIT',
         accent: 'indigo',
       },
       tier1: {
-        title: 'Section 2A // Tier 1: Bladedancer Progression (Levels 1–15)',
+        tab: 'build',
+        title: 'Tier 1: Bladedancer Progression (Levels 1–15)',
         subtitle: 'Restricted Archetype Medicae slots (Lv 2, 7, 12), Death Warden WS-to-Medicae pivot (Lv 4), Biomancy Plus unlock (Lv 6), and single unrestricted Persuasion slot (Lv 14).',
         badge: 'LEVELS 1–15',
         accent: 'indigo',
       },
       tier2: {
-        title: 'Section 2B // Tier 2: Executioner Progression (Levels 16–35)',
+        tab: 'build',
+        title: 'Tier 2: Executioner Progression (Levels 16–35)',
         subtitle: 'Commerce 40 (Lv 17), Anatomy Expert + Ethos Over Logos (Lv 19), Psy Rating 2 (Lv 20), Synaptic Acceleration (Lv 21), Sword of Faith (Lv 22), and Dynastic Coffers (Lv 25).',
         badge: 'LEVELS 16–35',
         accent: 'emerald',
       },
+      queue: {
+        tab: 'build',
+        title: 'Expanded Archetypes Priority Queues',
+        subtitle: 'Priority queues whenever jonHinkerton’s Expanded Archetypes injects bonus Common Talent slots (~Lv 7, 12, 18, 23, 28) or unrestricted Skill slots (~Lv 6, 11, and Tier 2).',
+        badge: 'MOD BONUS SLOTS',
+        accent: 'amber',
+      },
+
+      // Tab 2: Gear & Equipment
       gear: {
-        title: 'Section 3 // Gear, Accessories & Priority Augments (Acts 1–4)',
+        tab: 'gear',
+        title: 'Act 1–4 Gear, Accessories & Priority Augments',
         subtitle: 'Double-dipping items across Fellowship/Resolve, Weapon Skill/Medicae, and Psy Rating—expanded by Armoury of the Expanse & Psykers of the Expanse.',
         badge: 'ACTS 1–4 LOADOUT',
         accent: 'cyan',
       },
-      queue: {
-        title: 'Section 4 // Expanded Archetypes Priority Queues',
-        subtitle: 'Exact priority queues for bonus Common Talent slots (~Lv 7, 12, 18, 23, 28) and bonus unrestricted Skill slots (~Lv 6, 11, and Tier 2) injected by jonHinkerton’s Expanded Archetypes.',
-        badge: 'MOD BONUS SLOTS',
+
+      // Tab 3: Act 1 Route & DLCs
+      standard: {
+        tab: 'route',
+        title: 'Section A // Step-by-Step Standard Optimal Route (+7 Total Profit Factor)',
+        subtitle: 'Eurac V (1st) → Rykadi Philia (2nd) → Rykad Minoris (3rd). Recruits Cassia early, keeps Evayne Winterscale alive, and saves toughest fights for a full 6-person squad.',
+        badge: 'STANDARD OPTIMAL',
+        accent: 'emerald',
+      },
+      bothworlds: {
+        tab: 'route',
+        title: 'Section B // Optional "Best of Both Worlds" Trick',
+        subtitle: 'Lock Eurac V’s starting state on the lower floor before turning back to complete Rykadi Philia—saving Evayne unharmed AND keeping Cassia’s full retinue +2 Profit Factor.',
+        badge: '2-PLANET LOCK TRICK',
+        accent: 'cyan',
+      },
+      allthree: {
+        tab: 'route',
+        title: 'Section C // "All Three Best Outcomes" 0-Completion Sequence',
+        subtitle: 'Each planet’s narrative state checks how many major planets are fully completed when you first land. Landing early keeps the counter at 0 for all three locations.',
+        badge: '0-COMPLETION ROUTE',
+        accent: 'indigo',
+      },
+      dlcs: {
+        tab: 'route',
+        title: 'Section D // Where New DLC Content Fits in Act 1 (DLC1–DLC4)',
+        subtitle: 'None of the expansion missions advance the main Act 1 timer—slot them cleanly between Eurac V, Rykadi Philia, and the Rykad Minoris Triumph.',
+        badge: 'EXPANSION TIMING',
         accent: 'amber',
       },
     };
 
+    const ACT1_STATE_MATRIX = [
+      {
+        destination: 'Eurac V',
+        sub: '(Navis Nobilite Station)',
+        first: 'Best: Cassia’s servants (including Uve) survive; salvage station for +2 Profit Factor; fight rebel soldiers.',
+        second: 'Only Cassia’s chief servant (Uve) survives; fight mutants instead of rebels; lose the +2 Profit Factor salvage.',
+        third: 'All of Cassia’s servants die and are replaced by your rough ship crew on the bridge.',
+      },
+      {
+        destination: 'Rykadi Philia',
+        sub: '(Prison Planetoid)',
+        first: 'Evayne Winterscale is unharmed and fights alongside you in the Warden battle; +3 Profit Factor.',
+        second: 'Evayne Winterscale is wounded and strapped to a torture table, but survives; still grants +3 Profit Factor.',
+        third: 'Evayne Winterscale is dead when you reach the Warden.',
+      },
+      {
+        destination: 'Rykad Minoris',
+        sub: '(Capital Planet)',
+        first: 'Private Camille Regias (the lone trooper at the landing zone) is loyal and helps you; AA gun crew can be persuaded.',
+        second: 'Same loyal trooper state if visited before either Eurac V or Rykadi Philia finishes.',
+        third: 'Private Regias is dead—a Chaos traitor wearing his uniform tries to lure you into an ambush, and the AA crew is hostile.',
+      },
+    ];
+
     const STATIC_CARDS = [
-      // -----------------------------------------------------------------------
-      // 1. CREATION & AUDIT
-      // -----------------------------------------------------------------------
+      // =======================================================================
+      // TAB 1: BUILD & PROGRESSION — CREATION & AUDIT
+      // =======================================================================
       {
         id: 'audit-slot-alignment',
-        category: 'audit',
+        tab: 'build',
+        section: 'audit',
         accent: 'indigo',
         levelTag: 'AUDIT 01',
         sourceTag: 'SLOT ALIGNMENT',
@@ -629,7 +803,7 @@
         title: '1. Exact Vanilla Slot Alignment (Levels 1–35)',
         summary: 'Every pick matches the exact slot type on the vanilla progression bar (Archetype vs. Common Skill, Archetype vs. Common Talent, Selectable Ability).',
         bullets: [
-          'Tier 1 Unrestricted Skill Limit: Tier 1 only grants ONE unrestricted Common Skill slot at Level 14 (dedicated to Persuasion).',
+          'Tier 1 Unrestricted Skill Limit: Tier 1 only gives ONE unrestricted Common Skill slot at Level 14 (dedicated to Persuasion).',
           'Restricted Archetype Skills: Levels 2, 7, and 12 are restricted Archetype Skills—all invested into Medicae (switching to Weapon Skill scaling at Level 4 via Death Warden).',
           'Zero illegal cross-bucket picks anywhere from Level 1 through Level 35.'
         ],
@@ -637,7 +811,8 @@
       },
       {
         id: 'audit-commerce-40',
-        category: 'audit',
+        tab: 'build',
+        section: 'audit',
         accent: 'cyan',
         levelTag: 'AUDIT 02',
         sourceTag: 'COMMERCE 40',
@@ -653,7 +828,8 @@
       },
       {
         id: 'audit-prereq-timing',
-        category: 'audit',
+        tab: 'build',
+        section: 'audit',
         accent: 'amber',
         levelTag: 'AUDIT 03',
         sourceTag: 'PREREQUISITES',
@@ -669,7 +845,8 @@
       },
       {
         id: 'creation-summary',
-        category: 'audit',
+        tab: 'build',
+        section: 'audit',
         accent: 'emerald',
         levelTag: 'CREATION',
         sourceTag: 'PLEASURE WORLD',
@@ -684,15 +861,16 @@
           'Starting Characteristics: Weapon Skill 40 (+10), Fellowship 45 (+10 +5), Willpower 45 (+10 +5); all other stats at 30.',
           'Weapon Loadout: 1H Force Sword + Psyker Staff (via Sword or Gun and Sorcery + Battle Sorcerer), or Single 1H Force Sword with Staff in Weapon Set 2 (pulling Pulse of Life & Warp Sense into Lvl 5 & 8).'
         ],
-        deepDive: 'Use the Loadout Variant Switcher in the header or banner above to toggle Levels 5 & 8 and the Off-Hand Staff gear card between Dual-Wield and Single 1H Force Sword.'
+        deepDive: 'Use the Loadout Variant Switcher above to toggle Levels 5 & 8 and the Off-Hand Staff gear card between Dual-Wield and Single 1H Force Sword.'
       },
 
-      // -----------------------------------------------------------------------
-      // 2A. TIER 1: BLADEDANCER (LEVELS 1–15)
-      // -----------------------------------------------------------------------
+      // =======================================================================
+      // TAB 1: BUILD & PROGRESSION — TIER 1: BLADEDANCER (LEVELS 1–15)
+      // =======================================================================
       {
         id: 'lv-01',
-        category: 'tier1',
+        tab: 'build',
+        section: 'tier1',
         accent: 'indigo',
         levelTag: 'LV 01',
         sourceTag: 'CREATION (FIXED)',
@@ -707,11 +885,13 @@
       },
       {
         id: 'lv-02',
-        category: 'tier1',
+        tab: 'build',
+        section: 'tier1',
+        isMilestone: true,
         accent: 'indigo',
         levelTag: 'LV 02',
         sourceTag: 'ARCHETYPE SKILL (RESTRICTED)',
-        typeTag: 'SKILL',
+        typeTag: 'SKILL MILESTONE',
         title: 'Medicae (Already Picked)',
         summary: 'Best restricted class skill on Bladedancer; switches to Weapon Skill scaling at Level 4.',
         bullets: [
@@ -722,7 +902,8 @@
       },
       {
         id: 'lv-03',
-        category: 'tier1',
+        tab: 'build',
+        section: 'tier1',
         accent: 'indigo',
         levelTag: 'LV 03',
         sourceTag: 'CORE ABILITY II (FIXED)',
@@ -736,7 +917,8 @@
       },
       {
         id: 'lv-04',
-        category: 'tier1',
+        tab: 'build',
+        section: 'tier1',
         accent: 'emerald',
         levelTag: 'LV 04',
         sourceTag: 'HEROIC ACT + ARCHETYPE TALENT',
@@ -751,7 +933,9 @@
       },
       {
         id: 'lv-05',
-        category: 'tier1',
+        tab: 'build',
+        section: 'tier1',
+        isMilestone: true,
         accent: 'cyan',
         levelTag: 'LV 05',
         sourceTag: 'COMMON TALENT + STAT',
@@ -767,7 +951,9 @@
       },
       {
         id: 'lv-05-single',
-        category: 'tier1',
+        tab: 'build',
+        section: 'tier1',
+        isMilestone: true,
         accent: 'cyan',
         levelTag: 'LV 05',
         sourceTag: 'COMMON TALENT + STAT',
@@ -783,7 +969,8 @@
       },
       {
         id: 'lv-06',
-        category: 'tier1',
+        tab: 'build',
+        section: 'tier1',
         accent: 'amber',
         levelTag: 'LV 06',
         sourceTag: 'SELECTABLE ABILITY',
@@ -798,7 +985,9 @@
       },
       {
         id: 'lv-07',
-        category: 'tier1',
+        tab: 'build',
+        section: 'tier1',
+        isMilestone: true,
         accent: 'indigo',
         levelTag: 'LV 07',
         sourceTag: 'ARCHETYPE SKILL + ARCHETYPE TALENT',
@@ -813,7 +1002,9 @@
       },
       {
         id: 'lv-08',
-        category: 'tier1',
+        tab: 'build',
+        section: 'tier1',
+        isMilestone: true,
         accent: 'cyan',
         levelTag: 'LV 08',
         sourceTag: 'COMMON TALENT + STAT',
@@ -829,7 +1020,9 @@
       },
       {
         id: 'lv-08-single',
-        category: 'tier1',
+        tab: 'build',
+        section: 'tier1',
+        isMilestone: true,
         accent: 'cyan',
         levelTag: 'LV 08',
         sourceTag: 'COMMON TALENT + STAT',
@@ -845,7 +1038,8 @@
       },
       {
         id: 'lv-09',
-        category: 'tier1',
+        tab: 'build',
+        section: 'tier1',
         accent: 'indigo',
         levelTag: 'LV 09',
         sourceTag: 'HEROIC ACT UPGRADE I',
@@ -859,7 +1053,9 @@
       },
       {
         id: 'lv-10',
-        category: 'tier1',
+        tab: 'build',
+        section: 'tier1',
+        isMilestone: true,
         accent: 'amber',
         levelTag: 'LV 10',
         sourceTag: 'COMMON TALENT + STAT',
@@ -874,7 +1070,8 @@
       },
       {
         id: 'lv-11',
-        category: 'tier1',
+        tab: 'build',
+        section: 'tier1',
         accent: 'amber',
         levelTag: 'LV 11',
         sourceTag: 'SELECTABLE ABILITY',
@@ -889,7 +1086,9 @@
       },
       {
         id: 'lv-12',
-        category: 'tier1',
+        tab: 'build',
+        section: 'tier1',
+        isMilestone: true,
         accent: 'indigo',
         levelTag: 'LV 12',
         sourceTag: 'ARCHETYPE SKILL + ARCHETYPE TALENT',
@@ -904,7 +1103,9 @@
       },
       {
         id: 'lv-13',
-        category: 'tier1',
+        tab: 'build',
+        section: 'tier1',
+        isMilestone: true,
         accent: 'cyan',
         levelTag: 'LV 13',
         sourceTag: 'COMMON TALENT + STAT',
@@ -919,7 +1120,9 @@
       },
       {
         id: 'lv-14',
-        category: 'tier1',
+        tab: 'build',
+        section: 'tier1',
+        isMilestone: true,
         accent: 'emerald',
         levelTag: 'LV 14',
         sourceTag: 'COMMON SKILL (ANY) + ARCHETYPE TALENT',
@@ -934,7 +1137,8 @@
       },
       {
         id: 'lv-15',
-        category: 'tier1',
+        tab: 'build',
+        section: 'tier1',
         accent: 'indigo',
         levelTag: 'LV 15',
         sourceTag: 'HEROIC ACT UPGRADE II',
@@ -947,12 +1151,13 @@
         deepDive: 'At Level 16, Executioner unlocks Where It Hurts and Carnival of Misery.'
       },
 
-      // -----------------------------------------------------------------------
-      // 2B. TIER 2: EXECUTIONER (LEVELS 16–35)
-      // -----------------------------------------------------------------------
+      // =======================================================================
+      // TAB 1: BUILD & PROGRESSION — TIER 2: EXECUTIONER (LEVELS 16–35)
+      // =======================================================================
       {
         id: 'lv-16',
-        category: 'tier2',
+        tab: 'build',
+        section: 'tier2',
         accent: 'emerald',
         levelTag: 'LV 16',
         sourceTag: 'TIER 2 UNLOCK (FIXED)',
@@ -967,7 +1172,9 @@
       },
       {
         id: 'lv-17',
-        category: 'tier2',
+        tab: 'build',
+        section: 'tier2',
+        isMilestone: true,
         accent: 'cyan',
         levelTag: 'LV 17',
         sourceTag: 'COMMON SKILL (ANY) + STAT',
@@ -982,7 +1189,8 @@
       },
       {
         id: 'lv-18',
-        category: 'tier2',
+        tab: 'build',
+        section: 'tier2',
         accent: 'amber',
         levelTag: 'LV 18',
         sourceTag: 'SELECTABLE ABILITY',
@@ -997,7 +1205,8 @@
       },
       {
         id: 'lv-19',
-        category: 'tier2',
+        tab: 'build',
+        section: 'tier2',
         accent: 'emerald',
         levelTag: 'LV 19',
         sourceTag: 'EXECUTIONER TALENT + COMMON TALENT',
@@ -1012,7 +1221,8 @@
       },
       {
         id: 'lv-20',
-        category: 'tier2',
+        tab: 'build',
+        section: 'tier2',
         accent: 'amber',
         levelTag: 'LV 20',
         sourceTag: 'EXECUTIONER TALENT + COMMON TALENT',
@@ -1027,7 +1237,8 @@
       },
       {
         id: 'lv-21',
-        category: 'tier2',
+        tab: 'build',
+        section: 'tier2',
         accent: 'amber',
         levelTag: 'LV 21',
         sourceTag: 'EXECUTIONER TALENT + COMMON TALENT',
@@ -1042,7 +1253,8 @@
       },
       {
         id: 'lv-22',
-        category: 'tier2',
+        tab: 'build',
+        section: 'tier2',
         accent: 'amber',
         levelTag: 'LV 22',
         sourceTag: 'SELECTABLE ABILITY',
@@ -1057,7 +1269,9 @@
       },
       {
         id: 'lv-23',
-        category: 'tier2',
+        tab: 'build',
+        section: 'tier2',
+        isMilestone: true,
         accent: 'indigo',
         levelTag: 'LV 23',
         sourceTag: 'ARCHETYPE SKILL + STAT',
@@ -1072,7 +1286,8 @@
       },
       {
         id: 'lv-24',
-        category: 'tier2',
+        tab: 'build',
+        section: 'tier2',
         accent: 'cyan',
         levelTag: 'LV 24',
         sourceTag: 'EXECUTIONER TALENT + COMMON TALENT',
@@ -1088,7 +1303,8 @@
       },
       {
         id: 'lv-25',
-        category: 'tier2',
+        tab: 'build',
+        section: 'tier2',
         accent: 'cyan',
         levelTag: 'LV 25',
         sourceTag: 'EXECUTIONER TALENT + COMMON TALENT',
@@ -1103,7 +1319,9 @@
       },
       {
         id: 'lv-26',
-        category: 'tier2',
+        tab: 'build',
+        section: 'tier2',
+        isMilestone: true,
         accent: 'emerald',
         levelTag: 'LV 26',
         sourceTag: 'COMMON SKILL (ANY) + COMMON TALENT',
@@ -1118,7 +1336,8 @@
       },
       {
         id: 'lv-27',
-        category: 'tier2',
+        tab: 'build',
+        section: 'tier2',
         accent: 'emerald',
         levelTag: 'LV 27',
         sourceTag: 'HEROIC ACT UPGRADE I',
@@ -1132,7 +1351,9 @@
       },
       {
         id: 'lv-28',
-        category: 'tier2',
+        tab: 'build',
+        section: 'tier2',
+        isMilestone: true,
         accent: 'indigo',
         levelTag: 'LV 28',
         sourceTag: 'COMMON SKILL (ANY) + STAT',
@@ -1147,7 +1368,8 @@
       },
       {
         id: 'lv-29',
-        category: 'tier2',
+        tab: 'build',
+        section: 'tier2',
         accent: 'emerald',
         levelTag: 'LV 29',
         sourceTag: 'EXECUTIONER TALENT + COMMON TALENT',
@@ -1162,7 +1384,8 @@
       },
       {
         id: 'lv-30',
-        category: 'tier2',
+        tab: 'build',
+        section: 'tier2',
         accent: 'amber',
         levelTag: 'LV 30',
         sourceTag: 'SELECTABLE ABILITY + COMMON TALENT',
@@ -1177,7 +1400,9 @@
       },
       {
         id: 'lv-31',
-        category: 'tier2',
+        tab: 'build',
+        section: 'tier2',
+        isMilestone: true,
         accent: 'cyan',
         levelTag: 'LV 31',
         sourceTag: 'ARCHETYPE SKILL + COMMON TALENT',
@@ -1192,7 +1417,8 @@
       },
       {
         id: 'lv-32',
-        category: 'tier2',
+        tab: 'build',
+        section: 'tier2',
         accent: 'amber',
         levelTag: 'LV 32',
         sourceTag: 'EXECUTIONER TALENT + COMMON TALENT',
@@ -1207,7 +1433,9 @@
       },
       {
         id: 'lv-33',
-        category: 'tier2',
+        tab: 'build',
+        section: 'tier2',
+        isMilestone: true,
         accent: 'indigo',
         levelTag: 'LV 33',
         sourceTag: 'ARCHETYPE SKILL + STAT',
@@ -1222,7 +1450,9 @@
       },
       {
         id: 'lv-34',
-        category: 'tier2',
+        tab: 'build',
+        section: 'tier2',
+        isMilestone: true,
         accent: 'cyan',
         levelTag: 'LV 34',
         sourceTag: 'COMMON SKILL (ANY) + COMMON TALENT',
@@ -1237,7 +1467,8 @@
       },
       {
         id: 'lv-35',
-        category: 'tier2',
+        tab: 'build',
+        section: 'tier2',
         accent: 'emerald',
         levelTag: 'LV 35',
         sourceTag: 'HEROIC ACT UPGRADE II',
@@ -1250,12 +1481,130 @@
         deepDive: 'Clears entire late-game encounters in a single Heroic Act.'
       },
 
-      // -----------------------------------------------------------------------
-      // 3. GEAR, ACCESSORIES & AUGMENTS (ACTS 1–4)
-      // -----------------------------------------------------------------------
+      // =======================================================================
+      // TAB 1: BUILD & PROGRESSION — EXPANDED ARCHETYPES PRIORITY QUEUES
+      // =======================================================================
+      {
+        id: 'queue-how-it-works',
+        tab: 'build',
+        section: 'queue',
+        accent: 'indigo',
+        levelTag: 'MOD MECHANIC',
+        sourceTag: 'EXPANDED ARCHETYPES',
+        typeTag: 'INJECTION TIMING',
+        title: 'When & How Expanded Archetypes Adds Extra Talents & Skills',
+        summary: 'Expanded Archetypes (jonHinkerton) injects extra progression slots directly into the Tier 1 and Tier 2 level-up tracks (visible on your archetype preview bar in-game).',
+        bullets: [
+          'Tier 1 (Levels 1–15): Typically adds 2 extra Common Talent slots (injected alongside mid-tier levels such as Levels 7 and 12) and 1–2 extra unrestricted Skill advancements (around Levels 6 and 11), plus expands class skill access.',
+          'Tier 2 (Levels 16–35): Typically adds 2–3 extra Common Talent slots (injected around Levels 18, 23, and 28) and 2 extra unrestricted Skill advancements across the 20-level bracket.',
+          'Whenever one of these extra slots appears on your level-up bar, grab the next available pick from the Priority Queues below.'
+        ],
+        deepDive: 'Because the audited Level 1–35 table works completely on vanilla slots alone, every Expanded Archetypes bonus slot is pure extra power.'
+      },
+      {
+        id: 'queue-talent-1',
+        tab: 'build',
+        section: 'queue',
+        accent: 'cyan',
+        levelTag: 'TALENT QUEUE #1',
+        sourceTag: 'VON VALANCIUS',
+        typeTag: 'EXTRA COMMON TALENT',
+        title: '1. Warp Sense (Talents of House von Valancius)',
+        summary: 'First priority for your first bonus Common Talent slot: uses Willpower for Awareness and adds Willpower bonus to Initiative.',
+        bullets: [
+          'Uses Willpower (45 starting) for Awareness trap/loot checks so Perception stays dumped at 30.',
+          'Adds Willpower bonus (+4/+5) directly to Initiative.'
+        ],
+        deepDive: 'Note: If using the Single 1H Force Sword variant, Warp Sense is already taken at Level 8—advance straight to #2 Corpus Conversion.'
+      },
+      {
+        id: 'queue-talent-2',
+        tab: 'build',
+        section: 'queue',
+        accent: 'amber',
+        levelTag: 'TALENT QUEUE #2',
+        sourceTag: 'BIOMANCY PLUS',
+        typeTag: 'EXTRA COMMON TALENT',
+        title: '2. Corpus Conversion (Biomancy Plus)',
+        summary: 'Second priority for bonus Common Talent slots: grants +1 Psy Rating on your next cast after a kill with 0 Veil degradation.',
+        bullets: [
+          'Every kill fuels +1 Psy Rating on your next psychic cast with zero Veil Degradation penalty.',
+          'Scales Fleshcraft Bleeds, Bio-lightning, Sword of Faith, and Immaterial Edge.'
+        ],
+        deepDive: 'Keeps +1 Psy Rating active continuously during multi-kill melee chains.'
+      },
+      {
+        id: 'queue-talent-3',
+        tab: 'build',
+        section: 'queue',
+        accent: 'cyan',
+        levelTag: 'TALENT QUEUE #3',
+        sourceTag: 'VON VALANCIUS',
+        typeTag: 'EXTRA COMMON TALENT',
+        title: '3. Duelist (Talents of House von Valancius)',
+        summary: 'Third priority for bonus Common Talent slots: adds +10 Weapon Skill and +10% Parry when fighting a single adjacent enemy/boss.',
+        bullets: [
+          'Requires Weapon Skill 45 (met at Level 5).',
+          'Adds +10 Weapon Skill (boosting Medicae, Wounds, and Crit Damage) and +10% Parry (triggering Fencing Boots counter-attacks) in boss duels.'
+        ],
+        deepDive: 'Activates automatically once your AoE cleaves and Bio-lightning clear out surrounding minions.'
+      },
+      {
+        id: 'queue-talent-4',
+        tab: 'build',
+        section: 'queue',
+        accent: 'amber',
+        levelTag: 'TALENT QUEUE #4',
+        sourceTag: 'SANCTIC',
+        typeTag: 'EXTRA COMMON TALENT',
+        title: '4. Psalms of Heroes (Sanctic)',
+        summary: 'Fourth priority for bonus Common Talent slots: grants +1 Psy Rating every time an ally activates a Heroic Act.',
+        bullets: [
+          'Synergizes directly with Iconoclast’s Rank 1 Transcend the Potential (which triggers an allied Heroic Act for 0 Momentum on Round 1).',
+          'Stacks uncapped Psy Rating across prolonged boss fights.'
+        ],
+        deepDive: 'Helps an Iconoclast psyker stack high Psy Rating without needing Dogmatic-only gear.'
+      },
+      {
+        id: 'queue-talent-5',
+        tab: 'build',
+        section: 'queue',
+        accent: 'amber',
+        levelTag: 'TALENT QUEUE #5',
+        sourceTag: 'BIOMANCY PLUS',
+        typeTag: 'EXTRA COMMON TALENT',
+        title: '5. Sanguine Siphon (Biomancy Plus)',
+        summary: 'Fifth priority for bonus Common Talent slots: grants another +1 Psy Rating once you reach 10+ stacks.',
+        bullets: [
+          'Stacks alongside Corpus Conversion and Psalms of Heroes for endgame Psy Rating scaling.'
+        ],
+        deepDive: 'Builds rapidly on a multi-hit Bladedancer/Executioner.'
+      },
+      {
+        id: 'queue-skills',
+        tab: 'build',
+        section: 'queue',
+        accent: 'emerald',
+        levelTag: 'SKILL QUEUE #1–2',
+        sourceTag: 'EXPANDED ARCHETYPES',
+        typeTag: 'EXTRA UNRESTRICTED SKILLS',
+        title: 'Extra Unrestricted Skill Queue: Persuasion → Coercion',
+        summary: 'Priority order whenever Expanded Archetypes injects an extra unrestricted Skill advancement (~Levels 6, 11, and Tier 2).',
+        bullets: [
+          '1. Persuasion (until capped at every level).',
+          '2. Commerce (1 rank ONLY if you haven’t hit 40 yet; otherwise Coercion).',
+          '3. Coercion (already boosted +5 at creation by Feat of Greatness).'
+        ],
+        deepDive: 'If an early Tier 1 bonus slot lets you raise Commerce 30 → 40 before Level 17, put Level 17’s unrestricted skill slot into Persuasion instead.'
+      },
+
+      // =======================================================================
+      // TAB 2: GEAR & EQUIPMENT (ACTS 1–4 + AUGMENTS)
+      // =======================================================================
       {
         id: 'gear-double-dip-callout',
-        category: 'gear',
+        tab: 'gear',
+        section: 'gear',
         act: 'all',
         gearSubgroup: '0. Stat Double-Dipping & Mod Vendor Pools',
         accent: 'indigo',
@@ -1270,10 +1619,10 @@
         ],
         deepDive: 'Check faction traders on Footfall and Dargonus regularly—Armoury of the Expanse and Psykers of the Expanse populate early and mid-game Force Swords, light duelist coats, and Biomancy staves.'
       },
-      // 3.1 WEAPONS
       {
         id: 'gear-wep-act1',
-        category: 'gear',
+        tab: 'gear',
+        section: 'gear',
         act: 'act1',
         gearSubgroup: '1. Weapons (1H Force Sword + Off-Hand Staff)',
         accent: 'cyan',
@@ -1291,7 +1640,8 @@
       },
       {
         id: 'gear-wep-act2',
-        category: 'gear',
+        tab: 'gear',
+        section: 'gear',
         act: 'act2',
         gearSubgroup: '1. Weapons (1H Force Sword + Off-Hand Staff)',
         accent: 'cyan',
@@ -1308,7 +1658,8 @@
       },
       {
         id: 'gear-wep-act34',
-        category: 'gear',
+        tab: 'gear',
+        section: 'gear',
         act: 'act34',
         gearSubgroup: '1. Weapons (1H Force Sword + Off-Hand Staff)',
         accent: 'cyan',
@@ -1325,7 +1676,8 @@
       },
       {
         id: 'gear-staff-offhand',
-        category: 'gear',
+        tab: 'gear',
+        section: 'gear',
         act: 'all',
         gearSubgroup: '1. Weapons (1H Force Sword + Off-Hand Staff)',
         accent: 'amber',
@@ -1343,10 +1695,10 @@
         dynamicNoteSingle: 'WEAPON SET 2 MODE: Kept in Weapon Set 2 while your off-hand stays empty (Levels 5 & 8 use Pulse of Life and Warp Sense instead).',
         deepDive: 'Sanctified Staff is especially potent because Emperor’s Wrath scales off your massive Fellowship/Resolve and counts as a damaging psychic power for Battle Sorcerer.'
       },
-      // 3.2 HEAD SLOT
       {
         id: 'gear-head-ghost',
-        category: 'gear',
+        tab: 'gear',
+        section: 'gear',
         act: 'act2',
         gearSubgroup: '2. Head Slot (Iconoclast Adjustment)',
         accent: 'rose',
@@ -1363,7 +1715,8 @@
       },
       {
         id: 'gear-head-circlet',
-        category: 'gear',
+        tab: 'gear',
+        section: 'gear',
         act: 'act2',
         gearSubgroup: '2. Head Slot (Iconoclast Adjustment)',
         accent: 'indigo',
@@ -1378,10 +1731,10 @@
         ],
         deepDive: 'Keep a Noble Circlet in your inventory alongside Noble Silk Mantle for high-stakes narrative checks.'
       },
-      // 3.3 ARMOR, BOOTS, GLOVES & CLOAK
       {
         id: 'gear-armor-light',
-        category: 'gear',
+        tab: 'gear',
+        section: 'gear',
         act: 'act2',
         gearSubgroup: '3. Armor, Boots, Gloves & Cloak',
         accent: 'amber',
@@ -1399,7 +1752,8 @@
       },
       {
         id: 'gear-boots-fencing',
-        category: 'gear',
+        tab: 'gear',
+        section: 'gear',
         act: 'act1',
         gearSubgroup: '3. Armor, Boots, Gloves & Cloak',
         accent: 'emerald',
@@ -1416,7 +1770,8 @@
       },
       {
         id: 'gear-gloves',
-        category: 'gear',
+        tab: 'gear',
+        section: 'gear',
         act: 'act2',
         gearSubgroup: '3. Armor, Boots, Gloves & Cloak',
         accent: 'cyan',
@@ -1433,7 +1788,8 @@
       },
       {
         id: 'gear-cloak',
-        category: 'gear',
+        tab: 'gear',
+        section: 'gear',
         act: 'act2',
         gearSubgroup: '3. Armor, Boots, Gloves & Cloak',
         accent: 'indigo',
@@ -1448,10 +1804,10 @@
         ],
         deepDive: 'Zero-effort bag swap alongside Noble Circlets whenever a high-difficulty Persuasion or Lore check approaches.'
       },
-      // 3.4 AMULETS & RINGS
       {
         id: 'gear-amulets-medicae',
-        category: 'gear',
+        tab: 'gear',
+        section: 'gear',
         act: 'act2',
         gearSubgroup: '4. Amulets & Rings (High-Value Stat Multipliers)',
         accent: 'emerald',
@@ -1468,7 +1824,8 @@
       },
       {
         id: 'gear-rings-signets',
-        category: 'gear',
+        tab: 'gear',
+        section: 'gear',
         act: 'act1',
         gearSubgroup: '4. Amulets & Rings (High-Value Stat Multipliers)',
         accent: 'cyan',
@@ -1483,11 +1840,11 @@
         ],
         deepDive: 'Fill both ring slots with your highest +Fellowship / +Resolve signets and never take them off.'
       },
-      // 3.5 PRIORITY AUGMENTS
       {
         id: 'gear-aug-rites-cap',
-        category: 'gear',
-        act: 'act1',
+        tab: 'gear',
+        section: 'gear',
+        act: 'augments',
         gearSubgroup: '5. Priority Augments (Augments of House von Valancius)',
         accent: 'rose',
         levelTag: 'ACTS 1–2+',
@@ -1504,8 +1861,9 @@
       },
       {
         id: 'gear-aug-slots',
-        category: 'gear',
-        act: 'act2',
+        tab: 'gear',
+        section: 'gear',
+        act: 'augments',
         gearSubgroup: '5. Priority Augments (Augments of House von Valancius)',
         accent: 'cyan',
         levelTag: 'ACTS 1–4',
@@ -1521,128 +1879,282 @@
         deepDive: 'Always verify the drawback line on every implant so you never equip a Visceral or Psykanic organ that penalizes Fellowship.'
       },
 
-      // -----------------------------------------------------------------------
-      // 4. EXPANDED ARCHETYPES PRIORITY QUEUES
-      // -----------------------------------------------------------------------
+      // =======================================================================
+      // TAB 3: ACT 1 ROUTE & DLCS — SECTION A: STANDARD OPTIMAL ROUTE
+      // =======================================================================
       {
-        id: 'queue-how-it-works',
-        category: 'queue',
-        accent: 'indigo',
-        levelTag: 'MOD MECHANIC',
-        sourceTag: 'EXPANDED ARCHETYPES',
-        typeTag: 'INJECTION TIMING',
-        title: 'When & How Expanded Archetypes Adds Extra Talents & Skills',
-        summary: 'Expanded Archetypes (jonHinkerton) injects extra progression slots directly into the Tier 1 and Tier 2 level-up tracks (visible on your archetype preview bar in-game).',
-        bullets: [
-          'Tier 1 (Levels 1–15): Typically adds 2 extra Common Talent slots (injected alongside mid-tier levels such as Levels 7 and 12) and 1–2 extra unrestricted Skill advancements (around Levels 6 and 11), plus expands class skill access.',
-          'Tier 2 (Levels 16–35): Typically adds 2–3 extra Common Talent slots (injected around Levels 18, 23, and 28) and 2 extra unrestricted Skill advancements across the 20-level bracket.',
-          'Whenever one of these extra slots appears on your level-up bar, grab the next available pick from the Priority Queues below.'
-        ],
-        deepDive: 'Because the audited Level 1–35 table works completely on vanilla slots alone, every Expanded Archetypes bonus slot is pure extra power.'
-      },
-      {
-        id: 'queue-talent-1',
-        category: 'queue',
-        accent: 'cyan',
-        levelTag: 'TALENT QUEUE #1',
-        sourceTag: 'VON VALANCIUS',
-        typeTag: 'EXTRA COMMON TALENT',
-        title: '1. Warp Sense (Talents of House von Valancius)',
-        summary: 'First priority for your first bonus Common Talent slot: uses Willpower for Awareness and adds Willpower bonus to Initiative.',
-        bullets: [
-          'Uses Willpower (45 starting) for Awareness trap/loot checks so Perception stays dumped at 30.',
-          'Adds Willpower bonus (+4/+5) directly to Initiative.'
-        ],
-        deepDive: 'Note: If using the Single 1H Force Sword variant, Warp Sense is already taken at Level 8—advance straight to #2 Corpus Conversion.'
-      },
-      {
-        id: 'queue-talent-2',
-        category: 'queue',
-        accent: 'amber',
-        levelTag: 'TALENT QUEUE #2',
-        sourceTag: 'BIOMANCY PLUS',
-        typeTag: 'EXTRA COMMON TALENT',
-        title: '2. Corpus Conversion (Biomancy Plus)',
-        summary: 'Second priority for bonus Common Talent slots: grants +1 Psy Rating on your next cast after a kill with 0 Veil degradation.',
-        bullets: [
-          'Every kill fuels +1 Psy Rating on your next psychic cast with zero Veil Degradation penalty.',
-          'Scales Fleshcraft Bleeds, Bio-lightning, Sword of Faith, and Immaterial Edge.'
-        ],
-        deepDive: 'Keeps +1 Psy Rating active continuously during multi-kill melee chains.'
-      },
-      {
-        id: 'queue-talent-3',
-        category: 'queue',
-        accent: 'cyan',
-        levelTag: 'TALENT QUEUE #3',
-        sourceTag: 'VON VALANCIUS',
-        typeTag: 'EXTRA COMMON TALENT',
-        title: '3. Duelist (Talents of House von Valancius)',
-        summary: 'Third priority for bonus Common Talent slots: adds +10 Weapon Skill and +10% Parry when fighting a single adjacent enemy/boss.',
-        bullets: [
-          'Requires Weapon Skill 45 (met at Level 5).',
-          'Adds +10 Weapon Skill (boosting Medicae, Wounds, and Crit Damage) and +10% Parry (triggering Fencing Boots counter-attacks) in boss duels.'
-        ],
-        deepDive: 'Activates automatically once your AoE cleaves and Bio-lightning clear out surrounding minions.'
-      },
-      {
-        id: 'queue-talent-4',
-        category: 'queue',
-        accent: 'amber',
-        levelTag: 'TALENT QUEUE #4',
-        sourceTag: 'SANCTIC',
-        typeTag: 'EXTRA COMMON TALENT',
-        title: '4. Psalms of Heroes (Sanctic)',
-        summary: 'Fourth priority for bonus Common Talent slots: grants +1 Psy Rating every time an ally activates a Heroic Act.',
-        bullets: [
-          'Synergizes directly with Iconoclast’s Rank 1 Transcend the Potential (which triggers an allied Heroic Act for 0 Momentum on Round 1).',
-          'Stacks uncapped Psy Rating across prolonged boss fights.'
-        ],
-        deepDive: 'Helps an Iconoclast psyker stack high Psy Rating without needing Dogmatic-only gear.'
-      },
-      {
-        id: 'queue-talent-5',
-        category: 'queue',
-        accent: 'amber',
-        levelTag: 'TALENT QUEUE #5',
-        sourceTag: 'BIOMANCY PLUS',
-        typeTag: 'EXTRA COMMON TALENT',
-        title: '5. Sanguine Siphon (Biomancy Plus)',
-        summary: 'Fifth priority for bonus Common Talent slots: grants another +1 Psy Rating once you reach 10+ stacks.',
-        bullets: [
-          'Stacks alongside Corpus Conversion and Psalms of Heroes for endgame Psy Rating scaling.'
-        ],
-        deepDive: 'Builds rapidly on a multi-hit Bladedancer/Executioner.'
-      },
-      {
-        id: 'queue-skills',
-        category: 'queue',
+        id: 'route-std-1',
+        tab: 'route',
+        section: 'standard',
         accent: 'emerald',
-        levelTag: 'SKILL QUEUE #1–2',
-        sourceTag: 'EXPANDED ARCHETYPES',
-        typeTag: 'EXTRA UNRESTRICTED SKILLS',
-        title: 'Extra Unrestricted Skill Queue: Persuasion → Coercion',
-        summary: 'Priority order whenever Expanded Archetypes injects an extra unrestricted Skill advancement (~Levels 6, 11, and Tier 2).',
+        levelTag: 'STEP 1 • 1ST',
+        sourceTag: 'EURAC V',
+        typeTag: 'NAVIS NOBILITE STATION',
+        title: '1st — Eurac V (Navis Nobilite Station) [+2 Profit Factor]',
+        summary: 'Recruit Cassia immediately, keep all of her attendants (including Uve) alive, and salvage the station for +2 Profit Factor.',
         bullets: [
-          '1. Persuasion (until capped at every level).',
-          '2. Commerce (1 rank ONLY if you haven’t hit 40 yet; otherwise Coercion).',
-          '3. Coercion (already boosted +5 at creation by Feat of Greatness).'
+          'Why first: Recruiting Cassia immediately gives you a Navigator/Officer who effortlessly covers Awareness and Lore checks while feeding extra turns to your Rogue Trader.',
+          'Attendants & Profit Factor: Doing Eurac V first keeps all of Cassia’s attendants alive and unlocks the post-mission option to strip the station for +2 Profit Factor.',
+          'Bonus Loot: Remember to grab Fencing Boots here for free Parry counter-attacks.'
         ],
-        deepDive: 'If an early Tier 1 bonus slot lets you raise Commerce 30 → 40 before Level 17, put Level 17’s unrestricted skill slot into Persuasion instead.'
+        deepDive: 'Visiting Eurac V first spawns standard rebel soldiers rather than mutants and preserves Cassia’s entire bridge retinue.'
+      },
+      {
+        id: 'route-std-2',
+        tab: 'route',
+        section: 'standard',
+        accent: 'cyan',
+        levelTag: 'STEP 2 • 2ND',
+        sourceTag: 'RYKADI PHILIA',
+        typeTag: 'THE PRISON PLANETOID',
+        title: '2nd — Rykadi Philia (The Prison Planetoid) [+3 Profit Factor]',
+        summary: 'Evayne Winterscale’s shuttle arrived just ahead of you—rescue him from the Warden’s torture table in time to save his life and earn +3 Profit Factor.',
+        bullets: [
+          'Why second: Because you went here second rather than last, Evayne has been captured and tortured by the Warden, but you arrive in time to save his life.',
+          'Rewards: Earns +3 Profit Factor and keeps your political leverage with the Winterscale dynasty intact for Act 2+.'
+        ],
+        deepDive: 'If visited 3rd (last), Evayne Winterscale is already dead when you reach the Warden.'
+      },
+      {
+        id: 'route-std-3',
+        tab: 'route',
+        section: 'standard',
+        accent: 'rose',
+        levelTag: 'STEP 3 • 3RD',
+        sourceTag: 'RYKAD MINORIS',
+        typeTag: 'CAPITAL PLANET + PONR',
+        title: '3rd — Rykad Minoris (Capital Planet) & Triumph Point of No Return',
+        summary: 'Tackle Act 1’s hardest multi-stage fights with a full 6-person squad, expose the traitor in Private Regias’s uniform, and delay the Triumph until all side quests are done.',
+        bullets: [
+          'Why last: Rykad Minoris has by far the hardest multi-stage fights in Act 1, so tackling it with a full 6-person squad makes a huge difference.',
+          'Landing Zone Ambush: When you meet Private Regias near the landing zone, pass the awareness/dialogue check to expose him as a Chaos traitor wearing the dead soldier’s uniform (AA crew is hostile).',
+          '⚠ CRUCIAL POINT OF NO RETURN: After rescuing Pasqal and Heinrix (at the Electrodynamic Cenobium), return to Governor Medineh and tell him "I still have unfinished business" before starting the Triumph ceremony. Starting the Triumph immediately locks you into the Act 1 finale and closes all remaining Act 1 side quests and faction vendors.'
+        ],
+        deepDive: 'Always tell Governor Medineh "I still have unfinished business" until you have cleared every Act 1 rumor, system anomaly, and DLC mission.'
+      },
+
+      // =======================================================================
+      // TAB 3: ACT 1 ROUTE & DLCS — SECTION B: BEST OF BOTH WORLDS TRICK
+      // =======================================================================
+      {
+        id: 'route-bobw-1',
+        tab: 'route',
+        section: 'bothworlds',
+        accent: 'cyan',
+        levelTag: 'TRICK STEP 1',
+        sourceTag: 'EURAC V (PART 1)',
+        typeTag: 'LOCK STATE EARLY',
+        title: '1. Land on Eurac V First, Craft Elevator Rod & Turn Back',
+        summary: 'Clear the lower floor of Eurac V and craft the elevator control rod—do NOT ride the elevator up or hand the rod to Felek. Return to your voidship.',
+        bullets: [
+          'Landing on Eurac V first locks in Cassia’s full retinue (including Uve) alive and standard rebel enemies.',
+          'Stop right after crafting the elevator control rod on the lower floor and return to your voidship.'
+        ],
+        deepDive: 'Because you have not completed Eurac V yet, the game’s completed-planet counter remains at 0.'
+      },
+      {
+        id: 'route-bobw-2',
+        tab: 'route',
+        section: 'bothworlds',
+        accent: 'emerald',
+        levelTag: 'TRICK STEP 2',
+        sourceTag: 'RYKADI PHILIA',
+        typeTag: 'COMPLETE FULL PLANET',
+        title: '2. Travel to Rykadi Philia & Complete the Entire Prison Planetoid',
+        summary: 'Evayne Winterscale will be completely unharmed and fight beside you against the Warden (+3 Profit Factor).',
+        bullets: [
+          'With 0 planets completed, Rykadi Philia loads in its "Visited 1st" state.',
+          'Evayne Winterscale is unharmed, fights alongside your party against the Warden, and grants +3 Profit Factor.'
+        ],
+        deepDive: 'Completing Rykadi Philia does not alter the already-generated lower/upper Eurac V state.'
+      },
+      {
+        id: 'route-bobw-3',
+        tab: 'route',
+        section: 'bothworlds',
+        accent: 'cyan',
+        levelTag: 'TRICK STEP 3',
+        sourceTag: 'EURAC V (PART 2)',
+        typeTag: 'CLAIM CASSIA +2 PF',
+        title: '3. Return to Eurac V, Take Elevator Up & Claim +2 Profit Factor',
+        summary: 'Ride the elevator up, recruit Cassia with all of her servants alive, and salvage the station for +2 Profit Factor.',
+        bullets: [
+          'All of Cassia’s attendants remain alive despite completing Rykadi Philia first.',
+          'Unlocks the +2 Profit Factor station salvage option.'
+        ],
+        deepDive: 'Gives you both unharmed Evayne Winterscale and Cassia’s full retinue +2 Profit Factor.'
+      },
+
+      // =======================================================================
+      // TAB 3: ACT 1 ROUTE & DLCS — SECTION C: ALL THREE BEST OUTCOMES
+      // =======================================================================
+      {
+        id: 'route-all3-1',
+        tab: 'route',
+        section: 'allthree',
+        accent: 'indigo',
+        levelTag: 'SEQ STEP 1',
+        sourceTag: 'EURAC V (0 DONE)',
+        typeTag: 'LOCK CASSIA RETINUE',
+        title: '1st — Land on Eurac V (0 Planets Completed)',
+        summary: 'Locks in Cassia’s entire retinue (including Uve) alive and standard rebels; clear lower floor, craft elevator control rod, and return to ship.',
+        bullets: [
+          'What it locks in: Cassia’s entire retinue (including her chief servant Uve) spawns alive, and you face standard rebels rather than mutants.',
+          'Where to stop: Clear the lower floor and craft the elevator control rod, then turn back before riding the elevator up and return to your voidship.'
+        ],
+        deepDive: 'Planet narrative states are locked at the moment you first land based on how many major planets are fully completed (0).'
+      },
+      {
+        id: 'route-all3-2',
+        tab: 'route',
+        section: 'allthree',
+        accent: 'indigo',
+        levelTag: 'SEQ STEP 2',
+        sourceTag: 'RYKAD MINORIS (0 DONE)',
+        typeTag: 'LOCK STARPORT & REGIAS',
+        title: '2nd — Land on Rykad Minoris (0 Planets Completed)',
+        summary: 'Locks in the uncorrupted Starport (real Private Camille Regias + loyal AA gun crew); clear landing ambush & AA battery (~5 min), then return to ship.',
+        bullets: [
+          'What it locks in: The Starport loads in its uncorrupted state, so the real Private Camille Regias greets you at the landing pad instead of the Chaos impostor, and the Anti-Aircraft (AA) gun crew is still loyal.',
+          'Where to stop: Fight through the immediate landing-pad ambush and secure the AA gun battery right next to it (taking ~5 minutes), then turn back before entering the Upperway and return to your voidship.'
+        ],
+        deepDive: 'Do not enter the Upperway yet—securing the landing pad and AA battery locks the Starport state in ~5 minutes.'
+      },
+      {
+        id: 'route-all3-3',
+        tab: 'route',
+        section: 'allthree',
+        accent: 'emerald',
+        levelTag: 'SEQ STEP 3',
+        sourceTag: 'RYKADI PHILIA (0 DONE)',
+        typeTag: 'COMPLETE FULL PLANET',
+        title: '3rd — Travel to Rykadi Philia & Complete It Fully (0 Planets Completed)',
+        summary: 'Because neither Eurac V nor Rykad Minoris is finished yet, Evayne Winterscale is completely unharmed and fights beside you (+3 Profit Factor).',
+        bullets: [
+          'What it locks in: Because you haven’t finished Eurac V or Rykad Minoris yet, the game still treats this as your first destination.',
+          'Outcome: Evayne Winterscale is completely unharmed and fights alongside you against the Warden, earning you +3 Profit Factor.'
+        ],
+        deepDive: 'First full planet completion in the sequence.'
+      },
+      {
+        id: 'route-all3-4',
+        tab: 'route',
+        section: 'allthree',
+        accent: 'cyan',
+        levelTag: 'SEQ STEP 4',
+        sourceTag: 'EURAC V (COMPLETE)',
+        typeTag: 'RECRUIT CASSIA +2 PF',
+        title: '4th — Return to Eurac V & Complete It',
+        summary: 'Take the elevator up, recruit Cassia with all of her servants alive, and claim the +2 Profit Factor station salvage.',
+        bullets: [
+          'Ride the elevator up using the control rod crafted in Step 1.',
+          'Recruit Cassia with all attendants alive and claim +2 Profit Factor.'
+        ],
+        deepDive: 'Second full planet completion in the sequence.'
+      },
+      {
+        id: 'route-all3-5',
+        tab: 'route',
+        section: 'allthree',
+        accent: 'cyan',
+        levelTag: 'SEQ STEP 5',
+        sourceTag: 'RYKAD MINORIS (COMPLETE)',
+        typeTag: 'FULL SQUAD CLEANUP',
+        title: '5th — Return to Rykad Minoris & Complete It',
+        summary: 'Return to the Starport with Cassia (and Kibellah if Void Shadows was run in between)—Private Regias and AA crew remain safe; push into Upperway & Cenobium.',
+        bullets: [
+          'Private Regias and the AA crew will still be safe where you left them in Step 2.',
+          'Push into the Upperway and Electrodynamic Cenobium with a full 6-person party to rescue Pasqal and Heinrix.'
+        ],
+        deepDive: 'Remember to tell Governor Medineh "I still have unfinished business" before starting the Triumph.'
+      },
+      {
+        id: 'route-all3-caveat',
+        tab: 'route',
+        section: 'allthree',
+        accent: 'amber',
+        levelTag: 'CAVEAT NOTE',
+        sourceTag: 'ELECTRODYNAMIC CENOBIUM',
+        typeTag: 'SUB-MAP BEHAVIOR',
+        title: 'Minor Caveat: Electrodynamic Cenobium Sub-Map Generation',
+        summary: 'While the Starport map locks in during Step 2, the Electrodynamic Cenobium interior generates when entered from the Upperway in Step 5.',
+        bullets: [
+          'Because two planets are finished by Step 5, Heinrix will already be inside battling the tech-priests/cultists when you arrive.',
+          'Zero negative impact on recruiting Heinrix or Pasqal—and actually makes that encounter slightly easier.'
+        ],
+        deepDive: 'Both Pasqal and Heinrix remain 100% recruitable with all dialogue intact.'
+      },
+
+      // =======================================================================
+      // TAB 3: ACT 1 ROUTE & DLCS — SECTION D: WHERE NEW DLC CONTENT FITS
+      // =======================================================================
+      {
+        id: 'route-dlc-1',
+        tab: 'route',
+        section: 'dlcs',
+        accent: 'indigo',
+        levelTag: 'DLC 1',
+        sourceTag: 'VOID SHADOWS',
+        typeTag: 'RECRUIT KIBELLAH',
+        title: 'Void Shadows (DLC 1) — To Become the Flagship’s Blood',
+        summary: 'Triggers automatically aboard your ship after your first jump in the Rykad system. Run right after Eurac V or Rykadi Philia before Rykad Minoris.',
+        bullets: [
+          'Timer Impact: None of the expansion missions advance the main Act 1 timer.',
+          'Best Timing: Complete right after Eurac V or Rykadi Philia to recruit Kibellah, explore the Freight Line, and unlock the Officer’s Deck bath scenes before heading to Rykad Minoris.'
+        ],
+        deepDive: 'Recruiting Kibellah gives you an extra party member (and fellow Bladedancer) ahead of Rykad Minoris.'
+      },
+      {
+        id: 'route-dlc-2',
+        tab: 'route',
+        section: 'dlcs',
+        accent: 'rose',
+        levelTag: 'DLC 2 • LV 11–13+',
+        sourceTag: 'LEX IMPERIALIS',
+        typeTag: 'HEARTLESS VOID',
+        title: 'Lex Imperialis (DLC 2) — Heartless Void Boarding Mission',
+        summary: 'Opens the Heartless Void boarding mission in the Rykad system (Arbitrator Solomorne). Save for Level 11–13+ right before the Rykad Minoris Triumph.',
+        bullets: [
+          'Timer Impact: Does NOT advance the Act 1 timer.',
+          '⚠ Difficulty Warning: Save for Level 11–13+ right before the Rykad Minoris Triumph—the final boss encounter aboard the Heartless starts with your squad surrounded inside electrified barriers and is notoriously punishing at low levels.'
+        ],
+        deepDive: 'Wait until you have Psy Rating 1 (Level 10), Bio-lightning (Level 11), and a full 6-person party before boarding the Heartless.'
+      },
+      {
+        id: 'route-dlc-34',
+        tab: 'route',
+        section: 'dlcs',
+        accent: 'cyan',
+        levelTag: 'DLC 3 & DLC 4',
+        sourceTag: 'MUSEION & PROCESSIONAL',
+        typeTag: 'ACT 1 HOOKS → ACT 2',
+        title: 'The Infinite Museion (DLC 3) & Processional of the Damned (DLC 4)',
+        summary: 'Ask Vox Master Vigdis about system rumors to pick up the Broken Relic thread (DLC 3) before leaving Act 1; main expeditions open in Act 2.',
+        bullets: [
+          'Before Leaving Act 1: Speak with Vox Master Vigdis on your bridge and ask about system rumors to pick up the Broken Relic thread (The Infinite Museion).',
+          'Main Expeditions: The primary expeditions for both The Infinite Museion (DLC 3) and Processional of the Damned (DLC 4) open up once you enter Act 2.'
+        ],
+        deepDive: 'Make sure you speak with Vigdis before triggering Governor Medineh’s Triumph ceremony.'
       }
     ];
 
     // =========================================================================
     // STATE MANAGEMENT & PERSISTENCE
     // =========================================================================
-    const STORAGE_KEY = 'rt_sanctic_sovereign_codex_v3';
+    const STORAGE_KEY = 'rt_sanctic_sovereign_codex_v4';
 
     const DEFAULT_STATE = {
       checkedIds: [],
-      activeCategory: 'all',
-      activeAct: 'all',
+      activeTab: 'build', // 'build' | 'gear' | 'route'
+      subFilters: {
+        build: 'all',
+        gear: 'all',
+        route: 'all',
+      },
+      visibilityMode: 'hide', // 'hide' | 'minimize' | 'show'
       searchQuery: '',
       loadoutVariant: 'dual', // 'dual' | 'single'
+      calcCollapsed: false,
       calc: {
         pf: 55,
         ws: 60,
@@ -1669,10 +2181,18 @@
         const parsed = JSON.parse(raw);
         return {
           checkedIds: Array.isArray(parsed.checkedIds) ? parsed.checkedIds : [],
-          activeCategory: parsed.activeCategory || 'all',
-          activeAct: parsed.activeAct || 'all',
+          activeTab: ['build', 'gear', 'route'].includes(parsed.activeTab) ? parsed.activeTab : 'build',
+          subFilters: {
+            build: parsed.subFilters?.build || 'all',
+            gear: parsed.subFilters?.gear || 'all',
+            route: parsed.subFilters?.route || 'all',
+          },
+          visibilityMode: ['hide', 'minimize', 'show'].includes(parsed.visibilityMode)
+            ? parsed.visibilityMode
+            : 'hide',
           searchQuery: '',
           loadoutVariant: parsed.loadoutVariant === 'single' ? 'single' : 'dual',
+          calcCollapsed: Boolean(parsed.calcCollapsed),
           calc: {
             pf: Number(parsed.calc?.pf ?? 55),
             ws: Number(parsed.calc?.ws ?? 60),
@@ -1692,9 +2212,11 @@
           STORAGE_KEY,
           JSON.stringify({
             checkedIds: state.checkedIds,
-            activeCategory: state.activeCategory,
-            activeAct: state.activeAct,
+            activeTab: state.activeTab,
+            subFilters: state.subFilters,
+            visibilityMode: state.visibilityMode,
             loadoutVariant: state.loadoutVariant,
+            calcCollapsed: state.calcCollapsed,
             calc: state.calc,
           })
         );
@@ -1704,9 +2226,9 @@
     }
 
     // =========================================================================
-    // TOAST NOTIFICATION SYSTEM
+    // TOAST NOTIFICATION SYSTEM (WITH OPTIONAL ACTION BUTTON)
     // =========================================================================
-    function showToast(message, tone = 'indigo') {
+    function showToast(message, tone = 'indigo', actionLabel = null, onAction = null) {
       const container = document.getElementById('toastContainer');
       const toast = document.createElement('div');
 
@@ -1724,11 +2246,27 @@
         rose: 'bg-rose-400',
       };
 
-      toast.className = `pointer-events-auto flex items-center gap-2.5 px-3.5 py-2.5 rounded-xl border shadow-xl backdrop-blur-md font-mono text-xs transition-all duration-300 translate-y-2 opacity-0 ${toneClasses[tone] || toneClasses.indigo}`;
-      toast.innerHTML = `
+      toast.className = `pointer-events-auto flex items-center justify-between gap-2.5 px-3.5 py-2.5 rounded-xl border shadow-xl backdrop-blur-md font-mono text-xs transition-all duration-300 translate-y-2 opacity-0 ${toneClasses[tone] || toneClasses.indigo}`;
+
+      const leftSpan = document.createElement('div');
+      leftSpan.className = 'flex items-center gap-2 min-w-0';
+      leftSpan.innerHTML = `
         <span class="w-2 h-2 rounded-full shrink-0 ${dotClasses[tone] || dotClasses.indigo}"></span>
         <span class="leading-snug">${message}</span>
       `;
+      toast.appendChild(leftSpan);
+
+      if (actionLabel && typeof onAction === 'function') {
+        const btn = document.createElement('button');
+        btn.type = 'button';
+        btn.className = 'shrink-0 px-2 py-1 rounded-lg bg-emerald-500/20 hover:bg-emerald-500/35 text-emerald-200 border border-emerald-500/40 text-[10px] font-semibold cursor-pointer transition-colors';
+        btn.textContent = actionLabel;
+        btn.addEventListener('click', () => {
+          onAction();
+          toast.remove();
+        });
+        toast.appendChild(btn);
+      }
 
       container.appendChild(toast);
       requestAnimationFrame(() => {
@@ -1738,17 +2276,164 @@
       setTimeout(() => {
         toast.classList.add('translate-y-2', 'opacity-0');
         setTimeout(() => toast.remove(), 300);
-      }, 2600);
+      }, 3400);
     }
 
     // =========================================================================
-    // LOADOUT VARIANT TOGGLE UI (HEADER + BANNER SYNCED)
+    // TOP-LEVEL TABS & SUB-FILTER BARS
+    // =========================================================================
+    function renderTopTabs() {
+      const desktopNav = document.getElementById('desktopTopTabs');
+      const mobileNav = document.getElementById('mobileTopTabs');
+      const activeCards = getActiveCards();
+
+      const renderTabsHtml = (isMobile) =>
+        TOP_TABS.map((tab) => {
+          const isActive = state.activeTab === tab.id;
+          const tabCards = activeCards.filter((c) => c.tab === tab.id);
+          const remaining = tabCards.filter((c) => !state.checkedIds.includes(c.id)).length;
+
+          return `
+            <button
+              type="button"
+              data-top-tab="${tab.id}"
+              class="top-tab-btn shrink-0 ${
+                isMobile ? 'px-3 py-1.5 rounded-xl' : 'px-2.5 py-1 rounded-lg'
+              } font-mono text-xs font-medium transition-all cursor-pointer flex items-center gap-1.5 ${
+                isActive
+                  ? 'bg-indigo-500/25 text-cyan-200 border border-indigo-500/45 shadow-sm'
+                  : 'text-[#94a3b8] hover:text-[#f1f5f9] border border-transparent hover:bg-[#131926]'
+              }"
+            >
+              <span>${tab.label}</span>
+              <span class="px-1.5 py-0.2 rounded text-[10px] ${
+                isActive ? 'bg-indigo-500/30 text-cyan-200' : 'bg-[#131926] text-[#94a3b8]'
+              }">${remaining}</span>
+            </button>
+          `;
+        }).join('');
+
+      desktopNav.innerHTML = renderTabsHtml(false);
+      mobileNav.innerHTML = renderTabsHtml(true);
+
+      document.querySelectorAll('.top-tab-btn').forEach((btn) => {
+        btn.addEventListener('click', () => {
+          state.activeTab = btn.dataset.topTab;
+          saveState();
+          renderTopTabs();
+          renderSubFilterBar();
+          updateTabContextPanels();
+          renderCards();
+        });
+      });
+    }
+
+    function updateTabContextPanels() {
+      const variantBar = document.getElementById('variantBarContainer');
+      const calcContainer = document.getElementById('calculatorContainer');
+
+      if (state.activeTab === 'route') {
+        variantBar.classList.add('hidden');
+        calcContainer.classList.add('hidden');
+      } else if (state.activeTab === 'gear') {
+        variantBar.classList.remove('hidden');
+        calcContainer.classList.add('hidden');
+      } else {
+        variantBar.classList.remove('hidden');
+        calcContainer.classList.remove('hidden');
+      }
+    }
+
+    function matchesSubFilter(card, tabId, subId) {
+      if (subId === 'all') return true;
+      if (tabId === 'build') {
+        if (subId === 'milestones') return Boolean(card.isMilestone);
+        return card.section === subId;
+      }
+      if (tabId === 'gear') {
+        if (subId === 'augments') return card.act === 'augments';
+        return card.act === subId || card.act === 'all';
+      }
+      if (tabId === 'route') {
+        return card.section === subId;
+      }
+      return true;
+    }
+
+    function renderSubFilterBar() {
+      const bar = document.getElementById('subFilterBar');
+      const tabId = state.activeTab;
+      const filters = SUB_FILTERS[tabId] || [];
+      const activeSub = state.subFilters[tabId] || 'all';
+      const tabCards = getActiveCards().filter((c) => c.tab === tabId);
+
+      bar.innerHTML = filters
+        .map((f) => {
+          const matching = tabCards.filter((c) => matchesSubFilter(c, tabId, f.id));
+          const displayCount =
+            state.visibilityMode === 'hide'
+              ? matching.filter((c) => !state.checkedIds.includes(c.id)).length
+              : matching.length;
+          const isActive = activeSub === f.id;
+
+          return `
+            <button
+              type="button"
+              data-sub-filter="${f.id}"
+              class="sub-filter-pill shrink-0 px-3 py-1.5 rounded-xl font-mono text-xs font-medium border transition-all cursor-pointer flex items-center gap-1.5 ${
+                isActive
+                  ? 'bg-cyan-500/20 text-cyan-200 border-cyan-500/45 shadow-sm'
+                  : 'bg-[#0b0f17] hover:bg-[#1b2333] text-[#94a3b8] hover:text-[#f1f5f9] border-[#263044]'
+              }"
+            >
+              <span>${f.label}</span>
+              <span class="px-1.5 py-0.2 rounded text-[10px] ${
+                isActive ? 'bg-cyan-500/25 text-cyan-200' : 'bg-[#131926] text-[#94a3b8]'
+              }">${displayCount}</span>
+            </button>
+          `;
+        })
+        .join('');
+
+      bar.querySelectorAll('.sub-filter-pill').forEach((btn) => {
+        btn.addEventListener('click', () => {
+          state.subFilters[tabId] = btn.dataset.subFilter;
+          saveState();
+          renderSubFilterBar();
+          renderCards();
+        });
+      });
+    }
+
+    // =========================================================================
+    // VISIBILITY MODE CONTROL ('hide' | 'minimize' | 'show')
+    // =========================================================================
+    function updateVisibilityModeUI() {
+      document.querySelectorAll('.vis-mode-btn').forEach((btn) => {
+        const isActive = btn.dataset.visMode === state.visibilityMode;
+        btn.className = `vis-mode-btn px-2.5 py-1 rounded-lg font-mono text-[11px] font-medium transition-all cursor-pointer ${
+          isActive
+            ? 'bg-indigo-500/25 text-cyan-200 border border-indigo-500/45'
+            : 'text-[#94a3b8] hover:text-[#f1f5f9] border border-transparent'
+        }`;
+      });
+    }
+
+    function setVisibilityMode(mode) {
+      if (state.visibilityMode === mode) return;
+      state.visibilityMode = mode;
+      saveState();
+      updateVisibilityModeUI();
+      renderSubFilterBar();
+      renderCards();
+    }
+
+    // =========================================================================
+    // LOADOUT VARIANT & CALCULATOR UI
     // =========================================================================
     function updateVariantUI() {
       const dualBtn = document.getElementById('variantDualBtn');
       const singleBtn = document.getElementById('variantSingleBtn');
-      const hDualBtn = document.getElementById('headerVariantDualBtn');
-      const hSingleBtn = document.getElementById('headerVariantSingleBtn');
       const hint = document.getElementById('variantHintText');
 
       if (state.loadoutVariant === 'dual') {
@@ -1756,10 +2441,6 @@
           'px-3 py-1.5 rounded-lg font-mono text-xs font-semibold bg-indigo-500/25 text-cyan-200 border border-indigo-500/40 transition-all cursor-pointer';
         singleBtn.className =
           'px-3 py-1.5 rounded-lg font-mono text-xs font-medium text-[#94a3b8] hover:text-[#f1f5f9] border border-transparent transition-all cursor-pointer';
-        hDualBtn.className =
-          'px-2.5 py-1 rounded-lg font-mono text-[10px] font-semibold bg-indigo-500/25 text-cyan-200 border border-indigo-500/40 transition-all cursor-pointer';
-        hSingleBtn.className =
-          'px-2.5 py-1 rounded-lg font-mono text-[10px] font-medium text-[#94a3b8] hover:text-[#f1f5f9] border border-transparent transition-all cursor-pointer';
         hint.innerHTML =
           'Dual-Wielding a 1H Force Sword + Psyker Staff via <span class="text-cyan-300 font-mono">Sword or Gun and Sorcery</span> (Lv 5) &amp; <span class="text-cyan-300 font-mono">Battle Sorcerer</span> (Lv 8).';
       } else {
@@ -1767,10 +2448,6 @@
           'px-3 py-1.5 rounded-lg font-mono text-xs font-semibold bg-indigo-500/25 text-cyan-200 border border-indigo-500/40 transition-all cursor-pointer';
         dualBtn.className =
           'px-3 py-1.5 rounded-lg font-mono text-xs font-medium text-[#94a3b8] hover:text-[#f1f5f9] border border-transparent transition-all cursor-pointer';
-        hSingleBtn.className =
-          'px-2.5 py-1 rounded-lg font-mono text-[10px] font-semibold bg-indigo-500/25 text-cyan-200 border border-indigo-500/40 transition-all cursor-pointer';
-        hDualBtn.className =
-          'px-2.5 py-1 rounded-lg font-mono text-[10px] font-medium text-[#94a3b8] hover:text-[#f1f5f9] border border-transparent transition-all cursor-pointer';
         hint.innerHTML =
           'Single 1H Force Sword + Empty Off-Hand (Staff in Weapon Set 2): pulls <span class="text-cyan-300 font-mono">Pulse of Life</span> (Lv 5) &amp; <span class="text-cyan-300 font-mono">Warp Sense</span> (Lv 8) forward.';
       }
@@ -1781,9 +2458,11 @@
       state.loadoutVariant = variant;
       saveState();
       updateVariantUI();
-      renderFilterBar();
+      renderTopTabs();
+      renderSubFilterBar();
       updateProgressUI();
       renderCards();
+      renderDrawerBody();
       showToast(
         variant === 'dual'
           ? 'Switched to Dual-Wield: 1H Force Sword + Staff'
@@ -1792,9 +2471,18 @@
       );
     }
 
-    // =========================================================================
-    // LIVE SYNERGY CALCULATOR
-    // =========================================================================
+    function updateCalculatorCollapseUI() {
+      const body = document.getElementById('calculatorBody');
+      const btn = document.getElementById('toggleCalcBtn');
+      if (state.calcCollapsed) {
+        body.classList.add('hidden');
+        btn.textContent = 'Expand Calculator';
+      } else {
+        body.classList.remove('hidden');
+        btn.textContent = 'Collapse Calculator';
+      }
+    }
+
     function updateCalculator() {
       const { pf, ws, fel, navy, aug } = state.calc;
 
@@ -1860,96 +2548,8 @@
     }
 
     // =========================================================================
-    // FILTER BARS (CATEGORY + GEAR ACT FILTERS)
+    // PROGRESS TRACKING & CHECKBOX HANDLERS
     // =========================================================================
-    function renderFilterBar() {
-      const bar = document.getElementById('filterBar');
-      const activeCards = getActiveCards();
-
-      bar.innerHTML = CATEGORIES.map((cat) => {
-        const count =
-          cat.id === 'all'
-            ? activeCards.length
-            : activeCards.filter((c) => c.category === cat.id).length;
-        const isActive = state.activeCategory === cat.id;
-
-        return `
-          <button
-            type="button"
-            data-category="${cat.id}"
-            class="filter-pill shrink-0 px-3 py-1.5 rounded-xl font-mono text-xs font-medium border transition-all cursor-pointer flex items-center gap-2 ${
-              isActive
-                ? 'bg-indigo-500/20 text-cyan-200 border-indigo-500/50 shadow-sm'
-                : 'bg-[#0b0f17] hover:bg-[#1b2333] text-[#94a3b8] hover:text-[#f1f5f9] border-[#263044]'
-            }"
-          >
-            <span>${cat.label}</span>
-            <span class="px-1.5 py-0.2 rounded text-[10px] ${
-              isActive ? 'bg-indigo-500/30 text-cyan-200' : 'bg-[#131926] text-[#94a3b8]'
-            }">${count}</span>
-          </button>
-        `;
-      }).join('');
-
-      bar.querySelectorAll('.filter-pill').forEach((btn) => {
-        btn.addEventListener('click', () => {
-          state.activeCategory = btn.dataset.category;
-          saveState();
-          renderFilterBar();
-          renderActFilterBar();
-          renderCards();
-        });
-      });
-
-      renderActFilterBar();
-    }
-
-    function renderActFilterBar() {
-      const container = document.getElementById('actFilterContainer');
-      const actBar = document.getElementById('actFilterBar');
-
-      // Show Act filter bar whenever Gear & Equipment or All is visible
-      if (state.activeCategory !== 'all' && state.activeCategory !== 'gear') {
-        container.classList.add('hidden');
-        return;
-      }
-      container.classList.remove('hidden');
-
-      const gearCards = getActiveCards().filter((c) => c.category === 'gear');
-
-      actBar.innerHTML = ACT_FILTERS.map((act) => {
-        const count =
-          act.id === 'all'
-            ? gearCards.length
-            : gearCards.filter((c) => c.act === act.id || c.act === 'all').length;
-        const isActive = state.activeAct === act.id;
-
-        return `
-          <button
-            type="button"
-            data-act="${act.id}"
-            class="act-pill px-2.5 py-1 rounded-lg font-mono text-[11px] font-medium border transition-all cursor-pointer flex items-center gap-1.5 ${
-              isActive
-                ? 'bg-cyan-500/20 text-cyan-200 border-cyan-500/40'
-                : 'bg-[#0b0f17] hover:bg-[#1b2333] text-[#94a3b8] hover:text-[#f1f5f9] border-[#263044]'
-            }"
-          >
-            <span>${act.label}</span>
-            <span class="text-[10px] opacity-80">(${count})</span>
-          </button>
-        `;
-      }).join('');
-
-      actBar.querySelectorAll('.act-pill').forEach((btn) => {
-        btn.addEventListener('click', () => {
-          state.activeAct = btn.dataset.act;
-          saveState();
-          renderActFilterBar();
-          renderCards();
-        });
-      });
-    }
-
     function getAccentStyles(accent) {
       const map = {
         indigo: {
@@ -1985,45 +2585,67 @@
       const activeCards = getActiveCards();
       const activeIdSet = new Set(activeCards.map((c) => c.id));
 
-      const gearCards = activeCards.filter((c) => c.category === 'gear');
-      const levelQueueCards = activeCards.filter((c) => c.category !== 'gear');
+      const buildCards = activeCards.filter((c) => c.tab === 'build');
+      const gearCards = activeCards.filter((c) => c.tab === 'gear');
+      const routeCards = activeCards.filter((c) => c.tab === 'route');
 
       const total = activeCards.length;
       const completed = state.checkedIds.filter((id) => activeIdSet.has(id)).length;
       const pct = total > 0 ? Math.round((completed / total) * 100) : 0;
 
+      const buildDone = buildCards.filter((c) => state.checkedIds.includes(c.id)).length;
       const gearDone = gearCards.filter((c) => state.checkedIds.includes(c.id)).length;
-      const levelsDone = levelQueueCards.filter((c) => state.checkedIds.includes(c.id)).length;
+      const routeDone = routeCards.filter((c) => state.checkedIds.includes(c.id)).length;
 
-      document.getElementById('progressText').textContent = `${completed}/${total}`;
-      document.getElementById('bannerProgressPct').textContent = `${pct}%`;
+      document.getElementById('headerCompletedBtnLabel').textContent = `Completed (${completed})`;
+      document.getElementById('drawerTitle').textContent = `Completed Items (${completed})`;
+      document.getElementById('drawerFooterCount').textContent = `${completed} of ${total} completed`;
+
+      document.getElementById('bannerProgressPct').textContent = `${pct}% (${completed}/${total})`;
       document.getElementById('bannerProgressBar').style.width = `${pct}%`;
-      document.getElementById('levelsProgressCount').textContent = `${levelsDone}/${levelQueueCards.length}`;
+
+      document.getElementById('buildProgressCount').textContent = `${buildDone}/${buildCards.length}`;
       document.getElementById('gearProgressCount').textContent = `${gearDone}/${gearCards.length}`;
+      document.getElementById('routeProgressCount').textContent = `${routeDone}/${routeCards.length}`;
     }
 
     function toggleCardComplete(cardId) {
       const idx = state.checkedIds.indexOf(cardId);
       const card = STATIC_CARDS.find((c) => c.id === cardId);
-      const verb = card?.category === 'gear' ? 'Acquired' : 'Completed';
+
       if (idx === -1) {
         state.checkedIds.push(cardId);
-        showToast(`${verb}: ${card?.title || cardId}`, 'emerald');
+        if (state.visibilityMode === 'hide') {
+          showToast(
+            `Completed & hidden: ${card?.title || cardId}`,
+            'emerald',
+            'View Completed',
+            openCompletedDrawer
+          );
+        } else {
+          showToast(`Marked complete: ${card?.title || cardId}`, 'emerald');
+        }
       } else {
         state.checkedIds.splice(idx, 1);
-        showToast(`Unchecked: ${card?.title || cardId}`, 'indigo');
+        showToast(`Restored to active list: ${card?.title || cardId}`, 'cyan');
       }
+
       saveState();
       updateProgressUI();
+      renderTopTabs();
+      renderSubFilterBar();
       renderCards();
+      renderDrawerBody();
     }
 
+    // =========================================================================
+    // RENDER CARDS (FULL, MINIMIZED ROW, OR HIDDEN)
+    // =========================================================================
     function renderSingleCard(card) {
       const isChecked = state.checkedIds.includes(card.id);
       const styles = getAccentStyles(card.accent);
-      const isGear = card.category === 'gear';
+      const isGear = card.tab === 'gear';
 
-      // Dynamic loadout note for Off-Hand Staff card
       let dynamicBanner = '';
       if (card.id === 'gear-staff-offhand') {
         const noteText =
@@ -2049,14 +2671,12 @@
         <article
           data-card-id="${card.id}"
           class="group rounded-2xl bg-[#131926] hover:bg-[#1b2333] border ${
-            isChecked ? 'border-indigo-500/50' : 'border-[#263044]'
+            isChecked ? 'border-emerald-500/45 opacity-80' : 'border-[#263044]'
           } transition-all duration-200 flex flex-col justify-between relative overflow-hidden"
         >
-          <!-- Translucent Top Accent Gradient -->
           <div class="absolute inset-x-0 top-0 h-20 bg-gradient-to-b ${styles.gradient} pointer-events-none"></div>
 
           <div class="p-4 sm:p-5 space-y-3.5 relative">
-            <!-- Top Micro-Badges + Checkbox -->
             <div class="flex items-start justify-between gap-2">
               <div class="flex flex-wrap items-center gap-1.5">
                 <span class="px-2 py-0.5 rounded-md font-mono text-[11px] font-semibold border ${styles.badge}">
@@ -2071,8 +2691,8 @@
               </div>
 
               <label
-                class="inline-flex items-center justify-center w-6 h-6 rounded-lg bg-[#0b0f17] border border-[#263044] hover:border-indigo-400 cursor-pointer shrink-0 transition-colors"
-                title="${isGear ? 'Mark gear acquired' : 'Mark milestone complete'}"
+                class="inline-flex items-center justify-center w-6 h-6 rounded-lg bg-[#0b0f17] border border-[#263044] hover:border-emerald-400 cursor-pointer shrink-0 transition-colors"
+                title="${isGear ? 'Mark gear acquired' : 'Mark item complete'}"
               >
                 <input
                   type="checkbox"
@@ -2080,16 +2700,15 @@
                   ${isChecked ? 'checked' : ''}
                   class="sr-only peer"
                 />
-                <svg class="w-3.5 h-3.5 text-cyan-300 opacity-0 peer-checked:opacity-100 transition-opacity" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3">
+                <svg class="w-3.5 h-3.5 text-emerald-300 opacity-0 peer-checked:opacity-100 transition-opacity" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3">
                   <polyline points="20 6 9 17 4 12"></polyline>
                 </svg>
               </label>
             </div>
 
-            <!-- Title & Summary -->
             <div class="space-y-1.5">
               <h3 class="text-base font-semibold leading-snug ${
-                isChecked ? 'text-cyan-200' : 'text-[#f1f5f9]'
+                isChecked ? 'text-emerald-200 line-through decoration-emerald-500/50' : 'text-[#f1f5f9]'
               }">
                 ${card.title}
               </h3>
@@ -2100,7 +2719,6 @@
 
             ${dynamicBanner}
 
-            <!-- Key Bullet Mechanics -->
             <ul class="space-y-1.5 pt-1 border-t border-[#263044]/80">
               ${card.bullets
                 .map(
@@ -2117,7 +2735,6 @@
             </ul>
           </div>
 
-          <!-- Card Footer -->
           <div class="px-4 sm:px-5 py-3 bg-[#0b0f17]/50 border-t border-[#263044] flex items-center justify-between gap-2 relative">
             <span class="font-mono text-[10px] ${
               isChecked ? 'text-emerald-400' : 'text-[#94a3b8]'
@@ -2129,7 +2746,7 @@
               data-detail-id="${card.id}"
               class="font-mono text-[11px] text-cyan-300 hover:text-cyan-200 flex items-center gap-1 cursor-pointer"
             >
-              <span>${isGear ? 'Location & Synergy' : 'Audit & Tactical Note'}</span>
+              <span>Inspect Details</span>
               <svg class="w-3 h-3" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
                 <path d="M5 12h14"></path>
                 <path d="m12 5 7 7-7 7"></path>
@@ -2140,13 +2757,150 @@
       `;
     }
 
+    function renderMinimizedRow(card) {
+      const styles = getAccentStyles(card.accent);
+      return `
+        <div
+          data-card-id="${card.id}"
+          class="rounded-xl bg-[#131926]/80 hover:bg-[#1b2333] border border-emerald-500/30 px-3.5 py-2.5 flex items-center justify-between gap-3 transition-all"
+        >
+          <div class="flex items-center gap-2.5 min-w-0">
+            <span class="w-2 h-2 rounded-full bg-emerald-400 shrink-0"></span>
+            <span class="px-2 py-0.5 rounded-md font-mono text-[10px] font-semibold border shrink-0 ${styles.badge}">
+              ${card.levelTag}
+            </span>
+            <span class="px-2 py-0.5 rounded-md font-mono text-[10px] bg-[#0b0f17] text-[#94a3b8] border border-[#263044] hidden sm:inline shrink-0">
+              ${card.sourceTag}
+            </span>
+            <button
+              type="button"
+              data-detail-id="${card.id}"
+              class="text-xs sm:text-sm font-medium text-[#94a3b8] hover:text-[#f1f5f9] line-through decoration-emerald-500/40 truncate text-left cursor-pointer"
+            >
+              ${card.title}
+            </button>
+          </div>
+
+          <button
+            type="button"
+            data-restore-id="${card.id}"
+            class="shrink-0 px-2.5 py-1 rounded-lg bg-cyan-500/15 hover:bg-cyan-500/25 text-cyan-300 border border-cyan-500/30 font-mono text-[11px] font-medium cursor-pointer transition-colors"
+          >
+            Restore / Uncheck
+          </button>
+        </div>
+      `;
+    }
+
+    function renderCardsGroup(cards) {
+      if (state.visibilityMode === 'minimize') {
+        const activeList = cards.filter((c) => !state.checkedIds.includes(c.id));
+        const minimizedList = cards.filter((c) => state.checkedIds.includes(c.id));
+
+        let html = '';
+        if (activeList.length > 0) {
+          html += `
+            <div class="grid grid-cols-1 md:grid-cols-2 xl:grid-cols-3 2xl:grid-cols-4 gap-4 sm:gap-5">
+              ${activeList.map((c) => renderSingleCard(c)).join('')}
+            </div>
+          `;
+        }
+        if (minimizedList.length > 0) {
+          html += `
+            <div class="space-y-1.5 pt-2">
+              <div class="font-mono text-[10px] uppercase tracking-wider text-emerald-400/90 px-1">
+                Minimized Completed (${minimizedList.length})
+              </div>
+              <div class="space-y-1.5">
+                ${minimizedList.map((c) => renderMinimizedRow(c)).join('')}
+              </div>
+            </div>
+          `;
+        }
+        return html;
+      }
+
+      return `
+        <div class="grid grid-cols-1 md:grid-cols-2 xl:grid-cols-3 2xl:grid-cols-4 gap-4 sm:gap-5">
+          ${cards.map((c) => renderSingleCard(c)).join('')}
+        </div>
+      `;
+    }
+
+    function renderAct1RouteBannerAndTable() {
+      return `
+        <!-- Act 1 Optimal Order Overview Banner -->
+        <div class="rounded-2xl bg-[#131926] border border-[#263044] p-5 sm:p-6 space-y-5 relative overflow-hidden">
+          <div class="absolute inset-x-0 top-0 h-20 bg-gradient-to-b from-emerald-500/12 via-cyan-500/5 to-transparent pointer-events-none"></div>
+
+          <div class="flex flex-col lg:flex-row lg:items-center justify-between gap-4 relative">
+            <div class="space-y-1.5">
+              <div class="flex flex-wrap items-center gap-2">
+                <span class="px-2.5 py-0.5 rounded-md font-mono text-[11px] font-semibold bg-emerald-500/15 text-emerald-300 border border-emerald-500/30">
+                  ACT 1 ROUTE &amp; DLCS
+                </span>
+                <span class="px-2.5 py-0.5 rounded-md font-mono text-[11px] font-semibold bg-cyan-500/15 text-cyan-300 border border-cyan-500/30">
+                  +7 TOTAL PROFIT FACTOR
+                </span>
+              </div>
+              <h3 class="text-lg sm:text-xl font-bold text-[#f1f5f9]">
+                Standard Optimal Order: Eurac V → Rykadi Philia → Rykad Minoris
+              </h3>
+              <p class="text-xs sm:text-sm text-[#94a3b8] max-w-4xl leading-relaxed">
+                Gives you the highest total Profit Factor (<span class="text-cyan-300 font-mono">+7</span> across Act 1), recruits <span class="text-[#f1f5f9] font-medium">Cassia</span> early to round out your party for the tougher fights on Rykad Minoris, and keeps <span class="text-[#f1f5f9] font-medium">Evayne Winterscale</span> alive while sacrificing only a minor NPC escort on the main planet—or use the <span class="text-indigo-300 font-medium">0-Completion Sequence</span> below to save all three.
+              </p>
+            </div>
+          </div>
+
+          <!-- Destination Order State Matrix Table -->
+          <div class="space-y-2 relative">
+            <div class="flex items-center gap-2">
+              <span class="w-2 h-2 rounded-full bg-cyan-400"></span>
+              <h4 class="font-mono text-xs font-semibold uppercase tracking-wider text-[#f1f5f9]">
+                How Destination Order Changes Act 1 States
+              </h4>
+            </div>
+
+            <div class="overflow-x-auto rounded-xl border border-[#263044] bg-[#0b0f17]">
+              <table class="w-full text-left border-collapse min-w-[760px]">
+                <thead>
+                  <tr class="border-b border-[#263044] bg-[#131926]/90 font-mono text-[11px] uppercase tracking-wider text-[#94a3b8]">
+                    <th class="py-3 px-4 w-48">Destination</th>
+                    <th class="py-3 px-4 text-emerald-300">Visited 1st</th>
+                    <th class="py-3 px-4 text-cyan-300">Visited 2nd</th>
+                    <th class="py-3 px-4 text-rose-300">Visited 3rd (Last)</th>
+                  </tr>
+                </thead>
+                <tbody class="divide-y divide-[#263044] text-xs leading-relaxed">
+                  ${ACT1_STATE_MATRIX.map(
+                    (row) => `
+                    <tr class="hover:bg-[#131926]/60 transition-colors">
+                      <td class="py-3.5 px-4 align-top">
+                        <div class="font-semibold text-[#f1f5f9]">${row.destination}</div>
+                        <div class="font-mono text-[11px] text-[#94a3b8]">${row.sub}</div>
+                      </td>
+                      <td class="py-3.5 px-4 align-top text-[#f1f5f9]/95">${row.first}</td>
+                      <td class="py-3.5 px-4 align-top text-[#f1f5f9]/90">${row.second}</td>
+                      <td class="py-3.5 px-4 align-top text-[#94a3b8]">${row.third}</td>
+                    </tr>
+                  `
+                  ).join('')}
+                </tbody>
+              </table>
+            </div>
+          </div>
+        </div>
+      `;
+    }
+
     function renderCards() {
       const container = document.getElementById('codexSectionsContainer');
       const emptyState = document.getElementById('emptyState');
+      const hiddenPill = document.getElementById('hiddenCountPill');
       const query = state.searchQuery.trim().toLowerCase();
-      const activeCards = getActiveCards();
+      const tabId = state.activeTab;
+      const activeSub = state.subFilters[tabId] || 'all';
 
-      // Update search clear button visibility
       const clearSearchBtn = document.getElementById('clearSearchInputBtn');
       if (query) {
         clearSearchBtn.classList.remove('hidden');
@@ -2154,14 +2908,11 @@
         clearSearchBtn.classList.add('hidden');
       }
 
-      const filtered = activeCards.filter((card) => {
-        const matchesCategory =
-          state.activeCategory === 'all' || card.category === state.activeCategory;
-        if (!matchesCategory) return false;
+      const tabCards = getActiveCards().filter((c) => c.tab === tabId);
 
-        if (card.category === 'gear' && state.activeAct !== 'all') {
-          if (card.act !== 'all' && card.act !== state.activeAct) return false;
-        }
+      // Filter by sub-filter & search query first
+      const matchedCards = tabCards.filter((card) => {
+        if (!matchesSubFilter(card, tabId, activeSub)) return false;
 
         if (!query) return true;
 
@@ -2181,40 +2932,66 @@
         return haystack.includes(query);
       });
 
-      const catObj = CATEGORIES.find((c) => c.id === state.activeCategory);
-      const actObj = ACT_FILTERS.find((a) => a.id === state.activeAct);
-      const clearBtn = document.getElementById('clearFiltersBtn');
+      const hiddenByCompletion =
+        state.visibilityMode === 'hide'
+          ? matchedCards.filter((c) => state.checkedIds.includes(c.id))
+          : [];
 
-      if (query || state.activeCategory !== 'all' || state.activeAct !== 'all') {
-        clearBtn.classList.remove('hidden');
-        document.getElementById('resultsCountLabel').textContent =
-          `Showing ${filtered.length} of ${activeCards.length} nodes (${catObj?.label || 'All'}${
-            state.activeAct !== 'all' ? ` • ${actObj?.label}` : ''
-          }${query ? ` • "${state.searchQuery}"` : ''})`;
+      const visibleCards =
+        state.visibilityMode === 'hide'
+          ? matchedCards.filter((c) => !state.checkedIds.includes(c.id))
+          : matchedCards;
+
+      // Update hidden count pill
+      if (hiddenByCompletion.length > 0) {
+        hiddenPill.classList.remove('hidden');
+        hiddenPill.textContent = `${hiddenByCompletion.length} completed item${
+          hiddenByCompletion.length === 1 ? '' : 's'
+        } hidden — click to inspect/restore`;
       } else {
-        clearBtn.classList.add('hidden');
-        document.getElementById('resultsCountLabel').textContent =
-          `Showing all ${activeCards.length} build & gear nodes`;
+        hiddenPill.classList.add('hidden');
       }
 
-      if (filtered.length === 0) {
-        container.innerHTML = '';
+      // Update results status label
+      const clearBtn = document.getElementById('clearFiltersBtn');
+      if (query || activeSub !== 'all') {
+        clearBtn.classList.remove('hidden');
+      } else {
+        clearBtn.classList.add('hidden');
+      }
+
+      document.getElementById('resultsCountLabel').textContent =
+        `Showing ${visibleCards.length} of ${matchedCards.length} matching nodes in ${
+          TOP_TABS.find((t) => t.id === tabId)?.label || ''
+        }`;
+
+      let prefixHtml = '';
+      if (tabId === 'route') {
+        prefixHtml = renderAct1RouteBannerAndTable();
+      }
+
+      if (visibleCards.length === 0) {
+        container.innerHTML = prefixHtml;
         emptyState.classList.remove('hidden');
         return;
       }
 
       emptyState.classList.add('hidden');
 
-      const sectionOrder = ['audit', 'tier1', 'tier2', 'gear', 'queue'];
-      const sectionsHtml = sectionOrder
+      const sectionOrderByTab = {
+        build: ['audit', 'tier1', 'tier2', 'queue'],
+        gear: ['gear'],
+        route: ['standard', 'bothworlds', 'allthree', 'dlcs'],
+      };
+
+      const sectionsHtml = (sectionOrderByTab[tabId] || [])
         .map((secKey) => {
-          const secCards = filtered.filter((c) => c.category === secKey);
+          const secCards = visibleCards.filter((c) => c.section === secKey);
           if (secCards.length === 0) return '';
 
           const meta = SECTION_META[secKey];
           const styles = getAccentStyles(meta.accent);
 
-          // Special subgroup rendering for Section 3: Gear & Equipment
           if (secKey === 'gear') {
             const subgroups = [...new Set(secCards.map((c) => c.gearSubgroup))];
             const subgroupsHtml = subgroups
@@ -2229,16 +3006,14 @@
                       </h4>
                       <span class="font-mono text-[11px] text-[#94a3b8]">(${sgCards.length})</span>
                     </div>
-                    <div class="grid grid-cols-1 md:grid-cols-2 xl:grid-cols-3 2xl:grid-cols-4 gap-4 sm:gap-5">
-                      ${sgCards.map((c) => renderSingleCard(c)).join('')}
-                    </div>
+                    ${renderCardsGroup(sgCards)}
                   </div>
                 `;
               })
               .join('');
 
             return `
-              <section id="section-${secKey}" class="space-y-5 scroll-mt-20">
+              <section id="section-${secKey}" class="space-y-5">
                 <div class="rounded-2xl bg-[#131926] border border-[#263044] p-4 sm:p-5 flex flex-col sm:flex-row sm:items-center justify-between gap-3 relative overflow-hidden">
                   <div class="absolute inset-x-0 top-0 h-16 bg-gradient-to-b ${styles.gradient} pointer-events-none"></div>
                   <div class="space-y-1 relative">
@@ -2250,7 +3025,7 @@
                     </div>
                     <p class="text-xs text-[#94a3b8]">${meta.subtitle}</p>
                   </div>
-                  <span class="font-mono text-xs text-cyan-300 shrink-0 relative">${secCards.length} Gear Entries</span>
+                  <span class="font-mono text-xs text-cyan-300 shrink-0 relative">${secCards.length} Visible</span>
                 </div>
                 <div class="space-y-6">
                   ${subgroupsHtml}
@@ -2260,7 +3035,7 @@
           }
 
           return `
-            <section id="section-${secKey}" class="space-y-4 scroll-mt-20">
+            <section id="section-${secKey}" class="space-y-4">
               <div class="rounded-2xl bg-[#131926] border border-[#263044] p-4 sm:p-5 flex flex-col sm:flex-row sm:items-center justify-between gap-3 relative overflow-hidden">
                 <div class="absolute inset-x-0 top-0 h-16 bg-gradient-to-b ${styles.gradient} pointer-events-none"></div>
                 <div class="space-y-1 relative">
@@ -2272,19 +3047,18 @@
                   </div>
                   <p class="text-xs text-[#94a3b8]">${meta.subtitle}</p>
                 </div>
-                <span class="font-mono text-xs text-[#94a3b8] shrink-0 relative">${secCards.length} Nodes</span>
+                <span class="font-mono text-xs text-[#94a3b8] shrink-0 relative">${secCards.length} Visible</span>
               </div>
 
-              <div class="grid grid-cols-1 md:grid-cols-2 xl:grid-cols-3 2xl:grid-cols-4 gap-4 sm:gap-5">
-                ${secCards.map((c) => renderSingleCard(c)).join('')}
-              </div>
+              ${renderCardsGroup(secCards)}
             </section>
           `;
         })
         .join('');
 
-      container.innerHTML = sectionsHtml;
+      container.innerHTML = prefixHtml + sectionsHtml;
 
+      // Bind checkboxes
       container.querySelectorAll('input[data-check-id]').forEach((input) => {
         input.addEventListener('change', (e) => {
           e.stopPropagation();
@@ -2292,9 +3066,145 @@
         });
       });
 
+      // Bind minimized restore buttons
+      container.querySelectorAll('button[data-restore-id]').forEach((btn) => {
+        btn.addEventListener('click', (e) => {
+          e.stopPropagation();
+          toggleCardComplete(btn.dataset.restoreId);
+        });
+      });
+
+      // Bind detail modal triggers
       container.querySelectorAll('button[data-detail-id]').forEach((btn) => {
         btn.addEventListener('click', () => {
           openDetailModal(btn.dataset.detailId);
+        });
+      });
+    }
+
+    // =========================================================================
+    // COMPLETED ITEMS SLIDE-OVER DRAWER
+    // =========================================================================
+    function openCompletedDrawer() {
+      const overlay = document.getElementById('completedDrawerOverlay');
+      const backdrop = document.getElementById('completedDrawerBackdrop');
+      const panel = document.getElementById('completedDrawerPanel');
+
+      document.getElementById('drawerRestoreAllConfirm').classList.add('hidden');
+      renderDrawerBody();
+
+      overlay.classList.remove('hidden');
+      requestAnimationFrame(() => {
+        backdrop.classList.remove('opacity-0');
+        panel.classList.remove('translate-x-full');
+      });
+    }
+
+    function closeCompletedDrawer() {
+      const overlay = document.getElementById('completedDrawerOverlay');
+      const backdrop = document.getElementById('completedDrawerBackdrop');
+      const panel = document.getElementById('completedDrawerPanel');
+
+      backdrop.classList.add('opacity-0');
+      panel.classList.add('translate-x-full');
+      setTimeout(() => {
+        overlay.classList.add('hidden');
+      }, 250);
+    }
+
+    function renderDrawerBody() {
+      const body = document.getElementById('drawerBody');
+      const query = document.getElementById('drawerSearchInput').value.trim().toLowerCase();
+      const activeCards = getActiveCards();
+
+      const completedCards = activeCards.filter((c) => state.checkedIds.includes(c.id));
+      const filteredCompleted = completedCards.filter((c) => {
+        if (!query) return true;
+        return [c.title, c.levelTag, c.sourceTag, c.typeTag, c.summary]
+          .join(' ')
+          .toLowerCase()
+          .includes(query);
+      });
+
+      if (completedCards.length === 0) {
+        body.innerHTML = `
+          <div class="rounded-2xl bg-[#0b0f17] border border-[#263044] p-8 text-center space-y-2">
+            <p class="font-mono text-xs sm:text-sm text-[#f1f5f9]">No completed items yet.</p>
+            <p class="text-xs text-[#94a3b8]">Check off any level, Expanded Archetypes queue item, gear piece, or Act 1 route step to track it here.</p>
+          </div>
+        `;
+        return;
+      }
+
+      if (filteredCompleted.length === 0) {
+        body.innerHTML = `
+          <div class="rounded-2xl bg-[#0b0f17] border border-[#263044] p-8 text-center space-y-2">
+            <p class="font-mono text-xs text-[#f1f5f9]">No completed items match "${query}".</p>
+          </div>
+        `;
+        return;
+      }
+
+      const groups = [
+        { id: 'build', label: 'Build & Progression' },
+        { id: 'gear', label: 'Gear & Equipment' },
+        { id: 'route', label: 'Act 1 Route & DLCs' },
+      ];
+
+      body.innerHTML = groups
+        .map((grp) => {
+          const items = filteredCompleted.filter((c) => c.tab === grp.id);
+          if (items.length === 0) return '';
+
+          return `
+            <div class="space-y-2">
+              <div class="flex items-center justify-between px-1">
+                <span class="font-mono text-xs font-semibold uppercase tracking-wider text-cyan-300">
+                  ${grp.label}
+                </span>
+                <span class="font-mono text-[11px] text-[#94a3b8]">${items.length} item${
+                  items.length === 1 ? '' : 's'
+                }</span>
+              </div>
+              <div class="space-y-2">
+                ${items
+                  .map((card) => {
+                    const styles = getAccentStyles(card.accent);
+                    return `
+                      <div class="rounded-xl bg-[#0b0f17] hover:bg-[#1b2333] border border-[#263044] p-3 flex items-center justify-between gap-3 transition-colors">
+                        <div class="min-w-0 space-y-1">
+                          <div class="flex flex-wrap items-center gap-1.5">
+                            <span class="px-1.5 py-0.2 rounded font-mono text-[10px] font-semibold border ${styles.badge}">
+                              ${card.levelTag}
+                            </span>
+                            <span class="font-mono text-[10px] text-[#94a3b8] truncate">
+                              ${card.sourceTag}
+                            </span>
+                          </div>
+                          <div class="text-xs sm:text-sm font-medium text-[#f1f5f9] truncate">
+                            ${card.title}
+                          </div>
+                        </div>
+                        <button
+                          type="button"
+                          data-drawer-restore-id="${card.id}"
+                          class="shrink-0 px-2.5 py-1.5 rounded-lg bg-indigo-500/15 hover:bg-indigo-500/30 text-indigo-200 border border-indigo-500/40 font-mono text-[11px] font-medium cursor-pointer transition-colors"
+                        >
+                          Uncheck &amp; Restore
+                        </button>
+                      </div>
+                    `;
+                  })
+                  .join('')}
+              </div>
+            </div>
+          `;
+        })
+        .join('');
+
+      body.querySelectorAll('button[data-drawer-restore-id]').forEach((btn) => {
+        btn.addEventListener('click', () => {
+          toggleCardComplete(btn.dataset.drawerRestoreId);
         });
       });
     }
@@ -2318,7 +3228,7 @@
       document.getElementById('modalSummary').textContent = card.summary;
       document.getElementById('modalDetails').innerHTML = `
         <div class="font-mono text-[11px] uppercase text-cyan-300 mb-1">
-          ${card.category === 'gear' ? 'Acquisition & Build Synergy Notes' : 'Audit & Tactical Execution Notes'}
+          Detailed Audit &amp; Tactical Execution Notes
         </div>
         <p class="text-[#f1f5f9] text-xs sm:text-sm leading-relaxed">${card.deepDive}</p>
         <ul class="space-y-1.5 pt-2 mt-2 border-t border-[#263044]">
@@ -2346,6 +3256,8 @@
         if (modal) modal.classList.add('hidden');
         const resetBanner = docClone.querySelector('#resetBanner');
         if (resetBanner) resetBanner.classList.add('hidden');
+        const drawerOverlay = docClone.querySelector('#completedDrawerOverlay');
+        if (drawerOverlay) drawerOverlay.classList.add('hidden');
 
         const htmlContent = '<!DOCTYPE html>\n' + docClone.outerHTML;
         const blob = new Blob([htmlContent], { type: 'text/html;charset=utf-8' });
@@ -2364,42 +3276,68 @@
     }
 
     // =========================================================================
-    // JUMP TO GEAR HELPER
-    // =========================================================================
-    function jumpToGearSection() {
-      if (state.activeCategory !== 'all' && state.activeCategory !== 'gear') {
-        state.activeCategory = 'gear';
-        saveState();
-        renderFilterBar();
-        renderCards();
-      }
-      const target = document.getElementById('section-gear');
-      if (target) {
-        target.scrollIntoView({ behavior: 'smooth', block: 'start' });
-      }
-    }
-
-    // =========================================================================
     // EVENT LISTENERS & KEYBOARD SHORTCUTS
     // =========================================================================
     window.addEventListener('DOMContentLoaded', () => {
       updateVariantUI();
+      updateVisibilityModeUI();
+      updateCalculatorCollapseUI();
       updateCalculator();
-      renderFilterBar();
+      updateTabContextPanels();
+      renderTopTabs();
+      renderSubFilterBar();
       updateProgressUI();
       renderCards();
 
-      // Quick-Jump Gear Buttons
-      document.getElementById('jumpToGearBtn').addEventListener('click', jumpToGearSection);
-      document.getElementById('mobileJumpGearBtn').addEventListener('click', jumpToGearSection);
+      // Visibility Mode Buttons
+      document.querySelectorAll('.vis-mode-btn').forEach((btn) => {
+        btn.addEventListener('click', () => setVisibilityMode(btn.dataset.visMode));
+      });
 
-      // Loadout variant toggles (Banner + Header synced)
+      // Completed Drawer Controls
+      document.getElementById('openCompletedDrawerBtn').addEventListener('click', openCompletedDrawer);
+      document.getElementById('hiddenCountPill').addEventListener('click', openCompletedDrawer);
+      document.getElementById('emptyOpenDrawerBtn').addEventListener('click', openCompletedDrawer);
+      document.getElementById('emptyShowAllBtn').addEventListener('click', () => setVisibilityMode('show'));
+      document.getElementById('closeCompletedDrawerBtn').addEventListener('click', closeCompletedDrawer);
+      document.getElementById('completedDrawerBackdrop').addEventListener('click', closeCompletedDrawer);
+      document.getElementById('drawerSearchInput').addEventListener('input', renderDrawerBody);
+
+      // Drawer Restore All Inline Confirmation
+      const drawerConfirm = document.getElementById('drawerRestoreAllConfirm');
+      document.getElementById('drawerRestoreAllTriggerBtn').addEventListener('click', () => {
+        if (state.checkedIds.length === 0) {
+          showToast('No completed items to restore.', 'indigo');
+          return;
+        }
+        drawerConfirm.classList.toggle('hidden');
+      });
+      document.getElementById('cancelDrawerRestoreAllBtn').addEventListener('click', () => {
+        drawerConfirm.classList.add('hidden');
+      });
+      document.getElementById('confirmDrawerRestoreAllBtn').addEventListener('click', () => {
+        state.checkedIds = [];
+        saveState();
+        drawerConfirm.classList.add('hidden');
+        updateProgressUI();
+        renderTopTabs();
+        renderSubFilterBar();
+        renderCards();
+        renderDrawerBody();
+        showToast('All completed items restored to active lists.', 'cyan');
+      });
+
+      // Loadout variant toggles
       document.getElementById('variantDualBtn').addEventListener('click', () => setLoadoutVariant('dual'));
       document.getElementById('variantSingleBtn').addEventListener('click', () => setLoadoutVariant('single'));
-      document.getElementById('headerVariantDualBtn').addEventListener('click', () => setLoadoutVariant('dual'));
-      document.getElementById('headerVariantSingleBtn').addEventListener('click', () => setLoadoutVariant('single'));
 
-      // Calculator inputs
+      // Calculator Collapse & Inputs
+      document.getElementById('toggleCalcBtn').addEventListener('click', () => {
+        state.calcCollapsed = !state.calcCollapsed;
+        saveState();
+        updateCalculatorCollapseUI();
+      });
+
       const sliderMap = [
         ['calcPF', 'pf'],
         ['calcWS', 'ws'],
@@ -2436,11 +3374,10 @@
       });
 
       document.getElementById('clearFiltersBtn').addEventListener('click', () => {
-        state.activeCategory = 'all';
-        state.activeAct = 'all';
+        state.subFilters[state.activeTab] = 'all';
         handleSearch('');
         saveState();
-        renderFilterBar();
+        renderSubFilterBar();
         renderCards();
       });
 
@@ -2459,11 +3396,16 @@
         mobileSearch.value = '';
         resetBanner.classList.add('hidden');
         updateVariantUI();
+        updateVisibilityModeUI();
+        updateCalculatorCollapseUI();
         updateCalculator();
-        renderFilterBar();
+        updateTabContextPanels();
+        renderTopTabs();
+        renderSubFilterBar();
         updateProgressUI();
         renderCards();
-        showToast('All checked levels, queues, gear items, and calculator values reset.', 'rose');
+        renderDrawerBody();
+        showToast('All checked items, routes, gear, and calculator values reset.', 'rose');
       });
 
       // Export HTML button
@@ -2492,6 +3434,8 @@
         } else if (e.key === 'Escape') {
           if (!document.getElementById('detailModal').classList.contains('hidden')) {
             closeDetailModal();
+          } else if (!document.getElementById('completedDrawerOverlay').classList.contains('hidden')) {
+            closeCompletedDrawer();
           } else if (!resetBanner.classList.contains('hidden')) {
             resetBanner.classList.add('hidden');
           } else if (state.searchQuery) {
